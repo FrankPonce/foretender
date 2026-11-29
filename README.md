@@ -12,6 +12,12 @@
 
 [**▶ Site**](https://foretender-phi.vercel.app) · [**🎬 Film (1 min)**](https://foretender-phi.vercel.app/media/foretender-film.mp4) · [**📄 Full report**](https://foretender-phi.vercel.app/report.html) · [**Write-up**](WRITEUP.md) · [**Cases**](#-three-verified-cases) · [**Results**](#-results) · [**Rules**](#-the-rules) · [**What failed**](#-what-did-not-work) · [**Quickstart**](#-quickstart) · [**Repo map**](#%EF%B8%8F-repository-map)
 
+<br><br>
+
+<a href="https://foretender-phi.vercel.app/media/foretender-film.mp4"><img src="site/media/film-thumb.jpg" alt="Watch the one-minute Foretender film" width="720"></a>
+
+<sub>▶ <a href="https://foretender-phi.vercel.app/media/foretender-film.mp4">The one-minute film</a> · three.js scenes rendered from code, ElevenLabs voice and score</sub>
+
 </div>
 
 ---

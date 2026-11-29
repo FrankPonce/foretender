@@ -46,6 +46,7 @@ td strong { color: var(--green); }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav.toc { position: static; max-height: none; } .nums { grid-template-columns: repeat(2, 1fr); } .top a.l { display: none; } }
 @media print { .top, nav.toc { display: none; } .layout { grid-template-columns: 1fr; } .hero { background: #fff; color: #000; } .hero p, .nums span { color: #333; } .nums b { color: #93600F; } }
 td:first-child { min-width: 220px; }
+figure.film { margin: 22px 0 8px; } figure.film video { width: 100%; aspect-ratio: 16/9; border-radius: 14px; background: #0F1B2D; box-shadow: 0 20px 50px rgba(15,27,45,.18); }
 </style></head>
 <body>
 <header class="top">
@@ -111,6 +112,9 @@ scored out of sample. Code and every number: <a href="https://github.com/FrankPo
 <p><strong>See it:</strong> <a href="https://foretender-phi.vercel.app" target="_blank" rel="noopener">the site</a> (replay a real case, the model, competitor view, results dial,
 future alerts) · <a href="https://foretender-phi.vercel.app/media/foretender-film.mp4" target="_blank" rel="noopener">the one-minute film</a> ·
 <a href="https://foretender-phi.vercel.app/report.html" target="_blank" rel="noopener">this report as a page</a>.</p>
+<figure class="film"><video src="media/foretender-film.mp4" poster="media/film-poster.jpg" controls playsinline preload="none"></video></figure>
+<p><em>The one-minute film: a tender drops, the 2021 clue in Arrasate's notice, the 475-day timeline, the placebo test and the
+competitor view. Voice and score by ElevenLabs; every scene is three.js rendered from code (<code>reel/</code>).</em></p>
 <p>All historical cases are <strong>retrospective replays</strong>: the rules run on data up to the alert date and are scored later
 against what TED published. They are not forecasts made at the time.</p>
 <h2 id="how-the-model-works">How the model works</h2>

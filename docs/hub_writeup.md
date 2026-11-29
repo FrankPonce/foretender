@@ -5,6 +5,8 @@ ONE-LINE PITCH
 Meet your next buyer before the tender drops: find upcoming public purchases, see the evidence, and start preparing before publication.
 
 DESCRIPTION
+Watch the one-minute film first: https://foretender-phi.vercel.app/media/foretender-film.mp4
+
 The problem: in 2025-26, euro-area buyers published 4,244 tenders worth EUR 31.6bn that our rules saw coming and for which the buyer had published no prior information notice in the two years before. Suppliers heard about them on publication day, with 30 to 35 days to bid.
 
 What we built: Foretender reads every TED notice since 2018 (5.97M, parser checked against the TED API on 54,254 of them) and raises alerts for a specific purchase: this buyer, this object, this window, with the quote and a link to the notice that triggered it. Every rule is explicit; no black box.

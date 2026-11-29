@@ -17,6 +17,11 @@ scored out of sample. Code and every number: <https://github.com/FrankPonce/fore
 future alerts) · [the one-minute film](https://foretender-phi.vercel.app/media/foretender-film.mp4) ·
 [this report as a page](https://foretender-phi.vercel.app/report.html).
 
+[![Watch the one-minute Foretender film](site/media/film-thumb.jpg)](https://foretender-phi.vercel.app/media/foretender-film.mp4)
+
+*The one-minute film: a tender drops, the 2021 clue in Arrasate's notice, the 475-day timeline, the placebo test and the
+competitor view. Voice and score by ElevenLabs; every scene is three.js rendered from code (`reel/`).*
+
 All historical cases are **retrospective replays**: the rules run on data up to the alert date and are scored later
 against what TED published. They are not forecasts made at the time.
 

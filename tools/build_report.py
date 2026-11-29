@@ -11,6 +11,8 @@ md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_con
 body = md.convert(src)
 toc = md.toc
 body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
+body = re.sub(r'<p><a href="([^"]+\.mp4)"[^>]*><img alt="[^"]*" src="[^"]*film-thumb\.jpg" ?/?></a></p>',
+              r'<figure class="film"><video src="media/foretender-film.mp4" poster="media/film-poster.jpg" controls playsinline preload="none"></video></figure>', body)
 body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
 
 CSS = Path(__file__).with_name("report.css").read_text(encoding="utf8")
