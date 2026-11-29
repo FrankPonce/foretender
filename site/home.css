@@ -239,3 +239,4 @@ blockquote, .act { border-left: 0; border: 1px solid #F0D9A8; border-radius: 10p
   display: grid; place-items: end center; padding: 0 0 26px 30px; line-height: 1; }
 .steps h3 { font-size: 24px; margin: 0 0 8px; letter-spacing: -.015em; }
 .steps p { font-size: 17.5px; line-height: 1.45; }
+.steps b { background: #B7791F; }
