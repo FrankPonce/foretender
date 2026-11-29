@@ -199,7 +199,7 @@ footer .wrap { display: grid; gap: 10px; }
       <div class="stat"><b>5.97M</b><span>EU notices parsed, checked against the TED API on 54,254 of them</span></div>
       <div class="stat"><b>1.36×</b><span>buyer-declared dates vs placebo, on the test period</span></div>
       <div class="stat"><b>22,357</b><span>same-object calls caught that PIN alerts never flagged</span></div>
-      <div class="stat"><b>5</b><span>ideas that failed the same test, reported below</span></div>
+      <div class="stat"><b>6</b><span>ideas that did not pass the same test, reported below</span></div>
     </div>
     <div class="hero-links">
       <a href="#cases">Check a prediction</a>
@@ -280,13 +280,14 @@ footer .wrap { display: grid; gap: 10px; }
     <div class="section-head">
       <div class="eyebrow">Same test, same honesty</div>
       <h2>What did not work</h2>
-      <p>Five ideas looked promising and failed the same comparison. We kept them in because a method that only reports its wins cannot be trusted with its 1.36×.</p>
+      <p>Six ideas looked promising and did not pass the same comparison. The newest points the right way but is not yet significant. We kept them in because a method that only reports its wins cannot be trusted with its 1.36×.</p>
     </div>
     <div class="fails">
       <div class="fail"><h3>Mined purchase cascades</h3><div class="vs">0.95 to 1.00× <em>vs timing null</em></div><p>"After buying A, buyers tender B", mined to mid-2023 and fired on later data, across 27 settings. The miner rediscovers that big buyers buy everything.</p></div>
       <div class="fail"><h3>Software end of life</h3><div class="vs">13.2% <em>vs 12.6% placebo</em></div><p>333 buyers naming a version (Windows 10, ESXi 7.0, SQL Server 2014). Market-wide mentions do rise before end of support; buyer-level timing does not.</p></div>
       <div class="fail"><h3>LLM reading tender documents</h3><div class="vs">12.9% <em>vs 13.1% null</em></div><p>Qwen2.5-72B on CSC GPUs read 11,448 documents; every quote is an exact substring. The text is mostly contract boilerplate, not a new purchase.</p></div>
       <div class="fail"><h3>EIB loan summary sheets</h3><div class="vs">39.3% <em>after vs 38.5% before</em></div><p>A tender naming the project is as likely in the 24 months before the bank's sheet as after. In 79% of projects the sheet came after the first named tender: financing is decided late.</p></div>
+      <div class="fail"><h3>Tender-prep calls (newest)</h3><div class="vs">18.4% <em>after vs 11.7% before</em></div><p>German buyers hiring a planner to prepare the works tender (HOAI phases 6–7): a works tender naming the project followed in 18.4% of 103 projects, against 11.7% in the two years before, median lead 325 days. Right direction, not significant (p = 0.095). See the <a href="#herdringen">Herdringen card</a>.</p></div>
       <div class="fail"><h3>Category-level matching</h3><div class="vs">1.0 to 1.4× <em>vs timing null</em></div><p>"Any call in the same 4-digit CPV class" flatters every rule, because big buyers tender in their usual classes all the time.</p></div>
     </div>
   </div>
@@ -356,6 +357,17 @@ const CASES = [
     unknown: "Both dates come from one procurement, so they agree but are not independent.",
     change: "An extension moves the R1 window. A split into several procurements changes what to watch.",
     outcome: "The call came 189 days after the first alert, estimated at 1.63 billion against 450 million in 2018. No PIN before it." },
+  { id: "herdringen", tab: "Herdringen pool (new rule)", hit: true,
+    title: "Arnsberg: Herdringen school pool and sports hall", country: "Germany", rule: "R10 · tender-prep call · experimental", cpv: "CPV 71300000 → 45210000",
+    evidence: [{ d: "2024-05-21", n: "297462-2024", t: "Engineer hired for the demolition, including preparing the works tender" }],
+    alert: { d: "2024-05-21", t: "Fires on publication: works tender expected within 24 months" },
+    tender: { d: "2026-03-06", n: "156345-2026", t: "Building works: <q>Lehrschwimmbecken und Turnhalle Herdringen … Sanierung und Rückbau</q>" },
+    window: ["2024-05-21", "2026-05-21"],
+    stated: "Stadt Arnsberg hires an engineer for the demolition of the Heinrich-Knoche-Schule pool and sports hall. The contract covers preparing and running the works tender (HOAI phases 6–7).",
+    inferred: "A works tender for the same site, from the same buyer, within 24 months. The project word <q>Herdringen</q> is rare enough on TED to identify it.",
+    unknown: `When planning finishes, and whether demolition and the new build go out together. The first planning call was already public on 2023-12-01 (${L("731487-2023")}).`,
+    change: "A council decision to delay the new pool moves the window. A PIN for the works would firm up the date.",
+    outcome: `The works tender came 654 days after the planner call, with no PIN before it, and the new building's trade lots followed from 2026-10-21 (${L("727762-2026")}). Across 103 German projects the rule points the right way but is not yet significant: 18.4% got a named works tender after the call, against 11.7% before (p = 0.095).` },
   { id: "rennes", tab: "Rennes road salt", hit: false,
     title: "Rennes Métropole road salt framework", country: "France", rule: "R1 · contract end date", cpv: "Road salt",
     evidence: [{ d: "2025-07-18", n: "469765-2025", t: "Award: ends 2026-09-01, up to 3 renewals" }],
@@ -466,7 +478,10 @@ function boot() {
   dumbbell();
 }
 boot();
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (CASES.some(c => c.id === h)) render(h); });
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (CASES.some(c => c.id === h)) { render(h); document.getElementById("cases").scrollIntoView({ behavior: "smooth" }); }
+});
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dumbbell); } catch (_) {}
 </script>
 
