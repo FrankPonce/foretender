@@ -5,3 +5,8 @@ __pycache__/
 HANDOFF.md
 site/.vercel
 site/img/r/*.png
+node_modules
+out/
+reel/audio/vo/cache/
+reel/fonts/
+reel/audio/*.wav
