@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foretender · full report</title>
+<meta name="description" content="The full evaluation behind Foretender: data, rules, placebo tests, results, cases, failures and the UK out-of-sample check.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>:root { --navy:#0F1B2D; --slate:#3A4660; --mute:#565F72; --rule:#E4DDCD; --paper:#FAF8F3; --sand:#F1EDE3; --amber:#F2B84B; --amber-d:#93600F; --green:#2F855A; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--paper); color: var(--navy); font: 17px/1.65 Inter, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--amber-d); }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 12px 28px; background: rgba(250,248,243,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; text-decoration: none; color: var(--navy); }
+.brand img { width: 24px; height: 24px; }
+.top .sp { flex: 1; }
+.top a.l { text-decoration: none; font-weight: 700; font-size: 14px; color: var(--slate); }
+.top .b { font: 700 14px/1 inherit; font-family: inherit; color: #fff; background: var(--navy); padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer; }
+.hero { background: var(--navy); color: #F3EFE6; padding: 64px 28px 56px; }
+.hero .w { max-width: 1180px; margin: 0 auto; }
+.hero .k { font: 700 13px/1 Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+.hero h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 12px; max-width: 900px; }
+.hero p { color: #CBD5E1; max-width: 760px; font-size: 19px; margin: 0; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+.nums div { border-top: 1px solid #2A3A58; padding-top: 14px; }
+.nums b { display: block; font-size: 36px; letter-spacing: -.03em; color: var(--amber); line-height: 1.1; }
+.nums span { font-size: 14px; color: #B8C2D3; }
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding: 40px 28px 80px; }
+nav.toc { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 96px); overflow: auto; font-size: 14px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc ul ul { padding-left: 12px; }
+nav.toc a { display: block; padding: 4px 0; text-decoration: none; color: var(--slate); line-height: 1.35; }
+nav.toc a:hover, nav.toc a.on { color: var(--navy); font-weight: 700; }
+nav.toc .tt { font: 700 12px/1 Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-d); margin-bottom: 10px; }
+article { max-width: 820px; min-width: 0; }
+article > h1:first-child { display: none; }
+article h2 { font-size: 30px; letter-spacing: -.02em; line-height: 1.15; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--rule); }
+article h3 { font-size: 21px; margin: 32px 0 8px; letter-spacing: -.01em; }
+article p, article li { color: #1E2A3D; }
+article code { background: var(--sand); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+article blockquote { margin: 16px 0; padding: 12px 16px; background: #FDF3DF; border: 1px solid #F0D9A8; border-radius: 10px; }
+.tw { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 14px; background: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; background: var(--sand); font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); padding: 10px 12px; white-space: nowrap; }
+td { padding: 9px 12px; border-top: 1px solid var(--rule); vertical-align: top; }
+td strong { color: var(--green); }
+.end { margin-top: 48px; padding: 22px; border-radius: 16px; background: var(--sand); }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav.toc { position: static; max-height: none; } .nums { grid-template-columns: repeat(2, 1fr); } .top a.l { display: none; } }
+@media print { .top, nav.toc { display: none; } .layout { grid-template-columns: 1fr; } .hero { background: #fff; color: #000; } .hero p, .nums span { color: #333; } .nums b { color: #93600F; } }
+td:first-child { min-width: 220px; }
+</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="img/logo.svg" alt="">Foretender</a>
+  <span class="sp"></span>
+  <a class="l" href="./">&larr; Back to the story</a>
+  <a class="l" href="media/foretender-film.mp4" target="_blank" rel="noopener">&#9654; Film</a>
+  <a class="l" href="https://github.com/FrankPonce/foretender" target="_blank" rel="noopener">Code</a>
+  <button class="b" onclick="print()">Print / PDF</button>
+</header>
+<section class="hero"><div class="w">
+  <div class="k">Full report &middot; Viran challenge &middot; PromptHack 05</div>
+  <h1>Which public signals actually see a tender coming</h1>
+  <p>The complete evaluation behind Foretender: the data, every rule, the placebo test each one had to beat, the results with their misses, three verified cases, what failed, and an out-of-sample check on the UK.</p>
+  <div class="nums">
+    <div><b>5.97M</b><span>TED notices, 2018 to 27 Nov 2026</span></div>
+    <div><b>1.36&times;</b><span>buyer-declared dates vs the placebo</span></div>
+    <div><b>93.7%</b><span>precision of the narrow track-record list (1,300 alerts)</span></div>
+    <div><b>1.01&times;</b><span>contract end dates alone: no timing edge</span></div>
+  </div>
+</div></section>
+<div class="layout">
+  <nav class="toc"><div class="tt">Contents</div><div class="toc">
+<ul>
+<li><a href="#the-story-in-four-findings">The story in four findings</a></li>
+<li><a href="#three-verified-cases">Three verified cases</a><ul>
+<li><a href="#1-the-buyer-wrote-the-date-down-arrasate-mondragon-urban-buses-rule-r2">1. The buyer wrote the date down: Arrasate-Mondragón urban buses (rule R2)</a></li>
+<li><a href="#2-the-contract-said-when-it-ends-komunala-sevnica-insurance-rule-r1">2. The contract said when it ends: Komunala Sevnica insurance (rule R1)</a></li>
+<li><a href="#3-two-signals-from-the-same-procurement-agree-konstant-net-electricity-grid-works-r1-r2">3. Two signals from the same procurement agree: Konstant Net electricity grid works (R1 + R2)</a></li>
+<li><a href="#what-went-wrong-and-what-the-rule-should-do-next-time">What went wrong, and what the rule should do next time</a></li>
+</ul>
+</li>
+<li><a href="#results-a-fair-comparison">Results: a fair comparison</a><ul>
+<li><a href="#what-the-rules-add-to-pin-alerts">What the rules add to PIN alerts</a></li>
+<li><a href="#is-the-buyer-running-out-of-options">Is the buyer running out of options?</a></li>
+<li><a href="#what-will-change-in-the-re-tender-direction-first-then-size">What will change in the re-tender: direction first, then size</a></li>
+<li><a href="#the-confidence-tier">The confidence tier</a></li>
+<li><a href="#the-tuning-dial-fewer-false-positives-or-fewer-false-negatives">The tuning dial: fewer false positives or fewer false negatives</a></li>
+<li><a href="#a-test-bench-for-new-signal-ideas">A test bench for new signal ideas</a></li>
+</ul>
+</li>
+<li><a href="#what-did-not-work">What did not work</a></li>
+<li><a href="#out-of-sample-country-the-united-kingdom">Out-of-sample country: the United Kingdom</a></li>
+<li><a href="#how-a-supplier-uses-an-alert">How a supplier uses an alert</a></li>
+<li><a href="#method-in-one-paragraph">Method in one paragraph</a></li>
+</ul>
+</div>
+</nav>
+  <article>
+<h1 id="foretender-which-public-signals-actually-see-a-tender-coming">Foretender: which public signals actually see a tender coming</h1>
+<p>We tested whether contract-expiry alerts give real foresight. Under broad category matching they barely beat
+chance: 57.8% of expiry alerts were followed by a call in the same CPV class, but a window of the same length
+placed at random after the signal caught one 57.2% of the time. Big buyers tender everything all the time.</p>
+<p>So we asked a narrower question: which signals predict the <strong>specific</strong> purchase (same buyer, same object), early
+enough for a supplier to act? Dates the buyer writes down itself beat a placebo that already knows the buyer and the
+object by 1.36×. Contract end dates catch thousands of calls nobody else flags, but on the test period their timing is no
+sharper than the placebo (1.01×). Failed procedures beat a random-timing null by 1.40× but give
+weeks, not months. Mined purchase cascades and software end-of-life dates looked promising and failed the same test.</p>
+<p>Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
+scored out of sample. Code and every number: <a href="https://github.com/FrankPonce/foretender" target="_blank" rel="noopener">https://github.com/FrankPonce/foretender</a>.</p>
+<h2 id="the-story-in-four-findings">The story in four findings</h2>
+<ol>
+<li>
+<p>The obvious signal is a mirage. Contract-expiry alerts look right, but a placebo (same buyer, same object, same window length, dates borrowed from another alert) does just as well: 28.3% vs 28.1%. Big buyers re-tender constantly, so "something will come" is not foresight.</p>
+</li>
+<li>
+<p>The buyer tells you, in a field 95% leave blank. Only 5.2% of 2.8M calls fill in "next notice expected". It is the only date that beats the placebo (1.36x), and 91% of the tenders it caught had no prior notice.
+- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026).
+- Konstant Net (DK) wrote "1.2.2026" in its 2018 grid works call; the award ran to 2026-11-01. Same scope, estimated at 1.63 billion, tendered 2026-01-06 (4503-2026).</p>
+</li>
+<li>
+<p>Some buyers are clockwork. Across 2018-2026, only 75 of 26,126 buyers with 10+ expiring contracts re-tendered the same thing on time at least 90% of the time (Bundesagentur für Arbeit NRW: 3,502 alerts, 92.5%; Amgros DK: 96%). Twelve short rules built on that record, chosen at 95% on 2018-2025 data, were right 93.7% of the time on new data (1,218 of 1,300 alerts) for the exact purchase. That is a pipeline a sales team can staff against. Honest limit: these are routine purchases, the median warning is about a month, and the value is reliability, not timing.</p>
+</li>
+<li>
+<p>Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). A challenger who prepares usually faces only the incumbent.
+- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the end; the 2027-2031 cover was tendered 2026-10-12 (700497-2026).</p>
+</li>
+</ol>
+<h2 id="three-verified-cases">Three verified cases</h2>
+<p>Each case was checked by reading both notices in full. "Alert" is the date the rule would have fired, computed
+retrospectively: rule windows were set using calibration data (before mid-2025) only, and every input was public by the
+alert date. This is a retrospective test, not a forecast that was published at the time. "No PIN" means we found no prior
+information notice or market consultation from the same buyer in the same CPV class in the two years before the call.</p>
+<h3 id="1-the-buyer-wrote-the-date-down-arrasate-mondragon-urban-buses-rule-r2">1. The buyer wrote the date down: Arrasate-Mondragón urban buses (rule R2)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td>Call <a href="https://ted.europa.eu/en/notice/-/detail/069359-2021" target="_blank" rel="noopener">069359-2021</a>, published 2021-02-10, "Servicio público de transporte urbano de viajeros en autobús". Its "estimated timing for further notices" field says: "Año 2026."</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>R2, buyer-declared recurrence: a year-only date gives the window July of the year before to December of that year</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>Ayuntamiento de Arrasate-Mondragón, urban bus service (CPV 60112000), 2025-07-01 to 2026-12-31</td>
+</tr>
+<tr>
+<td>Alert</td>
+<td>2025-07-01</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td><a href="https://ted.europa.eu/en/notice/-/detail/721932-2026" target="_blank" rel="noopener">721932-2026</a>, 2026-10-19, "Servicio público de transporte urbano de viajeros en autobús de Arrasate". Estimated value rose from €3.4M to €10.5M</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>475 days after the alert, 5.7 years after the evidence. No PIN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-the-contract-said-when-it-ends-komunala-sevnica-insurance-rule-r1">2. The contract said when it ends: Komunala Sevnica insurance (rule R1)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td>Award <a href="https://ted.europa.eu/en/notice/-/detail/647235-2021" target="_blank" rel="noopener">647235-2021</a>, 2021-12-17: "Zavarovanje premoženja, vozil in odgovornosti v obdobju od 1.1.2022 do 31.12.2026" (property, vehicle and liability insurance, 2022-2026), contract end 2026-12-31 (BT-537), one bid</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>R1, contract clock: window from 15 months before the end to 2 months after</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>JP Komunala d.o.o. Sevnica, insurance (CPV 66510000), 2025-09-30 to 2027-03-02</td>
+</tr>
+<tr>
+<td>Alert</td>
+<td>2025-09-30</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td><a href="https://ted.europa.eu/en/notice/-/detail/700497-2026" target="_blank" rel="noopener">700497-2026</a>, 2026-10-12, the same cover "v obdobju od 1.1.2027 do 31.12.2031"</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>377 days after the alert. No PIN before the call</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Evidence card: what a judge can challenge.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stated by the buyer</td>
+<td>Cover period "1.1.2022 do 31.12.2026"; contract end 2026-12-31 (BT-537); one bid received</td>
+</tr>
+<tr>
+<td>Inferred by the rule</td>
+<td>The same cover will be tendered between 2025-09-30 and 2027-03-02</td>
+</tr>
+<tr>
+<td>Not known from the notices</td>
+<td>Whether the award allows a renewal (none is stated), whether the scope will change, whether the buyer will split lots</td>
+</tr>
+<tr>
+<td>Would move the window</td>
+<td>A modification notice extending the contract: the window moves by the extension</td>
+</tr>
+<tr>
+<td>Would withdraw the alert</td>
+<td>A notice that the cover moves to a framework or a group-wide insurance programme</td>
+</tr>
+<tr>
+<td>Would raise confidence</td>
+<td>A market consultation or PIN from Komunala Sevnica in CPV 665</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same pattern holds for La Biennale di Venezia's café "All'ombra del leone" (award <a href="https://ted.europa.eu/en/notice/-/detail/667677-2021" target="_blank" rel="noopener">667677-2021</a> for 2022-2026, one bid; the 2027-2031 call <a href="https://ted.europa.eu/en/notice/-/detail/718499-2026" target="_blank" rel="noopener">718499-2026</a> came on 2026-10-16).</p>
+<h3 id="3-two-signals-from-the-same-procurement-agree-konstant-net-electricity-grid-works-r1-r2">3. Two signals from the same procurement agree: Konstant Net electricity grid works (R1 + R2)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence A</td>
+<td>Call <a href="https://ted.europa.eu/en/notice/-/detail/449212-2018" target="_blank" rel="noopener">449212-2018</a>, 2018-10-13, "Anlæg, drift og vedligehold af elforsyningsnet" (build, operate and maintain the electricity grid). Further notices expected: "1.2.2026"</td>
+</tr>
+<tr>
+<td>Evidence B</td>
+<td>Award <a href="https://ted.europa.eu/en/notice/-/detail/225703-2019" target="_blank" rel="noopener">225703-2019</a>, 2019-05-15, with the 90-month duration stated in the call: the contract ends 2026-11-01</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>KONSTANT Net A/S, grid construction and maintenance (CPV 45232000), from 2025-07-01 (R2) and 2025-08-01 (R1)</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td><a href="https://ted.europa.eu/en/notice/-/detail/4503-2026" target="_blank" rel="noopener">4503-2026</a>, 2026-01-06, the same scope in near-identical wording, estimated value 1.63 billion (2018: 450 million)</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>189 days after the first alert. No PIN before the call. The recurrence date and the contract duration come from the same procurement, so they corroborate each other but are not independent evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-went-wrong-and-what-the-rule-should-do-next-time">What went wrong, and what the rule should do next time</h3>
+<ul>
+<li><strong>Renewal options.</strong> Rennes Métropole's road-salt framework (<a href="https://ted.europa.eu/en/notice/-/detail/469765-2025" target="_blank" rel="noopener">469765-2025</a>) has an end date of 2026-09-01, but the title says "programme 2025 - 2029" and the award allows up to 3 renewals. The stated end is the first period only; no call came in 2026. The contract clock should move the window by the renewal periods when the award states them. On test, contract-clock alerts whose award states renewals were followed by the same-object call 13% of the time, against 25-32% without (calibration: 14-16% against 30-31%).</li>
+<li><strong>Lookalike matches.</strong> Our strict matcher paired Terna's "Fornitura di strumenti di Digital Trust" (2024) with "Fornitura di prodotti e servizi RedHat" (2026) because both share the words <em>fornitura</em>, <em>servizi</em> and the CPV class. These are different purchases, and so were Finland's FAIMS aeronautical information system and a later resource management system. The matcher now ignores generic procurement words in 12 languages, all numbers below use it, and every case we publish was read by a person.</li>
+<li><strong>One-off purchases.</strong> An ex-post evaluation of a 2014-2020 programme (Sachsen) has an end date but will never be re-tendered. The rule cannot tell one-off studies from recurring services yet.</li>
+</ul>
+<h2 id="results-a-fair-comparison">Results: a fair comparison</h2>
+<p>Test period: windows starting after 2025-05-31, judged against what TED published up to 2026-11-27. Same outcome for
+every rule: a call by the same buyer, same 5-digit CPV, similar title (word overlap ≥ 0.25), different procedure,
+inside the window. <strong>Placebo:</strong> same buyer, same object, same window length, but the timing borrowed from another
+prediction of the same rule. It answers the question "do this rule's dates carry information?". It is only
+informative for rules whose windows depend on dates in the evidence (R0, R1, R2).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th style="text-align: right;">Alerts</th>
+<th style="text-align: right;">Strict precision</th>
+<th style="text-align: right;">Placebo</th>
+<th style="text-align: right;">Placebo lift</th>
+<th style="text-align: right;">Timing null</th>
+<th style="text-align: right;">Calls caught</th>
+<th style="text-align: right;">Median warning (days)</th>
+<th style="text-align: right;">Hits with no prior PIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0 PIN (what alert services already see)</td>
+<td style="text-align: right;">16,388</td>
+<td style="text-align: right;">52.6%</td>
+<td style="text-align: right;">52.6%</td>
+<td style="text-align: right;">1.00×</td>
+<td style="text-align: right;">30.3%</td>
+<td style="text-align: right;">7,544</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>R2 buyer-declared recurrence</td>
+<td style="text-align: right;">5,797</td>
+<td style="text-align: right;">12.4%</td>
+<td style="text-align: right;">8.7%</td>
+<td style="text-align: right;"><strong>1.36×</strong></td>
+<td style="text-align: right;">7.5%</td>
+<td style="text-align: right;">630</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">91%</td>
+</tr>
+<tr>
+<td>R1 contract clock (expiry reminder)</td>
+<td style="text-align: right;">26,788</td>
+<td style="text-align: right;">28.3%</td>
+<td style="text-align: right;">28.1%</td>
+<td style="text-align: right;">1.01×</td>
+<td style="text-align: right;">27.4%</td>
+<td style="text-align: right;">6,363</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">82%</td>
+</tr>
+<tr>
+<td>R1 with a single bid at the last award</td>
+<td style="text-align: right;">8,570</td>
+<td style="text-align: right;">23.1%</td>
+<td style="text-align: right;">22.8%</td>
+<td style="text-align: right;">1.02×</td>
+<td style="text-align: right;">22.3%</td>
+<td style="text-align: right;">1,683</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">87%</td>
+</tr>
+<tr>
+<td>R3 all lots failed, relaunch</td>
+<td style="text-align: right;">24,012</td>
+<td style="text-align: right;">45.9%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">32.7%</td>
+<td style="text-align: right;">9,421</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">84%</td>
+</tr>
+<tr>
+<td>R4a contract extension</td>
+<td style="text-align: right;">2,555</td>
+<td style="text-align: right;">20.0%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">22.1%</td>
+<td style="text-align: right;">273</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">82%</td>
+</tr>
+<tr>
+<td>R4b other modification</td>
+<td style="text-align: right;">20,166</td>
+<td style="text-align: right;">19.0%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">18.9%</td>
+<td style="text-align: right;">1,757</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">70%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Placebo precision is measured on the alerts whose borrowed window also closes inside the data (over 90% of them for every rule), and the lift compares real and placebo precision on that same subset. Calibration-period placebo lifts: R2 1.47×, R1 1.15-1.17×, PIN 1.00×. A reviewer caught that our first placebo also borrowed the other alert's window length; with each alert keeping its own length, the contract clock's test-period lift fell from 1.09× to 1.01×, and R2 held (1.34× to 1.36×).</p>
+<p>How to read it:</p>
+<ul>
+<li><strong>PINs are the most precise signal, but their stated dates are no sharper than a shuffled date</strong> (1.00×). A PIN tells
+  you that a purchase is coming, not when.</li>
+<li><strong>Buyer-declared dates (R2) are the only signal whose timing beats the placebo on both periods</strong> (1.36× on test, 1.47×
+  on calibration), and 91% of the calls they caught
+  had no PIN from that buyer in that class in the two years before. This is demand the usual early-warning channel did not show.</li>
+<li><strong>The contract clock's value is coverage, not timing.</strong> On test its windows are no better placed than borrowed ones
+  (1.01×; 1.17× on calibration), but it catches 6,363 distinct calls, 82% of them without a PIN, with a median 90 days of
+  warning after the window opens. Which alerts to chase depends on renewal status (next section).</li>
+<li><strong>Failed procedures are relaunched quickly.</strong> The median warning is 29 days and many relaunches appear the next day,
+  so this alert mostly helps bid teams who already prepared for the first round.</li>
+<li><strong>Precision is far from 100% even for the cleanest expiry alerts.</strong> Of 456 test alerts with an explicit end date and
+  a contract period in the title, 34% were followed by the same-object call inside the window. Renewals, extensions,
+  frameworks, retitled calls and below-threshold re-tenders all leave TED silent.</li>
+</ul>
+<h3 id="what-the-rules-add-to-pin-alerts">What the rules add to PIN alerts</h3>
+<p>A tender alert service that watches PINs and market consultations would have caught 7,713 distinct same-object calls on
+the test period. The other rules caught 23,030, of which only 673 overlap with the PIN alerts.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rules</th>
+<th style="text-align: right;">Distinct calls caught</th>
+<th style="text-align: right;">Not caught by the PIN rule</th>
+<th style="text-align: right;">No PIN found (2-year lookback)</th>
+<th style="text-align: right;">Median warning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0 PIN baseline</td>
+<td style="text-align: right;">7,713</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">37 days</td>
+</tr>
+<tr>
+<td>R1 contract clock</td>
+<td style="text-align: right;">7,960</td>
+<td style="text-align: right;">7,681</td>
+<td style="text-align: right;">6,631</td>
+<td style="text-align: right;">91 days</td>
+</tr>
+<tr>
+<td>R2 declared recurrence</td>
+<td style="text-align: right;">630</td>
+<td style="text-align: right;">619</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">97 days</td>
+</tr>
+<tr>
+<td>R3 failed procedure</td>
+<td style="text-align: right;">14,235</td>
+<td style="text-align: right;">13,904</td>
+<td style="text-align: right;">12,290</td>
+<td style="text-align: right;">38 days</td>
+</tr>
+<tr>
+<td>R4 modification</td>
+<td style="text-align: right;">1,952</td>
+<td style="text-align: right;">1,822</td>
+<td style="text-align: right;">1,420</td>
+<td style="text-align: right;">105 days</td>
+</tr>
+<tr>
+<td>R1-R4 together</td>
+<td style="text-align: right;">23,030</td>
+<td style="text-align: right;">22,357</td>
+<td style="text-align: right;">19,469</td>
+<td style="text-align: right;">56 days</td>
+</tr>
+</tbody>
+</table></div>
+<p>These come at a price in precision (the table above), so a user picks rules by what a false alert costs them.</p>
+<h3 id="is-the-buyer-running-out-of-options">Is the buyer running out of options?</h3>
+<p>A stated end date matters more when the buyer cannot simply extend. We split contract-clock alerts by what the award or
+call says about renewals, and extension notices by whether their text says they bridge to a replacement procurement
+("hasta la adjudicación del nuevo contrato", "proroga tecnica", "bis zur Neuvergabe", ...).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Group (test period)</th>
+<th style="text-align: right;">Alerts</th>
+<th style="text-align: right;">Same-object call in window</th>
+<th style="text-align: right;">Placebo lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract end, award states 0 renewals (final term)</td>
+<td style="text-align: right;">5,600</td>
+<td style="text-align: right;"><strong>30.5%</strong></td>
+<td style="text-align: right;">1.01×</td>
+</tr>
+<tr>
+<td>Contract end, renewals not stated</td>
+<td style="text-align: right;">25,632</td>
+<td style="text-align: right;">28.7%</td>
+<td style="text-align: right;">1.01×</td>
+</tr>
+<tr>
+<td>Contract end, renewals available</td>
+<td style="text-align: right;">4,932</td>
+<td style="text-align: right;">13.5%</td>
+<td style="text-align: right;">1.03×</td>
+</tr>
+<tr>
+<td>Extension that says it bridges to a new procurement</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">9.5%</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Other extensions</td>
+<td style="text-align: right;">2,534</td>
+<td style="text-align: right;">20.0%</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the award allows renewals, an expiry alert is right less than half as often, so a supplier should look at final-term
+alerts first and wait for the last renewal on the others. The timing inside the window is no sharper in any group. Bridging
+extensions are rare in TED and did not lead to faster or more reliable calls in our data.</p>
+<h3 id="what-will-change-in-the-re-tender-direction-first-then-size">What will change in the re-tender: direction first, then size</h3>
+<p>For the 11,621 test pairs where both the old notice and the new call state a value, we first predict the direction of the
+change (up by more than 10%, flat, down by more than 10%) and only then its size. The rules are cells of years between the
+two notices × CPV division × whether the old value was an awarded value or an estimate, fitted on calibration pairs; a cell
+abstains unless one direction holds in at least 60% of at least 30 calibration pairs.</p>
+<ul>
+<li><strong>Direction:</strong> the rules give a direction for half the test pairs and are right 65.5% of the time, against 42.4% for
+  "always up" on the same pairs. Most of that skill is one fact: an estimate compared with an estimate is usually flat
+  (buyers re-use their estimate), while an awarded value compared with the next estimate is usually up, partly because
+  the estimate covers the full term and options and the award records what was paid.</li>
+<li><strong>Size:</strong> the cell's median ratio barely beats "same value as last time" (median error 32% vs 34%; 44.9% vs 44.4% of
+  pairs within ±25%).</li>
+<li><strong>Duration:</strong> 32% of re-tenders keep the same duration, 10% get shorter and 9% longer (the rest do not state both).</li>
+</ul>
+<p>So Foretender can tell a supplier whether to expect the same budget, but not yet how much larger a growing contract will
+be. Scope changes would need a dated external trigger (a new facility, a fleet purchase) that we did not have time to build.</p>
+<h3 id="the-confidence-tier">The confidence tier</h3>
+<p>We searched for a 99% tier the strict way. Every conjunction of up to three explicit facts (rule, explicit end date,
+single bid, renewal stated, contract period in the title, the buyer's history with this object and class, CPV division,
+country, another rule agreeing) was scored on calibration alerts only. A conjunction was kept if its precision was at least
+99% and the lower end of its 95% confidence interval at least 98.5%. The kept set was then frozen and applied once to test.</p>
+<ul>
+<li><strong>Buyer tenders in this CPV class inside the window.</strong> One conjunction passed: <em>a contract modification notice (R4b), and
+  the buyer published 8 or more calls in the class in the previous 3 years, in the Netherlands</em>: 99.5% on 767 calibration
+  alerts. <strong>On test it held at 96.2% (279 of 290 alerts; 95% interval from 93.3%).</strong> We report 96%, not 99%. With the
+  signal facts removed (buyer history, CPV and country only), no conjunction reached 99% even on calibration.</li>
+<li><strong>The specific purchase, with the buyer's track record.</strong> Adding one fact, how often this buyer's earlier alerts were
+  followed by the same tender on time (counting only alerts whose windows had closed before the new alert), changes this. A
+  greedy rule list chosen to hold 95% on calibration kept 12 short rules (95.1% on 7,900 calibration alerts) and was right
+  <strong>93.7% of the time on test (1,218 of 1,300 alerts; 95% interval from 92.2%)</strong>. Chosen at 90% instead, it held 91.2% on
+  2,129 test alerts. These are routine purchases by punctual buyers: a placebo window does as well, and the median warning
+  is about a month. We did not raise the target further after seeing the test result.</li>
+<li><strong>The specific purchase, without the track record.</strong> No conjunction reached 95% on calibration. The best, <em>the buyer tendered this same object 3 or
+  more times before, medical equipment (CPV 33), Czechia</em>, reached 94.3% on 2,279 calibration alerts. Same-object
+  re-tenders are often extended, retitled or moved off TED, so near-certainty is not available at this level.</li>
+</ul>
+<p>The additive scorecard (buyer × CPV class × half-year, points per explicit signal) on test half-years: the top band
+(60-80 points) reached 89.5% on 1,664 units. At equal coverage, adding the signals to the buyer's history raises precision
+at the top: 93.3% vs 88.7% for the 300 highest-scored units and 93.3% vs 88.3% for the top 1,000. Below the top 3,000
+units history alone does as well.</p>
+<h3 id="the-tuning-dial-fewer-false-positives-or-fewer-false-negatives">The tuning dial: fewer false positives or fewer false negatives</h3>
+<p>Viran asked what to tune to trade false positives against false negatives. One table answers it. The denominator for
+false negatives is every call on the test period (2025-06-01 to 2026-11-27) that re-tenders an object the same buyer had
+already tendered in the previous 8 years: 294,195 of 670,727 calls. Precision and "caught" both use the strict match
+(same buyer, same 5-digit CPV, similar title).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting (turn the dial down for fewer false alerts)</th>
+<th style="text-align: right;">Alerts</th>
+<th style="text-align: right;">Right</th>
+<th style="text-align: right;">False alerts</th>
+<th style="text-align: right;">Re-tenders caught</th>
+<th style="text-align: right;">Share caught</th>
+<th style="text-align: right;">Median warning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Every rule, including PINs (R0-R4)</td>
+<td style="text-align: right;">124,748</td>
+<td style="text-align: right;">35.1%</td>
+<td style="text-align: right;">80,975</td>
+<td style="text-align: right;">26,241</td>
+<td style="text-align: right;">8.9%</td>
+<td style="text-align: right;">49 days</td>
+</tr>
+<tr>
+<td>2. Rules R1-R4, no PINs</td>
+<td style="text-align: right;">107,765</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">72,794</td>
+<td style="text-align: right;">22,689</td>
+<td style="text-align: right;">7.7%</td>
+<td style="text-align: right;">56 days</td>
+</tr>
+<tr>
+<td>3. Contract end dates only (R1)</td>
+<td style="text-align: right;">36,164</td>
+<td style="text-align: right;">26.9%</td>
+<td style="text-align: right;">26,431</td>
+<td style="text-align: right;">7,876</td>
+<td style="text-align: right;">2.7%</td>
+<td style="text-align: right;">91 days</td>
+</tr>
+<tr>
+<td>4. Contract end, no renewal stated</td>
+<td style="text-align: right;">31,387</td>
+<td style="text-align: right;">29.0%</td>
+<td style="text-align: right;">22,279</td>
+<td style="text-align: right;">7,341</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">88 days</td>
+</tr>
+<tr>
+<td>5. 90% rule list (buyer track record)</td>
+<td style="text-align: right;">2,129</td>
+<td style="text-align: right;">91.2%</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">0.25%</td>
+<td style="text-align: right;">32 days</td>
+</tr>
+<tr>
+<td>6. 95% rule list</td>
+<td style="text-align: right;">1,300</td>
+<td style="text-align: right;">93.7%</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">0.11%</td>
+<td style="text-align: right;">34 days</td>
+</tr>
+</tbody>
+</table></div>
+<p>The knobs, in the order they matter:
+1. <strong>Which rules fire.</strong> Rules R1 to R4 add 22,689 caught re-tenders that a PIN feed alone never shows, at the cost of about three false alerts per right one.
+2. <strong>Renewal status.</strong> When the award states renewals, expiry alerts are right 13.5% of the time; with no renewals left, 30.5%. Holding back alerts with renewals remaining removes false positives almost for free (setting 4).
+3. <strong>The buyer's punctuality.</strong> Restricting to buyers whose earlier alerts came true on time is the strongest false-positive knob: 93.7% right. It cuts recall to a sliver, so it suits a sales team that staffs bids, not a market scan.
+4. <strong>Window width.</strong> Wider windows catch more and warn earlier but are less precise. The windows here are set on the calibration period only.</p>
+<p>False negatives are worse than false positives for Viran's customers, so a sensible default is setting 2 or 4 for the
+discovery feed, with setting 5 or 6 marked as "high confidence" inside it. The same re-tender can be caught by several
+alerts, so "caught" counts calls, not alerts.</p>
+<h3 id="a-test-bench-for-new-signal-ideas">A test bench for new signal ideas</h3>
+<p>Viran said a trustworthy way to test signals beats one proven signal. The strict match plus the placebo is that test
+bench, and every result in this write-up came out of it. We put ten signal ideas through it; four held (R2 declared
+dates, R3 failed procedures, buyer punctuality, single bid begets single bid) and the rest are listed below as failures.</p>
+<p>To test a customer's idea:
+1. Write it as a rule that emits rows of (buyer, CPV codes, signal date, window start, window end, evidence text). Twenty to fifty lines of Python; see <code>src/rules.py</code>.
+2. Run <code>src/strict_eval.py</code>. It tunes nothing, scores calibration (windows ending by 2025-05-31) and test separately, and reports the hit rate, the timing null, the placebo with the same buyer, object and window length, warning days, and whether a PIN existed.
+3. Accept the idea only if it beats the placebo on both periods. If it only beats the random-timing null, it carries information about <em>what</em> but not <em>when</em>.</p>
+<h2 id="what-did-not-work">What did not work</h2>
+<ul>
+<li><strong>Mined demand cascades</strong> ("after buying A, buyers tender B"). Mined on data to mid-2023 with a self-controlled lift
+  and fired on later antecedents, across 27 threshold settings the lift over the timing null stayed between 0.95 and
+  1.00. The miner re-discovers that big buyers buy everything.</li>
+<li><strong>Software end of life (R8).</strong> Buyers whose own notices name a version (Windows 10, ESXi 7.0, Exchange 2016, SQL Server 2014,
+  CentOS 7, ...) were expected to tender a replacement around the vendor's end-of-support date. 333 buyer × version alerts
+  from 283 buyers; 13.2% were followed by a call naming the same product family, against 12.6% when the end-of-support date
+  is swapped for another product's. TED notices rarely name versions, and the replacement timing is no sharper than the
+  placebo. Aggregate counts do move: calls mentioning Windows 10/11 rose from about 5 to 31 per quarter before the October 2025
+  end of support, so the signal exists at market level but not yet at buyer level.</li>
+<li><strong>An LLM reading tender documents (R6).</strong> Qwen2.5-72B on CSC GH200 GPUs read 11,448 documents from the Viran set and
+  returned 9,415 forward-looking quotes, each checked to be an exact substring of its document. They became 8,607 dated
+  alerts. Most quotes are contract boilerplate ("the agreement can be valid until 31.5.2028", option clauses), and 97% of
+  the windows close in 2027-2028, after our data ends. On the 294 alerts whose windows have closed, 12.9% were followed by
+  a call in the same class against a 13.1% timing null. The reader is accurate about what the text says; the text mostly
+  does not announce a new purchase.</li>
+<li><strong>Class-level matching.</strong> At "any call in the same 4-digit CPV class", most rules sit at 1.0-1.4× the timing null.</li>
+</ul>
+<h2 id="out-of-sample-country-the-united-kingdom">Out-of-sample country: the United Kingdom</h2>
+<p>The UK left TED in 2021, so no UK notice was used to design or tune any rule. We pulled UK Find a Tender (OCDS API,
+2021-01 to 2026-11, 70 of 71 months; March 2026 failed to download) and applied the same rules unchanged: 42,707 calls,
+28,427 planning and pipeline notices, 67,937 contracts with an end date. Metric: a call by the same buyer in the same
+4-digit CPV class inside the window, against the random-timing null (the stricter placebo was not run for the UK).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>UK signal</th>
+<th style="text-align: right;">Alerts</th>
+<th style="text-align: right;">Hit rate</th>
+<th style="text-align: right;">Random-timing null</th>
+<th style="text-align: right;">Lift</th>
+<th style="text-align: right;">Rare buyer × class pairs: lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract end date (UK-R1)</td>
+<td style="text-align: right;">1,769</td>
+<td style="text-align: right;">33.6%</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">1.04×</td>
+<td style="text-align: right;">1.07× (780 alerts)</td>
+</tr>
+<tr>
+<td>Buyer's own planning / pipeline notice (UK-R0)</td>
+<td style="text-align: right;">19,579</td>
+<td style="text-align: right;">50.1%</td>
+<td style="text-align: right;">39.4%</td>
+<td style="text-align: right;"><strong>1.27×</strong></td>
+<td style="text-align: right;"><strong>1.41×</strong> (14,417 alerts)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The EU finding replicates in a country the rules never saw: a contract end date says little about <em>when</em> the next call
+comes. Where buyers are required to publish forward plans (UK pipeline notices since February 2025), those plans do
+carry timing. For EU suppliers, the nearest equivalent is the 5% of buyers who fill in the "next notice" field.</p>
+<h2 id="how-a-supplier-uses-an-alert">How a supplier uses an alert</h2>
+<p>Take the Sevnica case from a mid-sized insurer's point of view. On 2025-09-30, fifteen months before the contract ends,
+the alert says: Komunala Sevnica's property, vehicle and liability cover (CPV 66510000, last awarded in 2021 for €0.55M to Zavarovalnica Triglav,
+which submitted the only bid) ends on 2026-12-31 and should be re-tendered between now and March 2027.</p>
+<ol>
+<li><strong>Validate the timetable.</strong> Read the 2021 award and tender documents; call the buyer's procurement contact to ask
+   whether a market consultation is planned.</li>
+<li><strong>Prepare the bid inputs that take longest.</strong> The fleet and property schedule from the old tender documents, loss history
+   requests, reinsurance capacity for the property limit, and references from comparable municipal utilities.</li>
+<li><strong>Line up partners.</strong> A broker or a co-insurer if the property limit exceeds the insurer's own appetite.</li>
+<li><strong>Influence the specification.</strong> If the buyer runs a consultation, propose lots that a challenger can win.</li>
+</ol>
+<p>Waiting for publication on 2026-10-12 would leave only the bid period, which for an EU open procedure can be as short as 30 to 35 days, to do all of this.
+The last award drew a single bid, which shows limited observed competition. It does not show that the incumbent is weak.</p>
+<p>The same playbook works per rule: R2 alerts go to business development a year out; R1 alerts with a single bid go to
+challengers; R3 relaunch alerts go straight to bid teams because the call follows within weeks.</p>
+<h2 id="method-in-one-paragraph">Method in one paragraph</h2>
+<p>TED monthly bulk XML (eForms 2022-11 onward and R2.0.9 2018-2023) is parsed into notices and lots, cross-checked against the
+TED Search API on 54,254 overlapping notices (100% agreement on dates, CPV, durations, end dates and renewals; 99.9% on bids),
+and buyers are resolved by national ID, then by a unique normalised name. Each rule emits (buyer, CPV, window, evidence)
+rows. Rules are tuned on windows ending by 2025-05-31 and judged on windows starting after that date, against a timing null
+and a placebo. Heavy jobs (the 1.7M-prediction strict evaluation, the cascade sweep, the LLM reader on GH200 GPUs) ran on
+CSC's Roihu supercomputer.</p>
+  <div class="end">Generated from <a href="https://github.com/FrankPonce/foretender/blob/main/WRITEUP.md" target="_blank" rel="noopener">WRITEUP.md</a> in the repository. The numbers come from the scripts in <code>src/</code> and their outputs in <code>data/out/</code>.</div>
+  </article>
+</div>
+<script>
+const links = [...document.querySelectorAll('nav.toc a')];
+const heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll', () => {
+  let cur = heads[0];
+  for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h;
+  links.forEach(a => a.classList.toggle('on', !!cur && a.hash === '#' + cur.id));
+}, { passive: true });
+</script>
+</body></html>

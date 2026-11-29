@@ -11,7 +11,7 @@
 <body>
 <header class="nav">
   <a class="brand" href="#top"><img src="img/logo.svg" alt="">Foretender</a>
-  <nav><a href="#replay">Replay</a><a href="#results">Results</a><a href="#future">Future alerts</a><a href="#method">Method</a></nav>
+  <nav><a href="#replay">Replay</a><a href="#results">Results</a><a href="#future">Future alerts</a><a href="#method">Method</a><a href="report.html">Report</a></nav>
   <button class="btn sm filmbtn" data-film>▶ Watch the film</button>
 </header>
 
@@ -22,7 +22,7 @@
     <p class="eyebrow">PromptHack 05 · Viran challenge</p>
     <h1>Meet your next buyer <span class="hl">before the tender drops.</span></h1>
     <p class="lede">Find upcoming public purchases, see the evidence, and start preparing before publication.</p>
-    <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a><button class="btn ghost" data-film>▶ Watch the 1-minute film</button></div>
+    <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a><a class="lnk" href="report.html">Full report →</a><button class="btn ghost" data-film>▶ Watch the 1-minute film</button></div>
   </div>
   <aside class="case-card">
     <img src="img/r/town_es.webp" alt="A Basque town under the mountains, a red bus at its stop" class="cut float">
@@ -90,6 +90,33 @@
   </div>
  </div>
 </section>
+
+<section class="panel" id="model" data-label="Model"><div class="inner">
+  <p class="eyebrow">How the model works</p>
+  <h2>From 5.97 million notices to one alert you can check.</h2>
+  <div class="flow">
+    <div class="fs"><span class="fn">1</span><h3>Read every notice</h3>
+      <p>5.97M EU notices, 2018 to Nov 2026. Each becomes plain fields.</p>
+      <ul class="chips2"><li>buyer</li><li>object (CPV)</li><li>contract end</li><li>bids received</li><li class="hot">“next notice expected”</li></ul></div>
+    <i class="fa" aria-hidden="true"></i>
+    <div class="fs"><span class="fn">2</span><h3>Rules raise alerts</h3>
+      <p>Plain if-then rules. Each alert names a buyer, an object, a window and the quote that triggered it.</p>
+      <ul class="chips2"><li>contract clock</li><li class="hot">declared date</li><li>failed procedure</li><li>modification</li><li>cascades · end of life · LLM reader</li></ul></div>
+    <i class="fa" aria-hidden="true"></i>
+    <div class="fs"><span class="fn">3</span><h3>Did it happen?</h3>
+      <p>A hit is a later call by the same buyer, same 5-digit CPV, similar title, inside the window.</p>
+      <div class="match"><b>2021</b> “Año 2026” <em>→</em> <b>Oct 2026</b> same bus service</div></div>
+    <i class="fa" aria-hidden="true"></i>
+    <div class="fs gate"><span class="fn">4</span><h3>Beat the placebo</h3>
+      <p>Same buyer and object, timing borrowed from another alert. Real dates must do better.</p>
+      <ul class="verdict"><li class="ok">Declared date <b>1.36×</b></li><li class="ok">Buyer track record</li><li class="ok">Failed procedure</li><li class="no">Contract end alone 1.01×</li><li class="no">Cascades · end of life · LLM</li></ul></div>
+    <i class="fa" aria-hidden="true"></i>
+    <div class="fs out"><span class="fn">5</span><h3>An alert with its evidence</h3>
+      <p>Buyer, purchase, expected window, the quote and a link to the notice. Tune it on the dial.</p>
+      <div class="dialmini"><span>wide net · 35%</span><i></i><span>shortlist · 93.7%</span></div></div>
+  </div>
+  <p class="caveat">Every step is readable: no black box, no trained model. A new signal idea goes through steps 2 to 4 before it reaches a supplier.</p>
+</div></section>
 
 <section class="panel" id="comp" data-label="Competitors"><div class="inner">
   <div class="comp">
@@ -178,7 +205,7 @@
     <div><b>3</b><h3>Inspect opportunities and failures</h3><p>Every alert keeps its source notice and quote, so hits and misses can be read.</p></div>
   </div>
   <p class="lede">Foretender combines traceable alerts with a repeatable evaluation method, so new signal ideas can be tested before they reach suppliers.</p>
-  <div class="row"><a class="btn" href="https://github.com/FrankPonce/foretender/blob/main/WRITEUP.md">Read the full evaluation</a><a class="btn ghost" href="https://github.com/FrankPonce/foretender">Inspect the code</a></div>
+  <div class="row"><a class="btn" href="report.html">Read the full report</a><a class="btn ghost" href="https://github.com/FrankPonce/foretender">Inspect the code</a></div>
   <p class="foot">5.97M TED notices, 2018 to 27 November 2026; parser checked against the TED API on 54,254 notices. UK Find a Tender used only as an out-of-sample check. Heavy runs on CSC Roihu.</p>
 </div></section>
 </div></div>
