@@ -116,15 +116,25 @@ def process(row):
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
-    df = pd.read_parquet(src)
+    df = pd.read_parquet(src, columns=["tender_id", "notice_ref", "document_id", "filename", "text"])
     df = df[df.text.fillna("").str.len() > 200]
     df = df[df.text.str.contains(KW)]
     print(f"{len(df):,} documents with candidate passages", flush=True)
+    # SHARD="i/n" splits documents by id across n jobs; each shard writes <dst stem>.s<i>.jsonl.
+    # Documents already present in dst or any shard file are skipped, so runs are resumable.
+    import glob
     done = set()
-    if os.path.exists(dst):
-        done = {json.loads(l).get("document_id") for l in open(dst, encoding="utf-8")}
-    df["tender_id"] = df["tender_id"].astype(str)
+    for f in glob.glob(dst) + glob.glob(dst.replace(".jsonl", ".s*.jsonl")):
+        done |= {json.loads(l).get("document_id") for l in open(f, encoding="utf-8") if l.strip()}
+    shard = os.environ.get("SHARD")
+    if shard:
+        i, n = map(int, shard.split("/"))
+        df = df[df.document_id % n == i]
+        dst = dst.replace(".jsonl", f".s{i}.jsonl")
+    import uuid
+    df["tender_id"] = df["tender_id"].map(lambda v: str(uuid.UUID(bytes=v)) if isinstance(v, (bytes, bytearray)) else str(v))
     rows = [r for r in df.to_dict("records") if r.get("document_id") not in done]
+    print(f"{len(rows):,} documents to do in this run -> {dst}", flush=True)
     with open(dst, "a", encoding="utf-8") as out, ThreadPoolExecutor(WORKERS) as ex:
         for i, res in enumerate(ex.map(process, rows), 1):
             for x in res or [{"document_id": rows[i - 1].get("document_id"), "none": True}]:

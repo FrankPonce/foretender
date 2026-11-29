@@ -20,7 +20,10 @@ from harness import PRED_COLS
 
 A_K, B_K = 5, 4
 LAG_LO, LAG_HI = 30, 730
-MIN_BUYERS, MIN_LIFT, MIN_CONF = 8, 3.0, 0.05
+import os
+MIN_BUYERS = int(os.environ.get("CASCADE_MIN_BUYERS", 8))
+MIN_LIFT = float(os.environ.get("CASCADE_MIN_LIFT", 3.0))
+MIN_CONF = float(os.environ.get("CASCADE_MIN_CONF", 0.05))
 
 
 def _events(n: pd.DataFrame, k: int, forms) -> pd.DataFrame:
