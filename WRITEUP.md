@@ -198,6 +198,43 @@ The additive scorecard (buyer × CPV class × half-year, points per explicit sig
 at the top: 93.3% vs 88.7% for the 300 highest-scored units and 93.3% vs 88.3% for the top 1,000. Below the top 3,000
 units history alone does as well.
 
+### The tuning dial: fewer false positives or fewer false negatives
+
+Viran asked what to tune to trade false positives against false negatives. One table answers it. The denominator for
+false negatives is every call on the test period (2025-06-01 to 2026-11-27) that re-tenders an object the same buyer had
+already tendered in the previous 8 years: 294,195 of 670,727 calls. Precision and "caught" both use the strict match
+(same buyer, same 5-digit CPV, similar title).
+
+| Setting (turn the dial down for fewer false alerts) | Alerts | Right | False alerts | Re-tenders caught | Share caught | Median warning |
+|---|---:|---:|---:|---:|---:|---:|
+| 1. Every rule, including PINs (R0-R4) | 124,748 | 35.1% | 80,975 | 26,241 | 8.9% | 49 days |
+| 2. Rules R1-R4, no PINs | 107,765 | 32.5% | 72,794 | 22,689 | 7.7% | 56 days |
+| 3. Contract end dates only (R1) | 36,164 | 26.9% | 26,431 | 7,876 | 2.7% | 91 days |
+| 4. Contract end, no renewal stated | 31,387 | 29.0% | 22,279 | 7,341 | 2.5% | 88 days |
+| 5. 90% rule list (buyer track record) | 2,129 | 91.2% | 187 | 748 | 0.25% | 32 days |
+| 6. 95% rule list | 1,300 | 93.7% | 82 | 328 | 0.11% | 34 days |
+
+The knobs, in the order they matter:
+1. **Which rules fire.** Rules R1 to R4 add 22,689 caught re-tenders that a PIN feed alone never shows, at the cost of about three false alerts per right one.
+2. **Renewal status.** When the award states renewals, expiry alerts are right 13.5% of the time; with no renewals left, 30.5%. Holding back alerts with renewals remaining removes false positives almost for free (setting 4).
+3. **The buyer's punctuality.** Restricting to buyers whose earlier alerts came true on time is the strongest false-positive knob: 93.7% right. It cuts recall to a sliver, so it suits a sales team that staffs bids, not a market scan.
+4. **Window width.** Wider windows catch more and warn earlier but are less precise. The windows here are set on the calibration period only.
+
+False negatives are worse than false positives for Viran's customers, so a sensible default is setting 2 or 4 for the
+discovery feed, with setting 5 or 6 marked as "high confidence" inside it. The same re-tender can be caught by several
+alerts, so "caught" counts calls, not alerts.
+
+### A test bench for new signal ideas
+
+Viran said a trustworthy way to test signals beats one proven signal. The strict match plus the placebo is that test
+bench, and every result in this write-up came out of it. We put ten signal ideas through it; four held (R2 declared
+dates, R3 failed procedures, buyer punctuality, single bid begets single bid) and the rest are listed below as failures.
+
+To test a customer's idea:
+1. Write it as a rule that emits rows of (buyer, CPV codes, signal date, window start, window end, evidence text). Twenty to fifty lines of Python; see `src/rules.py`.
+2. Run `src/strict_eval.py`. It tunes nothing, scores calibration (windows ending by 2025-05-31) and test separately, and reports the hit rate, the timing null, the placebo with the same buyer, object and window length, warning days, and whether a PIN existed.
+3. Accept the idea only if it beats the placebo on both periods. If it only beats the random-timing null, it carries information about *what* but not *when*.
+
 ## What did not work
 
 * **Mined demand cascades** ("after buying A, buyers tender B"). Mined on data to mid-2023 with a self-controlled lift
