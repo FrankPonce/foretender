@@ -256,7 +256,19 @@ To test a customer's idea:
 
 ## Out-of-sample country: the United Kingdom
 
-TBD
+The UK left TED in 2021, so no UK notice was used to design or tune any rule. We pulled UK Find a Tender (OCDS API,
+2021-01 to 2026-11, 70 of 71 months; March 2026 failed to download) and applied the same rules unchanged: 42,707 calls,
+28,427 planning and pipeline notices, 67,937 contracts with an end date. Metric: a call by the same buyer in the same
+4-digit CPV class inside the window, against the random-timing null (the stricter placebo was not run for the UK).
+
+| UK signal | Alerts | Hit rate | Random-timing null | Lift | Rare buyer × class pairs: lift |
+|---|---:|---:|---:|---:|---:|
+| Contract end date (UK-R1) | 1,769 | 33.6% | 32.5% | 1.04× | 1.07× (780 alerts) |
+| Buyer's own planning / pipeline notice (UK-R0) | 19,579 | 50.1% | 39.4% | **1.27×** | **1.41×** (14,417 alerts) |
+
+The EU finding replicates in a country the rules never saw: a contract end date says little about *when* the next call
+comes. Where buyers are required to publish forward plans (UK pipeline notices since February 2025), those plans do
+carry timing. For EU suppliers, the nearest equivalent is the 5% of buyers who fill in the "next notice" field.
 
 ## How a supplier uses an alert
 
