@@ -21,17 +21,16 @@
   <div class="hero-txt">
     <p class="eyebrow">PromptHack 05 · Viran challenge</p>
     <h1>Meet your next buyer <span class="hl">before the tender drops.</span></h1>
-    <p class="lede">Foretender tests public procurement signals against a placebo, then turns the ones that work into alerts.
-      Every alert names the buyer, the purchase, the expected window, and the notice that says so.</p>
+    <p class="lede">Find upcoming public purchases, see the evidence, and start preparing before publication.</p>
     <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a></div>
   </div>
   <aside class="case-card">
-    <img src="img/r/depot.webp" alt="A municipal utility depot, its vehicles and an insurance policy stamped with one bid" class="cut float">
+    <img src="img/r/town_es.webp" alt="A Basque town under the mountains, a red bus at its stop" class="cut float">
     <div class="cc-body">
-      <p class="tagline"><b>Komunala Sevnica · Insurance</b><span>Historical replay · 30 September 2025</span></p>
-      <p>Property, vehicle and liability cover ends <b>31 December 2026</b>. The previous award received <b>one bid</b>.</p>
-      <p class="act"><b>Action:</b> validate the timetable and start preparing underwriting information.</p>
-      <a class="lnk" href="https://ted.europa.eu/en/notice/-/detail/647235-2021" target="_blank" rel="noopener">View the original evidence →</a>
+      <p class="tagline"><b>Arrasate-Mondragón · Urban buses</b><span>Historical replay · 1 July 2025</span></p>
+      <p>In its 2021 bus tender the town filled in the field for its next notice: <b>“Año 2026.”</b></p>
+      <p class="act"><b>Action:</b> confirm the timetable and line up vehicles, depot space and drivers.</p>
+      <a class="lnk" href="https://ted.europa.eu/en/notice/-/detail/069359-2021" target="_blank" rel="noopener">View the original evidence →</a>
     </div>
   </aside>
 </div></section>
@@ -41,9 +40,9 @@
   <p class="eyebrow">What could you have known?</p>
   <h2>Pick a case. See only what was public then. Then open the outcome.</h2>
   <div class="tabs" role="tablist">
-    <button role="tab" data-case="0" aria-selected="true">Insurance</button>
-    <button role="tab" data-case="1">Urban buses</button>
-    <button role="tab" data-case="2">Grid works</button>
+    <button role="tab" data-case="0" aria-selected="true">Urban buses</button>
+    <button role="tab" data-case="1">Grid works</button>
+    <button role="tab" data-case="2">Insurance</button>
     <button class="auto" id="auto" aria-pressed="true"><span class="ai">❚❚</span> Autoplay on<i class="abar" id="abar"></i></button>
   </div>
   <div class="replay">
@@ -92,11 +91,27 @@
  </div>
 </section>
 
+<section class="panel" id="comp" data-label="Competitors"><div class="inner">
+  <div class="comp">
+    <div>
+      <p class="eyebrow">Your competitor's public customers</p>
+      <h3>Name a competitor. Get a list of candidate re-tenders to check.</h3>
+      <p class="small">Exact supplier-name matching on past award notices, crossed with open alerts. These are candidates, not confirmed re-tenders: an expiring contract may have been a one-off project. Companies only; 2,500 suppliers.</p>
+      <div class="chips">Try: <button data-q="Siemens Mobility GmbH">Siemens Mobility</button><button data-q="STRABAG AG">STRABAG</button><button data-q="MAN Truck &amp; Bus Deutschland GmbH">MAN Truck &amp; Bus</button></div>
+      <div class="search"><input id="cq" list="clist" placeholder="Type a supplier name…" autocomplete="off"><datalist id="clist"></datalist></div>
+    </div>
+    <div id="cres" class="cres"><p class="small muted">Results appear here.</p></div>
+  </div>
+ </div>
+</section>
+
+
+
 <!-- 4 · RESULTS -->
 <section class="panel" id="results" data-label="Results"><div class="inner">
   <p class="eyebrow">Three examples aren't enough</p>
   <h2>Here are all the results, including the misses.</h2>
-  <p class="lede">Every setting is scored the same way on alerts whose windows open after 31 May 2025, against what TED published up to 27 November 2026. Choose what matters to you.</p>
+  <p class="lede">Every signal must beat a placebo: the same buyer and object with the timing borrowed from another alert. If real dates do no better, the signal carries no timing information. Every setting is scored the same way on alerts whose windows open after 31 May 2025, against what TED published up to 27 November 2026. Choose what matters to you.</p>
   <div class="row modes">
     <button class="mode" data-k="1" aria-pressed="true">Find more opportunities</button>
     <button class="mode" data-k="5" aria-pressed="false">Prioritise reliable alerts</button>
@@ -152,18 +167,6 @@
   <div class="cards" id="fut"></div>
 
 </div></section>
-<section class="panel" id="comp" data-label="Competitors"><div class="inner">
-  <div class="comp">
-    <div>
-      <p class="eyebrow">Your competitor's contracts are about to reopen</p>
-      <h3>Name a competitor. See which of their public customers to start researching.</h3>
-      <p class="small">Exact supplier-name matching on past award notices, crossed with open alerts. Companies only; 2,500 suppliers with two or more open alerts.</p>
-      <div class="search"><input id="cq" list="clist" placeholder="Try Siemens Mobility GmbH, SWECO Sverige AB, STRABAG AG…" autocomplete="off"><datalist id="clist"></datalist></div>
-    </div>
-    <div id="cres" class="cres"><p class="small muted">Results appear here.</p></div>
-  </div>
- </div>
-</section>
 
 <!-- 7 · METHOD -->
 <section class="panel" id="method" data-label="Method"><div class="inner">

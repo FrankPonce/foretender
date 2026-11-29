@@ -4,15 +4,6 @@ const fmtD = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day
 
 /* ---------- replay ---------- */
 const CASES = [
-  { img: "img/r/depot.webp", alt: "A utility depot, its vehicles and an insurance policy",
-    src: "647235-2021", srcDate: "2021-12-17", srcKind: "Award notice",
-    quote: "Zavarovanje premoženja, vozil in odgovornosti v obdobju od 1.1.2022 do 31.12.2026 · Number of tenders received: 1",
-    ctx: "Komunala Sevnica (Slovenia) insured property, vehicles and liability for five years; one insurer bid.",
-    alert: "2025-09-30", buy: "Property, vehicle and liability insurance from 1 January 2027",
-    win: "30 Sep 2025 to 2 Mar 2027", sig: "Contract end date + single bid last time",
-    pub: "2026-10-12", tno: "700497-2026", ttitle: "Zavarovanje premoženja, vozil in odgovornosti v obdobju od 1.1.2027 do 31.12.2031",
-    act: "Use the extra time to prepare the difficult parts.",
-    steps: ["Validate the procurement timetable with the buyer's published plans.", "Review the previous fleet, property and liability requirements.", "Prepare references and arrange suitable capacity or reinsurance partners."] },
   { img: "img/r/town_es.webp", alt: "A Basque town under the mountains, a red bus at its stop",
     src: "069359-2021", srcDate: "2021-02-10", srcKind: "Contract notice, field “next notices expected”",
     quote: "Año 2026.",
@@ -31,6 +22,15 @@ const CASES = [
     pub: "2026-01-06", tno: "4503-2026", ttitle: "EU-udbud af anlæg, drift og vedligehold af elforsyningsnettet",
     act: "Use the months to build a consortium that can carry the scope.",
     steps: ["Confirm the 2026 timetable and lot structure.", "Map the 2018 scope and who delivered it.", "Secure crews, equipment and partners for a contract estimated at 1.63 billion DKK."] },
+  { img: "img/r/depot.webp", alt: "A utility depot, its vehicles and an insurance policy",
+    src: "647235-2021", srcDate: "2021-12-17", srcKind: "Award notice",
+    quote: "Zavarovanje premoženja, vozil in odgovornosti v obdobju od 1.1.2022 do 31.12.2026 · Number of tenders received: 1",
+    ctx: "Komunala Sevnica (Slovenia) insured property, vehicles and liability for five years; one insurer bid.",
+    alert: "2025-09-30", buy: "Property, vehicle and liability insurance from 1 January 2027",
+    win: "30 Sep 2025 to 2 Mar 2027", sig: "Contract end date + single bid last time",
+    pub: "2026-10-12", tno: "700497-2026", ttitle: "Zavarovanje premoženja, vozil in odgovornosti v obdobju od 1.1.2027 do 31.12.2031",
+    act: "Use the extra time to prepare the difficult parts.",
+    steps: ["Validate the procurement timetable with the buyer's published plans.", "Review the previous fleet, property and liability requirements.", "Prepare references and arrange suitable capacity or reinsurance partners."] }
 ];
 const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 function showCase(i) {
@@ -121,9 +121,9 @@ function loadSup() {
 function showSup(s0) {
   const s = { n: s0.n, o: s0.o.filter((o) => o.we >= "2026-12-15") };
   const cnt = s.o.length;
-  $("#cres").innerHTML = `<p class="ch">${s.n}: ${cnt}${s0.o.length === 30 ? "+" : ""} public contracts with an open or upcoming re-tender window</p>` + s.o.map((o) => `<div class="co">
+  $("#cres").innerHTML = `<p class="ch">${s.n}: ${cnt}${s0.o.length === 30 ? "+" : ""} candidate re-tenders to check</p>` + s.o.map((o) => `<div class="co">
     <b>${o.b}</b> <span class="y">(${o.c})</span><br>${o.t}<br>
-    <span class="w">Window ${o.ws} → ${o.we}</span> · <span class="y">${RULE[o.rule] || o.rule}${o.bids != null ? ` · last time ${o.bids} bid${o.bids === 1 ? "" : "s"}` : ""}</span><br>
+    <span class="w">Window ${o.ws} → ${o.we}</span> · <span class="y">${(o.rule.startsWith("R2") ? "Declared next-notice date" : "Expiry-based candidate · recurrence unconfirmed")}${o.bids != null ? ` · last time ${o.bids} bid${o.bids === 1 ? "" : "s"}` : ""}</span><br>
     <span class="y">${o.why} Evidence: ${ted(o.src)}</span></div>`).join("");
 }
 const cq = $("#cq");
@@ -264,3 +264,5 @@ const _frame = frame;
 frame = function () { _frame(); track.style.transform = `translate3d(${-xCur * 100}vw,0,0)`; };
 if (at) xCur = targetX();
 requestAnimationFrame(loop);
+
+document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", async () => { cq.value = b.dataset.q; await onQ(); }));
