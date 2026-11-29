@@ -47,7 +47,10 @@ def main():
     P = con.execute("SELECT * EXCLUDE (cpvs) FROM p").df()
     P = P[~P.pred_id.isin(done.pred_id)].copy()
     P["value"] = P[["total_value", "est_value"]].max(axis=1)
-    P = P.sort_values(["value"], ascending=False).drop_duplicates(["buyer_key", "title"])
+    # typed-in placeholders (999 bids, 10^12 values) are treated as missing, not as huge contracts
+    P.loc[(P.value >= 5e8) | (P.value < 1e3), "value"] = float("nan")
+    P = P[~P.evidence.str.contains(r"9{3,} bid", regex=True)]
+    P = P.sort_values(["window_start", "value"], ascending=[True, False]).drop_duplicates(["buyer_key", "title"])
     P.to_csv(os.path.join(OUT, "live_alerts.csv"), index=False)
     print(f"{len(P):,} live alerts (window open or opening by {HORIZON:%Y-%m-%d}); by rule:\n{P.rule.value_counts().to_string()}")
     L = [f"# Live alerts as of {pd.Timestamp(data_end):%Y-%m-%d} (no matching call published yet)", ""]

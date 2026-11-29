@@ -1,16 +1,16 @@
-# Win before the tender drops: which public signals actually see a tender coming
+# Foretender: which public signals actually see a tender coming
 
 We tested whether contract-expiry alerts give real foresight. Under broad category matching they barely beat
 chance: 57.8% of expiry alerts were followed by a call in the same CPV class, but a window of the same length
 placed at random after the signal caught one 57.2% of the time. Big buyers tender everything all the time.
 
 So we asked a narrower question: which signals predict the **specific** purchase (same buyer, same object), early
-enough for a supplier to act, better than a placebo that already knows the buyer and the object? Three did:
-dates the buyer writes down itself, contract end dates, and failed procedures. Two ideas that sounded clever
-did not, and we report those too.
+enough for a supplier to act? Dates the buyer writes down itself beat a placebo that already knows the buyer and the
+object by 1.34×, and contract end dates by 1.09-1.14×. Failed procedures beat a random-timing null by 1.40× but give
+weeks, not months. Mined purchase cascades and software end-of-life dates looked promising and failed the same test.
 
 Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
-scored out of sample. Code and every number: <https://github.com/FrankPonce/tender-foresight>.
+scored out of sample. Code and every number: <https://github.com/FrankPonce/foretender>.
 
 ## Three verified cases
 
@@ -54,7 +54,7 @@ The same pattern holds for La Biennale di Venezia's café "All'ombra del leone" 
 ### What went wrong, and what the rule should do next time
 
 * **Renewal options.** Rennes Métropole's road-salt framework ([469765-2025](https://ted.europa.eu/en/notice/-/detail/469765-2025)) has an end date of 2026-09-01, but the title says "programme 2025 - 2029" and the award allows up to 3 renewals. The stated end is the first period only; no call came in 2026. The contract clock should move the window by the renewal periods when the award states them. On test, contract-clock alerts whose award states renewals were followed by the same-object call 13% of the time, against 25-32% without (calibration: 14-16% against 30-31%).
-* **Lookalike matches.** Our strict matcher paired Terna's "Fornitura di strumenti di Digital Trust" (2024) with "Fornitura di prodotti e servizi RedHat" (2026) because both share the words *fornitura*, *servizi* and the CPV class. These are different purchases. The same happened with Finland's FAIMS aeronautical information system and a later resource management system. Generic procurement words should not count toward title overlap; until they are removed, a human checks every flagship case.
+* **Lookalike matches.** Our strict matcher paired Terna's "Fornitura di strumenti di Digital Trust" (2024) with "Fornitura di prodotti e servizi RedHat" (2026) because both share the words *fornitura*, *servizi* and the CPV class. These are different purchases, and so were Finland's FAIMS aeronautical information system and a later resource management system. The matcher now ignores generic procurement words in 12 languages, all numbers below use it, and every case we publish was read by a person.
 * **One-off purchases.** An ex-post evaluation of a 2014-2020 programme (Sachsen) has an end date but will never be re-tendered. The rule cannot tell one-off studies from recurring services yet.
 
 ## Results: a fair comparison
@@ -85,11 +85,27 @@ How to read it:
   never had a PIN. This is demand the usual early-warning channel did not show.
 * **The contract clock adds modest timing information** (1.09-1.14×) but catches 6,363 distinct calls, 82% of them
   without a PIN, with a median 90 days of warning after the window opens (and the end date was public years earlier).
-* **Failed procedures are relaunched quickly.** The median warning is 29 days and many relaunches appear the next day.
-  Useful for bid teams already preparing, not as foresight.
+* **Failed procedures are relaunched quickly.** The median warning is 29 days and many relaunches appear the next day,
+  so this alert mostly helps bid teams who already prepared for the first round.
 * **Precision is far from 100% even for the cleanest expiry alerts.** Of 456 test alerts with an explicit end date and
   a contract period in the title, 34% were followed by the same-object call inside the window. Renewals, extensions,
   frameworks, retitled calls and below-threshold re-tenders all leave TED silent.
+
+### What the rules add to PIN alerts
+
+A tender alert service that watches PINs and market consultations would have caught 7,713 distinct same-object calls on
+the test period. The other rules caught 23,030, of which only 673 overlap with the PIN alerts.
+
+| Rules | Distinct calls caught | Not caught by the PIN rule | With no PIN at all | Median warning |
+|---|---:|---:|---:|---:|
+| R0 PIN baseline | 7,713 | n/a | n/a | 37 days |
+| R1 contract clock | 7,960 | 7,681 | 6,631 | 91 days |
+| R2 declared recurrence | 630 | 619 | 595 | 97 days |
+| R3 failed procedure | 14,235 | 13,904 | 12,290 | 38 days |
+| R4 modification | 1,952 | 1,822 | 1,420 | 105 days |
+| R1-R4 together | 23,030 | 22,357 | 19,469 | 56 days |
+
+These come at a price in precision (the table above), so a user picks rules by what a false alert costs them.
 
 ### The confidence tier
 
