@@ -24,6 +24,8 @@ The story in four findings (test period: windows opening after mid-2025, judged 
 
 How a supplier uses it: an insurer gets the Sevnica alert in September 2025, reads the 2021 documents, asks the buyer about a market consultation, prepares the fleet and property schedule and reinsurance capacity, and lines up a broker. Waiting for publication leaves 30 to 35 days for all of that. Alerts are ranked: final term (no renewals left: 30.5% followed by the same tender vs 13.5% when renewals remain) + punctual buyer + single-bid history = pursue now.
 
+The tuning dial (Viran asked what to tune for fewer false positives or negatives): every rule gives 124,748 test alerts, 35% right, and catches 8.9% of all re-tenders; contract ends with no renewals left are 29% right; the punctual-buyer rule list is 93.7% right but catches 0.1%. Knobs: which rules fire, renewal status, buyer punctuality, window width. The same harness tests any new signal idea against the placebo in about 30 lines of code.
+
 What we tried that failed, and why it matters:
 - Mined "after A, buyers tender B" cascades: no better than chance over 27 settings.
 - Software end of life (buyers naming Windows 10, ESXi 7...): 13.2% vs 12.6% placebo.

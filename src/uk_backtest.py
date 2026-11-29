@@ -49,7 +49,7 @@ def _cpvs(t):
 def load():
     calls, plans, ends = [], [], []
     lotdur = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, "data", "uk", "fts", "*.jsonl.gz"))):
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "uk", "fts", "*.jsonl.gz")) + glob.glob(os.path.join(ROOT, "data", "uk", "fts2", "*.jsonl.gz"))):
         for line in gzip.open(f, "rt", encoding="utf-8"):
             r = json.loads(line)
             tag, t = set(r.get("tag") or []), r.get("tender") or {}
