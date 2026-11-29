@@ -13,7 +13,8 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "site/index.html"
+          "site/index.html",
+          "site/report.html"
         ],
         "createdAt": "2026-11-29T09:09:33.376Z",
         "reason": "FAF8F3 paper is Foretender's existing brand colour (README badges), chosen before this page"
