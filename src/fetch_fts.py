@@ -13,7 +13,7 @@ import time
 import requests
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = os.path.join(ROOT, "data", "uk", "fts")
+OUT = os.environ.get("FTS_OUT") or os.path.join(ROOT, "data", "uk", "fts")
 API = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
 
 

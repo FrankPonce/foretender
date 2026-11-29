@@ -85,6 +85,15 @@ def features(P):
     X["past_calls_2_7"] = P.past_calls_3y.between(2, 7)
     X["past_calls_8+"] = P.past_calls_3y >= 8
     X["window_le_12m"] = (P.window_end - P.window_start).dt.days <= 366
+    # two independent sources agree: the title's period ends in the year the contract is said to end
+    yrs = P.title.fillna("").str.findall(r"(?:19|20)\d\d")
+    end_y = pd.to_datetime(P.contract_end, errors="coerce").dt.year
+    X["title_period_matches_end"] = [bool(y) and pd.notna(e) and int(y[-1]) == int(e) for y, e in zip(yrs, end_y)]
+    X["other_rule_agrees"] = P.other_rule_agrees
+    for d in ("66", "90", "60", "55", "09", "79", "50", "45", "72", "33", "34", "71", "48", "30", "15", "85"):
+        X[f"cpv_div={d}"] = P.cpv_main.fillna("").str[:2] == d
+    for c in P.buyer_country.value_counts().index[:14]:
+        X[f"country={c}"] = P.buyer_country == c
     return X.astype(bool)
 
 
@@ -95,17 +104,29 @@ def main():
     P["cpv5s"] = P.cpvs.apply(lambda c: sorted({x[:5] for x in c if isinstance(x, str) and len(x) >= 5}) if c is not None else [])
     P = P.merge(prior_same_object(P), on="pred_id", how="left")
     P["prior_same_object"] = P.prior_same_object.fillna(0).astype(int)
+    con = duckdb.connect()
+    con.execute(f"SET memory_limit='{os.environ.get('DUCK_MEM', '150GB')}'; SET threads=32")
+    con.register("q", P[["pred_id", "rule", "buyer_key", "window_start", "window_end", "cpv5s"]])
+    ag = con.execute("""
+      WITH e AS (SELECT pred_id, split_part(rule, '_', 1) AS fam, buyer_key, window_start, window_end, unnest(cpv5s) AS cpv5 FROM q)
+      SELECT DISTINCT a.pred_id FROM e a JOIN e b ON a.buyer_key = b.buyer_key AND a.cpv5 = b.cpv5
+        AND substr(a.fam, 1, 2) <> substr(b.fam, 1, 2) AND a.window_start <= b.window_end AND b.window_start <= a.window_end""").df()
+    P["other_rule_agrees"] = P.pred_id.isin(ag.pred_id)
     X = features(P)
     cal, test = (P.split == "calibration").values, (P.split == "test").values
-    y = P.strict_hit.values
+    tcol = os.environ.get("TARGET_COL", "strict_hit")  # strict_hit (same object) or class_hit (same buyer, CPV class)
+    y = P[tcol].fillna(False).astype(bool).values
     print(f"calibration {cal.sum():,} (strict base {y[cal].mean():.3f}), test {test.sum():,} (strict base {y[test].mean():.3f})", flush=True)
+    if os.environ.get("HISTORY_ONLY") == "1":  # comparison: buyer history, CPV and country only, no signal facts
+        X = X[[c for c in X.columns if c.startswith(("past_calls", "prior_same_object", "cpv_div=", "country="))]]
     cols = list(X.columns)
     Xv = X.values
-    kept = []
+    kept, best = [], []
+    tag = os.environ.get("TAG", "")
     for k in (1, 2, 3):
         for combo in itertools.combinations(range(len(cols)), k):
             names = [cols[i] for i in combo]
-            if sum(n.startswith("rule=") for n in names) > 1:
+            if sum(n.startswith("rule=") for n in names) > 1 or sum(n.startswith("country=") for n in names) > 1 or sum(n.startswith("cpv_div=") for n in names) > 1:
                 continue
             m = Xv[:, combo].all(axis=1)
             n_c = int((m & cal).sum())
@@ -113,15 +134,20 @@ def main():
                 continue
             h_c = int((m & cal & y).sum())
             lb = wilson_lb(h_c, n_c)
+            if lb >= 0.9:
+                best.append(dict(rule=" AND ".join(names), cal_support=n_c, cal_precision=h_c / n_c, cal_wilson_lb=lb))
             if h_c / n_c >= TARGET and lb >= LB:
                 kept.append(dict(rule=" AND ".join(names), k=k, cal_support=n_c, cal_precision=h_c / n_c, cal_wilson_lb=lb,
                                  test_support=int((m & test).sum()), test_precision=(y[m & test].mean() if (m & test).any() else np.nan)))
     R = pd.DataFrame(kept)
+    B = pd.DataFrame(best, columns=["rule", "cal_support", "cal_precision", "cal_wilson_lb"]).sort_values("cal_wilson_lb", ascending=False)
+    B.head(60).to_csv(os.path.join(OUT, f"rulelist_best{tag}.csv"), index=False)
+    print(B.head(25).round(4).to_string(index=False), flush=True)
     if R.empty:
         print("no conjunction reached the target on calibration")
         return
     R = R.sort_values(["cal_wilson_lb", "cal_support"], ascending=False)
-    R.to_csv(os.path.join(OUT, "rulelist_rules.csv"), index=False)
+    R.to_csv(os.path.join(OUT, f"rulelist_rules{tag}.csv"), index=False)
     print(R.head(40).round(4).to_string(index=False), flush=True)
     tier = np.zeros(len(P), bool)
     for r in R.rule:
@@ -140,10 +166,10 @@ def main():
                          hits_no_prior_pin=int((t & P.no_prior_pin.values).sum())))
     T = pd.DataFrame(rows)
     T["placebo_lift"] = T.real_on_placebo_subset / T.placebo_precision
-    T.to_csv(os.path.join(OUT, "rulelist_tier.csv"), index=False)
+    T.to_csv(os.path.join(OUT, f"rulelist_tier{tag}.csv"), index=False)
     pd.set_option("display.width", 250)
     print(T.round(4).to_string(index=False))
-    P[tier & test].drop(columns=["cpvs", "cpv5s"]).to_parquet(os.path.join(OUT, "rulelist_tier_test.parquet"), index=False)
+    P[tier & test].drop(columns=["cpvs", "cpv5s"]).to_parquet(os.path.join(OUT, f"rulelist_tier_test{tag}.parquet"), index=False)
     print(P[tier & test].rule.value_counts().to_string())
 
 

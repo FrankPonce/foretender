@@ -30,6 +30,8 @@ from harness import NOTICES  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "out")
 JACC = float(os.environ.get("JACC", "0.25"))
+# generic procurement words that say nothing about the object; ignored by the title matcher
+STOP = "['aanbesteding','accord','acquisition','acquisto','adquisicion','adquisición','affidamento','agreement','aperta','appalto','aquisição','arbeiten','ausschreibung','avtal','beschaffung','cadre','contract','contracts','contratacion','contratación','contrato','deliveries','delivery','diensten','dienstleistung','dienstleistungen','dienstverlening','divers','dobava','dodávka','dodávky','dostawa','dostawy','equipment','fornecimento','fornitura','forniture','fourniture','fournitures','framework','gara','goods','hankinnat','hankinta','lavori','leistung','leistungen','leverans','levering','leveringen','lieferung','lieferungen','lot','lots','maintenance','marche','marché','marchés','obras','offentliche','open','overeenkomst','palvelu','palvelut','poskytování','prestation','prestations','prestação','procedura','procedure','procurement','prodotti','product','products','provision','public','puitejärjestelyä','purchase','raamovereenkomst','rahmenvereinbarung','rahmenvertrag','ramavtal','realizacja','related','relativi','service','services','servicio','servicios','servizi','servizio','serviços','služby','storitve','suministro','suministros','supplies','supply','support','swiadczenie','system','systems','tender','tjänster','travaux','upphandling','usluga','usług','usługi','vari','various','vergabe','verschiedene','work','works','zakázka','zamowienie','zamówienie','öffentliche','świadczenie']"
 NULL_STARTS = 60
 PLACEBO_K = int(os.environ.get("PLACEBO_K", "5"))
 
@@ -57,8 +59,8 @@ def main():
       WITH pc AS (SELECT DISTINCT pred_id, buyer_key, signal_date, source_procedure_id, title, substr(cpv, 1, 5) AS cpv5
                   FROM (SELECT *, unnest(cpvs) AS cpv FROM p) WHERE length(cpv) >= 5),
       j AS (SELECT pc.pred_id, c.pub_no, c.pub_date, c.title AS call_title,
-              list_distinct(list_filter(regexp_split_to_array(lower(pc.title), '[^[:alnum:]]+'), lambda x: length(x) >= 4)) AS a,
-              list_distinct(list_filter(regexp_split_to_array(lower(c.title), '[^[:alnum:]]+'), lambda x: length(x) >= 4)) AS b
+              list_distinct(list_filter(regexp_split_to_array(lower(pc.title), '[^[:alnum:]]+'), lambda x: length(x) >= 4 AND NOT list_contains({STOP}, x))) AS a,
+              list_distinct(list_filter(regexp_split_to_array(lower(c.title), '[^[:alnum:]]+'), lambda x: length(x) >= 4 AND NOT list_contains({STOP}, x))) AS b
             FROM pc JOIN c ON pc.buyer_key = c.buyer_key AND pc.cpv5 = c.cpv5 AND c.pub_date > pc.signal_date
              AND (pc.source_procedure_id IS NULL OR c.procedure_id IS NULL OR c.procedure_id <> pc.source_procedure_id))
       SELECT pred_id, pub_no, pub_date, call_title,
