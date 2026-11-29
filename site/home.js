@@ -233,3 +233,34 @@ const at = new URLSearchParams(location.search).get("at");
 if (at) { const i = panels.findIndex((p) => p.id === at); if (i >= 0) { document.body.classList.add("frozen"); scrollTo(0, yOf(i) + 1); } }
 fit(); frame();
 document.fonts?.ready.then(() => { fit(); });
+
+/* ================= fluid motion: eased track + per-element parallax at uneven rates ================= */
+const PAR = panels.map((p) => {
+  const els = [...p.querySelectorAll(".inner > *, .hero-txt > *, .col, .fc, .stats > div, .steps > div, .tabs, .tl, .sig tr, .comp > *, .action > *, .row > *")]
+    .filter((e) => !e.classList.contains("float"));
+  // deterministic, uneven depths: neighbours never share a rate
+  return els.map((e, k) => ({ e, dx: [0.10, 0.34, 0.20, 0.46, 0.14, 0.38, 0.26, 0.52][k % 8] * (k % 3 === 2 ? -0.6 : 1), dy: [3, -4, 6, -2, 5, -5, 2, -6][k % 8] }));
+});
+let xCur = 0;
+const targetX = () => {
+  const f = scrollY / (SEG * innerHeight), i = Math.min(N - 1, Math.floor(f)), t = f - i;
+  return i >= N - 1 ? N - 1 : i + ease(Math.max(0, (t - HOLD) / (1 - HOLD)));
+};
+function loop() {
+  const tx = targetX();
+  xCur += (tx - xCur) * (reduceM || document.body.classList.contains("frozen") ? 1 : 0.11);
+  if (Math.abs(tx - xCur) < 0.0004) xCur = tx;
+  track.style.transform = `translate3d(${-xCur * 100}vw,0,0)`;
+  panels.forEach((p, k) => {
+    const d = k - xCur;                       // -1..1 while a panel is entering/leaving
+    if (Math.abs(d) > 1.2) return;
+    PAR[k].forEach(({ e, dx, dy }) => { e.style.translate = reduceM ? "" : `${-d * dx * 24}vw ${Math.abs(d) * dy}vh`; });
+  });
+  $("#rf").style.width = `${(xCur / (N - 1)) * 100}%`;
+  requestAnimationFrame(loop);
+}
+// the scroll handler keeps active-state/ribbon; the loop now owns the track position
+const _frame = frame;
+frame = function () { _frame(); track.style.transform = `translate3d(${-xCur * 100}vw,0,0)`; };
+if (at) xCur = targetX();
+requestAnimationFrame(loop);
