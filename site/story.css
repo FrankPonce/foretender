@@ -532,3 +532,6 @@ mark.mk.red { background-image: linear-gradient(transparent 55%, #F87171 55%); }
 .lcard .lq mark.mk { background: #F2B84B; color: #0F1B2D; }
 body.dark .bar a.lnk, body.dark .bar .lnk { opacity: 1 !important; color: #E2E8F0; }
 .rstop span { font-size: 11.5px; }
+
+.gap { padding: 0 16px; }
+.tbar span { left: 20px; }
