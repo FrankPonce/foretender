@@ -84,6 +84,9 @@ def features(P):
     X["past_calls_0_1"] = P.past_calls_3y <= 1
     X["past_calls_2_7"] = P.past_calls_3y.between(2, 7)
     X["past_calls_8+"] = P.past_calls_3y >= 8
+    for n_min in (3, 10):
+        for r in (0.6, 0.8, 0.9):
+            X[f"buyer_on_time_{int(r * 100)}%_of_{n_min}+"] = (P.track_n >= n_min) & (P.track_rate >= r)
     X["window_le_12m"] = (P.window_end - P.window_start).dt.days <= 366
     # two independent sources agree: the title's period ends in the year the contract is said to end
     yrs = P.title.fillna("").str.findall(r"(?:19|20)\d\d")
@@ -112,6 +115,18 @@ def main():
       SELECT DISTINCT a.pred_id FROM e a JOIN e b ON a.buyer_key = b.buyer_key AND a.cpv5 = b.cpv5
         AND substr(a.fam, 1, 2) <> substr(b.fam, 1, 2) AND a.window_start <= b.window_end AND b.window_start <= a.window_end""").df()
     P["other_rule_agrees"] = P.pred_id.isin(ag.pred_id)
+    # buyer punctuality: of this buyer's earlier alerts (any rule) whose windows had CLOSED before this alert, how many were
+    # followed by the same-object call inside the window. Uses nothing published after the alert date.
+    P = P.reset_index(drop=True)
+    tn, th = np.zeros(len(P)), np.zeros(len(P))
+    for _, g in P.groupby("buyer_key", sort=False):
+        g2 = g.sort_values("window_end")
+        ends = g2.window_end.values
+        cum = np.concatenate([[0], np.cumsum(g2.strict_hit.values.astype(int))])
+        k = np.searchsorted(ends, g.alert_date.values, side="left")
+        tn[g.index] = k
+        th[g.index] = cum[k]
+    P["track_n"], P["track_rate"] = tn, np.where(tn > 0, th / np.maximum(tn, 1), np.nan)
     X = features(P)
     cal, test = (P.split == "calibration").values, (P.split == "test").values
     tcol = os.environ.get("TARGET_COL", "strict_hit")  # strict_hit (same object) or class_hit (same buyer, CPV class)
@@ -149,9 +164,20 @@ def main():
     R = R.sort_values(["cal_wilson_lb", "cal_support"], ascending=False)
     R.to_csv(os.path.join(OUT, f"rulelist_rules{tag}.csv"), index=False)
     print(R.head(40).round(4).to_string(index=False), flush=True)
+    # greedy rule list: add rules in order of calibration lower bound, keep one only if the COMBINED tier still meets the
+    # target (precision and Wilson lower bound) on calibration. Test is never looked at here.
     tier = np.zeros(len(P), bool)
+    used = []
     for r in R.rule:
-        tier |= X[r.split(" AND ")].all(axis=1).values
+        cand = tier | X[r.split(" AND ")].all(axis=1).values
+        n_c, h_c = int((cand & cal).sum()), int((cand & cal & y).sum())
+        if n_c and h_c / n_c >= TARGET and wilson_lb(h_c, n_c) >= LB:
+            tier = cand
+            used.append(r)
+    print(f"rule list keeps {len(used)} of {len(R)} rules:", flush=True)
+    for r in used:
+        print("  " + r, flush=True)
+    pd.Series(used, name="rule").to_csv(os.path.join(OUT, f"rulelist_used{tag}.csv"), index=False)
     rows = []
     for name, mask in (("calibration", cal), ("test", test)):
         t = tier & mask
