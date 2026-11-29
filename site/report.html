@@ -70,6 +70,7 @@ td:first-child { min-width: 220px; }
 <div class="layout">
   <nav class="toc"><div class="tt">Contents</div><div class="toc">
 <ul>
+<li><a href="#how-the-model-works">How the model works</a></li>
 <li><a href="#the-story-in-four-findings">The story in four findings</a></li>
 <li><a href="#three-verified-cases">Three verified cases</a><ul>
 <li><a href="#1-the-buyer-wrote-the-date-down-arrasate-mondragon-urban-buses-rule-r2">1. The buyer wrote the date down: Arrasate-Mondragón urban buses (rule R2)</a></li>
@@ -89,6 +90,7 @@ td:first-child { min-width: 220px; }
 </li>
 <li><a href="#what-did-not-work">What did not work</a></li>
 <li><a href="#out-of-sample-country-the-united-kingdom">Out-of-sample country: the United Kingdom</a></li>
+<li><a href="#competitor-view-candidate-re-tenders-among-a-competitors-customers">Competitor view: candidate re-tenders among a competitor's customers</a></li>
 <li><a href="#how-a-supplier-uses-an-alert">How a supplier uses an alert</a></li>
 <li><a href="#method-in-one-paragraph">Method in one paragraph</a></li>
 </ul>
@@ -106,6 +108,22 @@ sharper than the placebo (1.01×). Failed procedures beat a random-timing null b
 weeks, not months. Mined purchase cascades and software end-of-life dates looked promising and failed the same test.</p>
 <p>Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
 scored out of sample. Code and every number: <a href="https://github.com/FrankPonce/foretender" target="_blank" rel="noopener">https://github.com/FrankPonce/foretender</a>.</p>
+<p><strong>See it:</strong> <a href="https://foretender-phi.vercel.app" target="_blank" rel="noopener">the site</a> (replay a real case, the model, competitor view, results dial,
+future alerts) · <a href="https://foretender-phi.vercel.app/media/foretender-film.mp4" target="_blank" rel="noopener">the one-minute film</a> ·
+<a href="https://foretender-phi.vercel.app/report.html" target="_blank" rel="noopener">this report as a page</a>.</p>
+<p>All historical cases are <strong>retrospective replays</strong>: the rules run on data up to the alert date and are scored later
+against what TED published. They are not forecasts made at the time.</p>
+<h2 id="how-the-model-works">How the model works</h2>
+<ol>
+<li><strong>Read every notice.</strong> TED bulk XML becomes plain fields: buyer, object (CPV), contract end, bids received, and the
+   "next notice expected" field most buyers leave blank.</li>
+<li><strong>Rules raise alerts.</strong> Plain if-then rules. Each alert names a buyer, an object, a window and the quote that triggered it.</li>
+<li><strong>Did it happen?</strong> A hit is a later call by the same buyer, same 5-digit CPV, similar title, inside the window.</li>
+<li><strong>Beat the placebo.</strong> Same buyer and object, with the timing borrowed from another alert of the same rule. A signal
+   counts only if its real dates do better.</li>
+<li><strong>An alert with its evidence.</strong> Buyer, purchase, expected window, the quote and a link to the notice, tuned on the dial
+   from a wide net to a narrow shortlist.</li>
+</ol>
 <h2 id="the-story-in-four-findings">The story in four findings</h2>
 <ol>
 <li>
@@ -113,15 +131,17 @@ scored out of sample. Code and every number: <a href="https://github.com/FrankPo
 </li>
 <li>
 <p>The buyer tells you, in a field 95% leave blank. Only 5.2% of 2.8M calls fill in "next notice expected". It is the only date that beats the placebo (1.36x), and 91% of the tenders it caught had no prior notice.
-- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026).
+- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026): 475 days after the alert.
 - Konstant Net (DK) wrote "1.2.2026" in its 2018 grid works call; the award ran to 2026-11-01. Same scope, estimated at 1.63 billion, tendered 2026-01-06 (4503-2026).</p>
 </li>
 <li>
 <p>Some buyers are clockwork. Across 2018-2026, only 75 of 26,126 buyers with 10+ expiring contracts re-tendered the same thing on time at least 90% of the time (Bundesagentur für Arbeit NRW: 3,502 alerts, 92.5%; Amgros DK: 96%). Twelve short rules built on that record, chosen at 95% on 2018-2025 data, were right 93.7% of the time on new data (1,218 of 1,300 alerts) for the exact purchase. That is a pipeline a sales team can staff against. Honest limit: these are routine purchases, the median warning is about a month, and the value is reliability, not timing.</p>
 </li>
 <li>
-<p>Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). A challenger who prepares usually faces only the incumbent.
-- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the end; the 2027-2031 cover was tendered 2026-10-12 (700497-2026).</p>
+<p>Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). These markets repeatedly attract little competition. That does not
+show the incumbent is weak or that entering is attractive: persistent single bidding may reflect barriers to entry, so
+investigate why before committing bid resources.
+- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the contract ends; the 2027-2031 cover was tendered 2026-10-12 (700497-2026), 377 days after the alert.</p>
 </li>
 </ol>
 <h2 id="three-verified-cases">Three verified cases</h2>
@@ -684,6 +704,14 @@ dates, R3 failed procedures, buyer punctuality, single bid begets single bid) an
 <p>The EU finding replicates in a country the rules never saw: a contract end date says little about <em>when</em> the next call
 comes. Where buyers are required to publish forward plans (UK pipeline notices since February 2025), those plans do
 carry timing. For EU suppliers, the nearest equivalent is the 5% of buyers who fill in the "next notice" field.</p>
+<h2 id="competitor-view-candidate-re-tenders-among-a-competitors-customers">Competitor view: candidate re-tenders among a competitor's customers</h2>
+<p>Type a supplier's name and Foretender lists the public contracts it won whose re-tender window is open or coming:
+award notices (exact, normalised winner name; companies only, so no natural persons are published) crossed with the
+open alerts (<code>src/competitor_index.py</code>, 2,500 suppliers with two or more open alerts). Each row shows the buyer, the
+object, the window, the bid count last time and the evidence notice.</p>
+<p>These are <strong>candidates to check, not contracts about to reopen</strong>. Expiry-based rows are labelled "recurrence
+unconfirmed": an expiring award may have been a one-off project or an office move rather than a recurring purchase.
+Rows from a buyer-declared date are labelled as such. No fuzzy entity resolution yet.</p>
 <h2 id="how-a-supplier-uses-an-alert">How a supplier uses an alert</h2>
 <p>Take the Sevnica case from a mid-sized insurer's point of view. On 2025-09-30, fifteen months before the contract ends,
 the alert says: Komunala Sevnica's property, vehicle and liability cover (CPV 66510000, last awarded in 2021 for €0.55M to Zavarovalnica Triglav,

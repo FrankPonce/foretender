@@ -13,18 +13,38 @@ weeks, not months. Mined purchase cascades and software end-of-life dates looked
 Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
 scored out of sample. Code and every number: <https://github.com/FrankPonce/foretender>.
 
+**See it:** [the site](https://foretender-phi.vercel.app) (replay a real case, the model, competitor view, results dial,
+future alerts) · [the one-minute film](https://foretender-phi.vercel.app/media/foretender-film.mp4) ·
+[this report as a page](https://foretender-phi.vercel.app/report.html).
+
+All historical cases are **retrospective replays**: the rules run on data up to the alert date and are scored later
+against what TED published. They are not forecasts made at the time.
+
+## How the model works
+
+1. **Read every notice.** TED bulk XML becomes plain fields: buyer, object (CPV), contract end, bids received, and the
+   "next notice expected" field most buyers leave blank.
+2. **Rules raise alerts.** Plain if-then rules. Each alert names a buyer, an object, a window and the quote that triggered it.
+3. **Did it happen?** A hit is a later call by the same buyer, same 5-digit CPV, similar title, inside the window.
+4. **Beat the placebo.** Same buyer and object, with the timing borrowed from another alert of the same rule. A signal
+   counts only if its real dates do better.
+5. **An alert with its evidence.** Buyer, purchase, expected window, the quote and a link to the notice, tuned on the dial
+   from a wide net to a narrow shortlist.
+
 ## The story in four findings
 
 1. The obvious signal is a mirage. Contract-expiry alerts look right, but a placebo (same buyer, same object, same window length, dates borrowed from another alert) does just as well: 28.3% vs 28.1%. Big buyers re-tender constantly, so "something will come" is not foresight.
 
 2. The buyer tells you, in a field 95% leave blank. Only 5.2% of 2.8M calls fill in "next notice expected". It is the only date that beats the placebo (1.36x), and 91% of the tenders it caught had no prior notice.
-- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026).
+- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026): 475 days after the alert.
 - Konstant Net (DK) wrote "1.2.2026" in its 2018 grid works call; the award ran to 2026-11-01. Same scope, estimated at 1.63 billion, tendered 2026-01-06 (4503-2026).
 
 3. Some buyers are clockwork. Across 2018-2026, only 75 of 26,126 buyers with 10+ expiring contracts re-tendered the same thing on time at least 90% of the time (Bundesagentur für Arbeit NRW: 3,502 alerts, 92.5%; Amgros DK: 96%). Twelve short rules built on that record, chosen at 95% on 2018-2025 data, were right 93.7% of the time on new data (1,218 of 1,300 alerts) for the exact purchase. That is a pipeline a sales team can staff against. Honest limit: these are routine purchases, the median warning is about a month, and the value is reliability, not timing.
 
-4. Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). A challenger who prepares usually faces only the incumbent.
-- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the end; the 2027-2031 cover was tendered 2026-10-12 (700497-2026).
+4. Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). These markets repeatedly attract little competition. That does not
+show the incumbent is weak or that entering is attractive: persistent single bidding may reflect barriers to entry, so
+investigate why before committing bid resources.
+- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the contract ends; the 2027-2031 cover was tendered 2026-10-12 (700497-2026), 377 days after the alert.
 
 ## Three verified cases
 
@@ -269,6 +289,17 @@ The UK left TED in 2021, so no UK notice was used to design or tune any rule. We
 The EU finding replicates in a country the rules never saw: a contract end date says little about *when* the next call
 comes. Where buyers are required to publish forward plans (UK pipeline notices since February 2025), those plans do
 carry timing. For EU suppliers, the nearest equivalent is the 5% of buyers who fill in the "next notice" field.
+
+## Competitor view: candidate re-tenders among a competitor's customers
+
+Type a supplier's name and Foretender lists the public contracts it won whose re-tender window is open or coming:
+award notices (exact, normalised winner name; companies only, so no natural persons are published) crossed with the
+open alerts (`src/competitor_index.py`, 2,500 suppliers with two or more open alerts). Each row shows the buyer, the
+object, the window, the bid count last time and the evidence notice.
+
+These are **candidates to check, not contracts about to reopen**. Expiry-based rows are labelled "recurrence
+unconfirmed": an expiring award may have been a one-off project or an office move rather than a recurring purchase.
+Rows from a buyer-declared date are labelled as such. No fuzzy entity resolution yet.
 
 ## How a supplier uses an alert
 

@@ -10,7 +10,7 @@
 ![CSC](https://img.shields.io/badge/compute-CSC%20Roihu%20·%20GH200-c2410c?style=for-the-badge&labelColor=0f1b2d)
 ![Interpretable](https://img.shields.io/badge/model-explicit%20rules%20·%20no%20black%20box-faf8f3?style=for-the-badge&labelColor=0f1b2d)
 
-[**▶ Story site**](https://foretender-phi.vercel.app) · [**📄 Write-up**](WRITEUP.md) · [**Cases**](#-three-verified-cases) · [**Results**](#-results) · [**Rules**](#-the-rules) · [**What failed**](#-what-did-not-work) · [**Quickstart**](#-quickstart) · [**Repo map**](#%EF%B8%8F-repository-map)
+[**▶ Site**](https://foretender-phi.vercel.app) · [**🎬 Film (1 min)**](https://foretender-phi.vercel.app/media/foretender-film.mp4) · [**📄 Full report**](https://foretender-phi.vercel.app/report.html) · [**Write-up**](WRITEUP.md) · [**Cases**](#-three-verified-cases) · [**Results**](#-results) · [**Rules**](#-the-rules) · [**What failed**](#-what-did-not-work) · [**Quickstart**](#-quickstart) · [**Repo map**](#%EF%B8%8F-repository-map)
 
 </div>
 
@@ -38,10 +38,16 @@ Every alert links to the notice that triggered it, and every rule is scored on w
 
 ### ⏱️ A judge's path (about 2 minutes)
 
-1. Look at the [three verified cases](#-three-verified-cases): click the two TED links in each row and compare the titles.
-2. Read the [placebo chart](#-results): it is the one number per rule that says whether its dates carry information.
-3. Skim [what did not work](#-what-did-not-work): mined cascades and software end-of-life both failed the same test.
-4. The full argument, with failures and a supplier playbook, is in [WRITEUP.md](WRITEUP.md).
+1. Open [the site](https://foretender-phi.vercel.app) and press **Replay a real opportunity**: see only what was public
+   in 2021, then reveal the tender (Arrasate's buses, 475 days after the alert). Or watch the
+   [one-minute film](https://foretender-phi.vercel.app/media/foretender-film.mp4).
+2. **Model**: the five steps from 5.97M notices to one checkable alert, with the placebo as the gate.
+3. **Competitors**: click an example supplier to see candidate re-tenders among its public customers.
+4. **Results**: switch between "find more" and "prioritise reliable" and watch precision and coverage trade off.
+5. The full argument, with failures and a supplier playbook, is in the
+   [full report](https://foretender-phi.vercel.app/report.html) ([WRITEUP.md](WRITEUP.md)).
+
+Historical cases are retrospective replays: rules run on data up to the alert date, scored on what TED published later.
 
 ## 🔎 Three verified cases
 
@@ -144,8 +150,13 @@ The heavy steps run as SLURM jobs on CSC Roihu; see [csc/README.md](csc/README.m
 | `src/proof_cases.py`, `src/failure_cases.py`, `src/renewal_check.py`, `src/live_alerts.py` | cases, failures, live list |
 | `src/fetch_fts.py`, `src/uk_backtest.py` | UK out-of-sample test |
 | `src/make_figures.py` | banner and figures |
+| `src/competitor_index.py` | competitor view: a supplier's past awards crossed with open alerts → `site/data/competitors.json` |
+| `site/` | the site (Vercel): `index.html` + `home.js` + `home.css` (horizontal story, replay, model, dial, competitor view), `report.html`, `media/` (film, covers) |
+| `tools/build_report.py` | builds `site/report.html` from `WRITEUP.md` |
+| `tools/render_scenes.py`, `tools/web_images.py` | Blender 3-D cut-out illustrations → `site/img/r/` |
+| `reel/` | the film: three.js scenes (`film.js`), ElevenLabs voice and score, `reel/tools/render_canvas.mjs`; covers in `reel/cover/` |
 | `csc/` | SLURM jobs for CSC Roihu |
-| `WRITEUP.md` | the hackathon entry |
+| `WRITEUP.md`, `docs/hub_writeup.md` | the full write-up and the hub description |
 
 ## 🔐 Data, licences and privacy
 
