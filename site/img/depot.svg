@@ -1,29 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
-  <rect width="640" height="420" rx="28" fill="#FDF3DF"/>
-  <path d="M0 250 C160 200 300 230 640 190 L640 420 L0 420 Z" fill="#B9C9A3"/>
-  <!-- depot building -->
-  <g stroke="#0F1B2D" stroke-width="3">
-    <rect x="60" y="180" width="300" height="130" fill="#FFFFFF"/>
-    <path d="M50 184 L210 130 L370 184 Z" fill="#4A5468"/>
-    <rect x="90" y="230" width="70" height="80" fill="#F1EDE3"/><rect x="180" y="230" width="70" height="80" fill="#F1EDE3"/>
-    <rect x="270" y="215" width="60" height="36" fill="#E0F2FE"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="Inter,Segoe UI,sans-serif">
+  <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EAE4D6" stroke-width="1"/></pattern></defs>
+  <rect width="640" height="420" rx="24" fill="#FAF8F3"/>
+  <rect width="640" height="420" rx="24" fill="url(#g)"/>
+  <path d="M0 320 H640" stroke="#0F1B2D" stroke-width="2.5"/>
+  <rect x="0" y="321" width="640" height="99" fill="#EFEADF"/>
+  <!-- utility depot -->
+  <g stroke="#0F1B2D" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M40 320 V210 L170 170 L300 210 V320Z" fill="#FFFFFF"/>
+    <rect x="62" y="248" width="64" height="72" fill="#F1EDE3"/><rect x="146" y="248" width="64" height="72" fill="#F1EDE3"/>
+    <rect x="230" y="236" width="48" height="30" fill="#FFFFFF"/>
   </g>
-  <g stroke="#B9B1A0" stroke-width="2"><path d="M90 250 H160 M90 270 H160 M90 290 H160 M180 250 H250 M180 270 H250 M180 290 H250"/></g>
-  <rect x="150" y="194" width="120" height="22" rx="4" fill="#0F1B2D"/><text x="210" y="210" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#F2B84B" text-anchor="middle" letter-spacing="2">KOMUNALA</text>
-  <!-- truck -->
-  <g transform="translate(380 262)">
-    <rect x="0" y="0" width="120" height="58" rx="6" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="3"/>
-    <path d="M120 14 L152 14 L168 36 L168 58 L120 58 Z" fill="#F2B84B" stroke="#0F1B2D" stroke-width="3"/>
-    <circle cx="30" cy="62" r="12" fill="#0F1B2D"/><circle cx="140" cy="62" r="12" fill="#0F1B2D"/>
+  <g stroke="#C9C1AF" stroke-width="1.5"><path d="M62 264 H126 M62 280 H126 M62 296 H126 M146 264 H210 M146 280 H210 M146 296 H210"/></g>
+  <rect x="104" y="214" width="132" height="22" rx="4" fill="#0F1B2D"/>
+  <text x="170" y="230" font-size="12" font-weight="800" fill="#F2B84B" text-anchor="middle" letter-spacing="2">KOMUNALA</text>
+  <!-- refuse truck + car (insured vehicles) -->
+  <g stroke="#0F1B2D" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="320" y="262" width="98" height="48" rx="6" fill="#FFFFFF"/><path d="M418 274 H446 L460 292 V310 H418Z" fill="#F2B84B"/>
+    <circle cx="342" cy="314" r="9" fill="#0F1B2D"/><circle cx="440" cy="314" r="9" fill="#0F1B2D"/>
   </g>
-  <!-- insurance shield -->
-  <g transform="translate(470 60)">
-    <path d="M60 0 L120 22 L120 78 C120 122 92 150 60 166 C28 150 0 122 0 78 L0 22 Z" fill="#F2B84B" stroke="#0F1B2D" stroke-width="4"/>
-    <path d="M34 84 L54 104 L90 64" fill="none" stroke="#0F1B2D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- insurance policy -->
+  <g transform="translate(418 54)">
+    <rect width="190" height="170" rx="12" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+    <rect width="190" height="34" rx="12" fill="#0F1B2D"/><rect y="20" width="190" height="14" fill="#0F1B2D"/>
+    <text x="16" y="23" font-size="12" font-weight="800" fill="#F2B84B" letter-spacing="1.5">INSURANCE POLICY</text>
+    <text x="16" y="62" font-size="12" font-weight="700" fill="#4A5468">Property · vehicles · liability</text>
+    <text x="16" y="92" font-size="11" font-weight="700" fill="#6B7487">COVER</text>
+    <rect x="16" y="100" width="158" height="10" rx="5" fill="#EFEADF"/>
+    <rect x="16" y="100" width="146" height="10" rx="5" fill="#F2B84B"/>
+    <text x="16" y="128" font-size="11" font-weight="700" fill="#4A5468">2022</text>
+    <text x="174" y="128" font-size="11" font-weight="800" fill="#DC2626" text-anchor="end">31.12.2026</text>
+    <g transform="translate(110 134) rotate(-10)"><rect width="66" height="26" rx="5" fill="none" stroke="#DC2626" stroke-width="2.5"/><text x="33" y="18" font-size="13" font-weight="800" fill="#DC2626" text-anchor="middle">1 BID</text></g>
   </g>
-  <!-- calendar 2022-2026 -->
-  <g transform="translate(400 192)">
-    <rect width="66" height="52" rx="8" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="3"/><rect width="66" height="16" rx="8" fill="#DC2626"/>
-    <text x="33" y="42" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#0F1B2D" text-anchor="middle">2026</text>
-  </g>
+  <g transform="translate(28 28)"><rect width="198" height="34" rx="17" fill="#0F1B2D"/><text x="16" y="22" font-size="13" font-weight="800" fill="#F2B84B" letter-spacing="1.5">SI · INSURANCE</text></g>
 </svg>
