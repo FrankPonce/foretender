@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Foretender</title>
+<meta name="description" content="Which public signals see an EU tender coming? Explicit rules over 5.97M TED notices, each tested against a placebo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a navy "notice board" band (the banner's grid) opens the page; below it, one evidence card is the stage,
+   followed by the scoreboard and the failures, all on warm paper. Real dates are blue, borrowed (placebo) dates orange. */
+:root {
+  --ink: #0f1b2d;        /* navy: hero ground, headings */
+  --ink-2: #475467;      /* secondary text */
+  --muted: #7b8596;
+  --paper: #faf8f3;      /* page ground */
+  --card: #ffffff;
+  --rule: #e4e0d6;
+  --gold: #f2b84b;       /* the alert */
+  --gold-ink: #8a5a00;   /* gold, readable as text on paper */
+  --real: #1d4ed8;       /* real dates */
+  --placebo: #c2410c;    /* borrowed dates */
+  --good: #15803d;
+  --bad: #b42318;
+  --hero-bg: #0f1b2d; --hero-grid: #16263d; --hero-fg: #faf8f3; --hero-2: #c9d2e3; --hero-3: #8fa0bd;
+  --display: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --body: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ink: #eef1f6; --ink-2: #b6c0cf; --muted: #8592a6; --paper: #0c1522; --card: #121e30; --rule: #24344d;
+  --gold: #f2b84b; --gold-ink: #f2b84b; --real: #7aa2ff; --placebo: #f08a5d; --good: #4ade80; --bad: #f87171;
+  --hero-bg: #08111c; --hero-grid: #122036; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ink: #eef1f6; --ink-2: #b6c0cf; --muted: #8592a6; --paper: #0c1522; --card: #121e30; --rule: #24344d;
+  --gold: #f2b84b; --gold-ink: #f2b84b; --real: #7aa2ff; --placebo: #f08a5d; --good: #4ade80; --bad: #f87171;
+  --hero-bg: #08111c; --hero-grid: #122036; color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--real); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+section { padding-block: 56px; border-top: 1px solid var(--rule); }
+.section-head { display: grid; gap: 10px; margin-bottom: 28px; }
+.section-head p { color: var(--ink-2); }
+
+/* hero */
+.hero { background-color: var(--hero-bg); color: var(--hero-fg);
+  background-image: linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-size: 32px 100%;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 56px; }
+.hero .wrap { display: grid; gap: 22px; }
+.wordmark { font-size: clamp(2.8rem, 1.6rem + 5vw, 5.2rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
+.wordmark span { color: var(--gold); }
+.thesis { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); color: var(--hero-2); max-width: 46ch; line-height: 1.4; }
+.hero-note { color: var(--hero-3); max-width: 70ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--hero-grid); border: 1px solid var(--hero-grid); margin-top: 10px; }
+.stat { background: var(--hero-bg); padding: 16px 18px; display: grid; gap: 4px; }
+.stat b { font-family: var(--mono); font-size: 1.6rem; font-weight: 600; color: var(--hero-fg); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--hero-3); font-size: 0.9rem; line-height: 1.35; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.95rem; }
+.hero-links a { color: var(--gold); }
+
+/* case tabs + evidence card */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab { font: 600 0.92rem var(--body); color: var(--ink-2); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.tab:hover { border-color: var(--ink-2); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.tab .dot.miss { background: var(--bad); }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.card-head { padding: 22px 24px 6px; display: grid; gap: 6px; }
+.card-head .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--ink-2); font-size: 0.92rem; }
+.chip { font-family: var(--mono); font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
+.chip.rule { border-color: var(--gold); color: var(--gold-ink); }
+.chip.hit { border-color: var(--good); color: var(--good); }
+.chip.miss { border-color: var(--bad); color: var(--bad); }
+.timeline { overflow-x: auto; padding: 4px 12px 0; }
+.timeline svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--rule); }
+.panel { padding: 18px 22px 22px; display: grid; gap: 8px; align-content: start; min-width: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+.panel h3 { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.panel.stated h3 { color: var(--real); }
+.panel.inferred h3 { color: var(--gold-ink); }
+.panel.unknown h3 { color: var(--muted); }
+.panel.change h3 { color: var(--placebo); }
+.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink); font-size: 0.95rem; }
+.panel q { font-style: italic; }
+.outcome { padding: 18px 24px; display: grid; gap: 6px; background: color-mix(in srgb, var(--gold) 10%, var(--card)); border-top: 1px solid var(--rule); }
+.outcome.miss { background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
+.outcome p { max-width: none; }
+
+/* scoreboard */
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+.chartbox { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 18px 10px; overflow-x: auto; }
+.chartbox svg { display: block; width: 100%; min-width: 460px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--ink-2); padding: 4px 4px 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.reading { display: grid; gap: 14px; }
+.reading div { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid var(--rule); }
+.reading b { font-weight: 700; }
+.reading span { color: var(--ink-2); font-size: 0.95rem; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-family: var(--mono); font-size: 0.88rem; }
+tr.em td { font-weight: 700; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 36px; }
+.sub-grid > div { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.sub-grid p { color: var(--ink-2); font-size: 0.95rem; }
+
+/* failures */
+.fails { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.fail { background: var(--card); padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+.fail .vs { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fail .vs em { font-style: normal; color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.fail p { font-size: 0.93rem; color: var(--ink-2); }
+
+/* playbook */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; }
+.step { display: grid; gap: 6px; align-content: start; counter-increment: s; }
+.step::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--gold-ink); font-size: 0.85rem; }
+.step p { color: var(--ink-2); font-size: 0.95rem; }
+.callout { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink-2); }
+footer { padding-block: 40px 56px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.92rem; }
+footer .wrap { display: grid; gap: 10px; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: opacity .18s ease; } .card.swap { opacity: .35; } }
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--hero-3)">Viran challenge · PromptHack 05 · team Mi Bomba</div>
+    <h1 class="wordmark">fore<span>tender</span></h1>
+    <p class="thesis">Suppliers see a public tender with 30 to 35 days to bid. We measured which public signals see the specific purchase coming months earlier, and which only look like they do.</p>
+    <p class="hero-note">Explicit rules over every TED notice from 2018 to November 2026. Each alert links to the notice that triggered it. Each rule's dates are tested against a placebo that already knows the buyer and the object but borrows its timing from another alert.</p>
+    <div class="stats">
+      <div class="stat"><b>5.97M</b><span>EU notices parsed, checked against the TED API on 54,254 of them</span></div>
+      <div class="stat"><b>1.36×</b><span>buyer-declared dates vs placebo, on the test period</span></div>
+      <div class="stat"><b>22,357</b><span>same-object calls caught that PIN alerts never flagged</span></div>
+      <div class="stat"><b>5</b><span>ideas that failed the same test, reported below</span></div>
+    </div>
+    <div class="hero-links">
+      <a href="#cases">Check a prediction</a>
+      <a href="#scoreboard">Do the dates carry information?</a>
+      <a href="#failed">What did not work</a>
+      <a href="https://github.com/FrankPonce/foretender" target="_blank" rel="noopener">Code and every number</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="cases" style="border-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Evidence cards</div>
+      <h2>Check a prediction yourself</h2>
+      <p>Each card shows what the buyer published, what the rule concluded, what the notices leave open, and what would change the call. Every notice number opens on TED. Alerts are computed retrospectively: rule windows were set on data before mid-2025, and every input was public by the alert date.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Cases" id="tabs"></div>
+    <article class="card" id="card" role="tabpanel" aria-live="polite"></article>
+  </div>
+</section>
+
+<section id="scoreboard">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Test period · windows opening after 2025-05-31 · TED to 2026-11-27</div>
+      <h2>Do the rule's dates carry information?</h2>
+      <p>A hit is a call by the same buyer, same 5-digit CPV, with a similar title, inside the window. The placebo keeps the buyer, the object and each alert's own window length, and borrows only the timing from another alert of the same rule. If real and placebo hit rates match, the dates add nothing.</p>
+    </div>
+    <div class="grid-2">
+      <div class="chartbox">
+        <div class="legend"><span><i style="background:var(--real)"></i>real dates</span><span><i style="background:var(--placebo)"></i>placebo dates</span><span>lift = real / placebo</span></div>
+        <svg id="dumbbell" viewBox="0 0 560 250" role="img" aria-label="Real versus placebo hit rate per rule"></svg>
+      </div>
+      <div class="reading">
+        <div><b>Buyer-declared dates (R2) are the one timing signal that holds.</b><span>1.36× on test and 1.47× on calibration. 91% of the calls they caught had no PIN from that buyer in that class in the two years before.</span></div>
+        <div><b>PIN dates are no sharper than shuffled ones.</b><span>A prior information notice is the most precise signal (52.6%), but it says a purchase is coming, not when.</span></div>
+        <div><b>The contract clock is about coverage, not timing.</b><span>On test its windows are placed no better than borrowed ones (1.01×). It still catches 6,363 calls, 82% with no PIN. A reviewer caught that our first placebo also borrowed window lengths; fixing it moved this lift from 1.09× to 1.01×.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-grid">
+      <div>
+        <h3>Is the buyer running out of options?</h3>
+        <p>The same expiry alert is worth twice as much when the award allows no renewal.</p>
+        <div class="tablebox"><table>
+          <thead><tr><th>Contract-end alerts, test</th><th class="num">Alerts</th><th class="num">Same call in window</th></tr></thead>
+          <tbody>
+            <tr class="em"><td>Award states 0 renewals (final term)</td><td class="num">5,600</td><td class="num">30.5%</td></tr>
+            <tr><td>Renewals not stated</td><td class="num">25,632</td><td class="num">28.7%</td></tr>
+            <tr><td>Renewals available</td><td class="num">4,932</td><td class="num">13.5%</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>What the rules add to PIN alerts</h3>
+        <p>Distinct same-object calls caught on the test period.</p>
+        <div class="tablebox"><table>
+          <thead><tr><th>Rules</th><th class="num">Calls caught</th><th class="num">Not flagged by PINs</th><th class="num">Median warning</th></tr></thead>
+          <tbody>
+            <tr><td>R0 PIN baseline</td><td class="num">7,713</td><td class="num">n/a</td><td class="num">37 d</td></tr>
+            <tr><td>R1 contract clock</td><td class="num">7,960</td><td class="num">7,681</td><td class="num">91 d</td></tr>
+            <tr><td>R2 declared recurrence</td><td class="num">630</td><td class="num">619</td><td class="num">97 d</td></tr>
+            <tr><td>R3 failed procedure</td><td class="num">14,235</td><td class="num">13,904</td><td class="num">38 d</td></tr>
+            <tr><td>R4 modification</td><td class="num">1,952</td><td class="num">1,822</td><td class="num">105 d</td></tr>
+            <tr class="em"><td>R1 to R4 together</td><td class="num">23,030</td><td class="num">22,357</td><td class="num">56 d</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="callout">The price is precision. 28% of contract-end alerts became the same tender inside the window, so a supplier reviews three to four alerts per real lead. Final-term alerts first, the rest after their last renewal.</p>
+  </div>
+</section>
+
+<section id="failed">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Same test, same honesty</div>
+      <h2>What did not work</h2>
+      <p>Five ideas looked promising and failed the same comparison. We kept them in because a method that only reports its wins cannot be trusted with its 1.36×.</p>
+    </div>
+    <div class="fails">
+      <div class="fail"><h3>Mined purchase cascades</h3><div class="vs">0.95 to 1.00× <em>vs timing null</em></div><p>"After buying A, buyers tender B", mined to mid-2023 and fired on later data, across 27 settings. The miner rediscovers that big buyers buy everything.</p></div>
+      <div class="fail"><h3>Software end of life</h3><div class="vs">13.2% <em>vs 12.6% placebo</em></div><p>333 buyers naming a version (Windows 10, ESXi 7.0, SQL Server 2014). Market-wide mentions do rise before end of support; buyer-level timing does not.</p></div>
+      <div class="fail"><h3>LLM reading tender documents</h3><div class="vs">12.9% <em>vs 13.1% null</em></div><p>Qwen2.5-72B on CSC GPUs read 11,448 documents; every quote is an exact substring. The text is mostly contract boilerplate, not a new purchase.</p></div>
+      <div class="fail"><h3>EIB loan summary sheets</h3><div class="vs">39.3% <em>after vs 38.5% before</em></div><p>A tender naming the project is as likely in the 24 months before the bank's sheet as after. In 79% of projects the sheet came after the first named tender: financing is decided late.</p></div>
+      <div class="fail"><h3>Category-level matching</h3><div class="vs">1.0 to 1.4× <em>vs timing null</em></div><p>"Any call in the same 4-digit CPV class" flatters every rule, because big buyers tender in their usual classes all the time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Sevnica, from a mid-sized insurer's desk</div>
+      <h2>What a supplier does with fifteen months</h2>
+      <p>On 2025-09-30 the alert says Komunala Sevnica's property, vehicle and liability cover ends on 2026-12-31 and should be tendered by March 2027. Waiting for publication on 2026-10-12 leaves only the bid period.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Validate the timetable</h3><p>Read the 2021 award and documents; ask the buyer whether a market consultation is planned.</p></div>
+      <div class="step"><h3>Prepare the slow inputs</h3><p>Fleet and property schedule, loss history, reinsurance capacity for the property limit, references from similar utilities.</p></div>
+      <div class="step"><h3>Line up partners</h3><p>A broker or co-insurer if the limit exceeds the insurer's own appetite.</p></div>
+      <div class="step"><h3>Shape the specification</h3><p>If the buyer consults, propose lots a challenger can win. One bid last time shows thin competition, not a weak incumbent.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Method.</b> TED bulk XML (eForms from 2022-11, R2.0.9 for 2018 to 2023) parsed into notices and lots; buyers resolved by national ID, then by a unique normalised name. Each rule emits (buyer, CPV, window, evidence). Windows were set on data ending 2025-05-31 and judged on windows opening after it. Heavy jobs ran on CSC's Roihu supercomputer.</p>
+    <p>Code, data pipeline and every number: <a href="https://github.com/FrankPonce/foretender" target="_blank" rel="noopener">github.com/FrankPonce/foretender</a>. TED data © European Union.</p>
+  </div>
+</footer>
+
+<script>
+const TED = n => `https://ted.europa.eu/en/notice/-/detail/${n}`;
+const L = n => `<a class="mono" href="${TED(n)}" target="_blank" rel="noopener">${n}</a>`;
+const DATA_END = "2026-11-27";
+const CASES = [
+  { id: "arrasate", tab: "Arrasate buses", hit: true,
+    title: "Arrasate-Mondragón urban bus service", country: "ES", rule: "R2 · buyer-declared next notice",
+    cpv: "CPV 60112000",
+    events: [
+      { d: "2021-02-10", kind: "evidence", label: "Buyer writes “Año 2026”", n: "069359-2021" },
+      { d: "2025-07-01", kind: "alert", label: "Alert fires" },
+      { d: "2026-10-19", kind: "tender", label: "Same service tendered", n: "721932-2026" } ],
+    windows: [{ s: "2025-07-01", e: "2026-12-31", label: "R2 window" }],
+    stated: [`2021 call ${L("069359-2021")}, <q>Servicio público de transporte urbano de viajeros en autobús</q>`, `Its “estimated timing for further notices” field: <q>Año 2026</q>`],
+    inferred: ["A year-only date opens a window from July of the year before to December of that year", "Urban bus service, 2025-07-01 to 2026-12-31"],
+    unknown: ["The month inside 2026", "Whether the current contract is extended first", "Whether the scope or lots change"],
+    change: ["A modification extending the contract moves the window", "A PIN or consultation raises confidence", "Bringing the service in-house withdraws the alert"],
+    outcome: `Tendered ${L("721932-2026")} on 2026-10-19, 475 days after the alert and 5.7 years after the evidence. Estimated value rose from €3.4M to €10.5M. No PIN or consultation from this buyer in this class in the two years before.` },
+  { id: "sevnica", tab: "Sevnica insurance", hit: true,
+    title: "Komunala Sevnica property, vehicle and liability insurance", country: "SI", rule: "R1 · contract end date",
+    cpv: "CPV 66510000",
+    events: [
+      { d: "2021-12-17", kind: "evidence", label: "Award: cover to 31.12.2026, one bid", n: "647235-2021" },
+      { d: "2025-09-30", kind: "alert", label: "Alert fires" },
+      { d: "2026-10-12", kind: "tender", label: "2027–2031 cover tendered", n: "700497-2026" } ],
+    windows: [{ s: "2025-09-30", e: "2027-03-02", label: "R1 window" }],
+    stated: [`Award ${L("647235-2021")}: <q>v obdobju od 1.1.2022 do 31.12.2026</q>`, "Contract end 2026-12-31 (BT-537)", "One bid received"],
+    inferred: ["The same cover will be tendered between 2025-09-30 and 2027-03-02 (15 months before the end to 2 months after)"],
+    unknown: ["Whether a renewal is allowed (none is stated)", "Whether the scope changes", "Whether the buyer splits lots"],
+    change: ["A modification extending the contract moves the window", "A move to a group-wide programme withdraws it", "A PIN or consultation in CPV 665 raises confidence"],
+    outcome: `Tendered ${L("700497-2026")} on 2026-10-12, the same cover <q>v obdobju od 1.1.2027 do 31.12.2031</q>, 377 days after the alert. No PIN before the call.` },
+  { id: "konstant", tab: "Konstant grid works", hit: true,
+    title: "KONSTANT Net electricity grid construction and maintenance", country: "DK", rule: "R1 + R2 · same procurement",
+    cpv: "CPV 45232000",
+    events: [
+      { d: "2018-10-13", kind: "evidence", label: "Call: next notice “1.2.2026”", n: "449212-2018" },
+      { d: "2019-05-15", kind: "evidence", label: "Award: 90 months, ends 2026-11-01", n: "225703-2019", row: 1 },
+      { d: "2025-07-01", kind: "alert", label: "First alert (R2)" },
+      { d: "2026-01-06", kind: "tender", label: "Same scope tendered", n: "4503-2026" } ],
+    windows: [{ s: "2025-08-01", e: "2027-01-01", label: "R1 window" }],
+    stated: [`Call ${L("449212-2018")}: <q>Anlæg, drift og vedligehold af elforsyningsnet</q>, further notices expected <q>1.2.2026</q>`, `Award ${L("225703-2019")} with the call's 90-month duration: the contract ends 2026-11-01`],
+    inferred: ["A re-tender of the same scope from 2025-07-01 (R2) and 2025-08-01 (R1)"],
+    unknown: ["The two dates come from the same procurement, so they corroborate each other but are not independent evidence", "Whether lots or scope change"],
+    change: ["An extension notice moves the R1 window", "A split into several procurements changes what to watch"],
+    outcome: `Tendered ${L("4503-2026")} on 2026-01-06 in near-identical wording, 189 days after the first alert. Estimated value 1.63 billion, against 450 million in 2018. No PIN before the call.` },
+  { id: "rennes", tab: "Rennes road salt", hit: false,
+    title: "Rennes Métropole road salt framework", country: "FR", rule: "R1 · contract end date",
+    cpv: "Road salt",
+    events: [
+      { d: "2025-07-18", kind: "evidence", label: "Award: end 2026-09-01, up to 3 renewals", n: "469765-2025" },
+      { d: "2026-09-01", kind: "end", label: "First period ends" } ],
+    windows: [{ s: "2025-07-18", e: "2026-11-01", label: "R1 window" }],
+    stated: [`Award ${L("469765-2025")}: end date 2026-09-01`, "The title says <q>programme 2025 - 2029</q>", "Up to 3 renewals allowed"],
+    inferred: ["The naive contract clock expects a new call by 2026-11-01"],
+    unknown: ["Whether each renewal is exercised", "The stated end date is only the first period"],
+    change: ["The rule should move the window by the stated renewal periods", "Or flag the alert as low-value until the last renewal"],
+    outcome: `No call came by ${DATA_END}, the end of our data. This is the pattern behind the renewal table below: when renewals are available, expiry alerts are right 13.5% of the time against 30.5% for a final term.` },
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const t = d => new Date(d + "T00:00:00Z").getTime();
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function timeline(c) {
+  const W = 1000, H = 210, x0 = 40, x1 = W - 40, y = 112;
+  const dates = c.events.map(e => t(e.d)).concat(c.windows.flatMap(w => [t(w.s), t(w.e)]), [t(DATA_END)]);
+  const lo = new Date(Math.min(...dates)); lo.setUTCMonth(0, 1);
+  const hi = new Date(Math.max(...dates)); hi.setUTCFullYear(hi.getUTCFullYear() + 1, 0, 1);
+  const X = d => x0 + (t(d) - lo.getTime()) / (hi.getTime() - lo.getTime()) * (x1 - x0);
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
+  for (let yr = lo.getUTCFullYear(); yr <= hi.getUTCFullYear(); yr++) {
+    const x = X(`${yr}-01-01`);
+    s += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="${css("--rule")}" stroke-width="1"/>`;
+    s += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${css("--muted")}">${yr}</text>`;
+  }
+  s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${css("--rule")}" stroke-width="2"/>`;
+  for (const w of c.windows) {
+    const a = X(w.s), b = X(w.e);
+    s += `<rect x="${a}" y="${y - 9}" width="${b - a}" height="18" rx="9" fill="${css("--gold")}" opacity="0.28"/>`;
+    s += `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${css("--gold")}" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<text x="${(a + b) / 2}" y="${y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${css("--gold-ink")}">${esc(w.label)} ${w.s} → ${w.e}</text>`;
+  }
+  const de = X(DATA_END);
+  s += `<line x1="${de}" y1="${y - 30}" x2="${de}" y2="${y + 14}" stroke="${css("--muted")}" stroke-dasharray="3 3"/>`;
+  s += `<text x="${de + 4}" y="${y - 34}" font-family="JetBrains Mono, monospace" font-size="11" fill="${css("--muted")}" text-anchor="${de > W - 160 ? "end" : "start"}">data ends ${DATA_END}</text>`;
+  const colors = { evidence: css("--real"), alert: css("--gold"), tender: css("--good"), end: css("--bad") };
+  c.events.forEach((e, i) => {
+    const x = X(e.d), col = colors[e.kind];
+    const up = e.kind !== "alert";
+    const row = e.row || 0;
+    const ty = up ? y - 46 - row * 30 : y + 58;
+    const anchor = x < 180 ? "start" : x > W - 180 ? "end" : "middle";
+    s += `<line x1="${x}" y1="${up ? ty + 8 : y}" x2="${x}" y2="${up ? y : ty - 16}" stroke="${col}" stroke-width="1.5"/>`;
+    if (e.kind === "tender") s += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${col}"/>`;
+    else if (e.kind === "end") s += `<path d="M${x - 7} ${y - 7}L${x + 7} ${y + 7}M${x + 7} ${y - 7}L${x - 7} ${y + 7}" stroke="${col}" stroke-width="3"/>`;
+    else s += `<circle cx="${x}" cy="${y}" r="${e.kind === "alert" ? 8 : 7}" fill="${e.kind === "alert" ? col : css("--card")}" stroke="${col}" stroke-width="3"/>`;
+    s += `<text x="${x}" y="${ty}" text-anchor="${anchor}" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="${css("--ink")}">${esc(e.label)}</text>`;
+    s += `<text x="${x}" y="${ty - 18}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="12" fill="${col}">${e.d}${e.n ? " · " + e.n : ""}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: ${esc(c.title)}">${s}</svg>`;
+}
+
+const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+function render(id) {
+  const c = CASES.find(x => x.id === id) || CASES[0];
+  current = c.id;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === c.id)));
+  const card = document.getElementById("card");
+  card.innerHTML = `
+    <div class="card-head">
+      <h3 style="font-size:1.3rem">${c.title}</h3>
+      <div class="meta"><span class="chip rule">${c.rule}</span><span class="chip">${c.country}</span><span class="chip">${c.cpv}</span>
+        <span class="chip ${c.hit ? "hit" : "miss"}">${c.hit ? "tender came inside the window" : "no tender: a failure we learn from"}</span></div>
+    </div>
+    <div class="timeline">${timeline(c)}</div>
+    <div class="panels">
+      <div class="panel stated"><h3>Stated by the buyer</h3>${li(c.stated)}</div>
+      <div class="panel inferred"><h3>Inferred by the rule</h3>${li(c.inferred)}</div>
+      <div class="panel unknown"><h3>Not known from the notices</h3>${li(c.unknown)}</div>
+      <div class="panel change"><h3>Would change the call</h3>${li(c.change)}</div>
+    </div>
+    <div class="outcome ${c.hit ? "" : "miss"}"><div class="eyebrow">What happened</div><p>${c.outcome}</p></div>`;
+}
+
+const tabs = document.getElementById("tabs");
+tabs.innerHTML = CASES.map(c => `<button class="tab" role="tab" data-id="${c.id}" id="tab-${c.id}"><span class="dot ${c.hit ? "" : "miss"}"></span>${c.tab}</button>`).join("");
+tabs.addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  const card = document.getElementById("card"); card.classList.add("swap");
+  setTimeout(() => { render(b.dataset.id); card.classList.remove("swap"); }, 120);
+  try { history.replaceState(null, "", "#" + b.dataset.id); } catch (_) {}
+});
+
+function dumbbell() {
+  const rows = [["R2 buyer-declared date", 12.4, 8.7, "1.36×"], ["R0 prior information notice", 52.6, 52.6, "1.00×"],
+                ["R1 contract end date", 28.3, 28.1, "1.01×"], ["R1 end date, single bid", 23.1, 22.8, "1.02×"]];
+  const svg = document.getElementById("dumbbell");
+  const W = 560, x0 = 200, x1 = 500, top = 34, rh = 48, max = 60;
+  const X = v => x0 + v / max * (x1 - x0);
+  let s = "";
+  for (let v = 0; v <= max; v += 10) {
+    s += `<line x1="${X(v)}" y1="${top - 14}" x2="${X(v)}" y2="${top + rh * rows.length - 20}" stroke="${css("--rule")}"/>`;
+    s += `<text x="${X(v)}" y="${top + rh * rows.length - 2}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="${css("--muted")}">${v}%</text>`;
+  }
+  rows.forEach(([lab, real, plc, lift], i) => {
+    const yy = top + i * rh;
+    s += `<text x="0" y="${yy + 5}" font-family="Inter, sans-serif" font-size="13" font-weight="${i === 0 ? 700 : 500}" fill="${css("--ink")}">${lab}</text>`;
+    s += `<line x1="${X(plc)}" y1="${yy}" x2="${X(real)}" y2="${yy}" stroke="${css("--ink-2")}" stroke-width="2"/>`;
+    s += `<circle cx="${X(plc)}" cy="${yy}" r="6" fill="${css("--placebo")}"/>`;
+    s += `<circle cx="${X(real)}" cy="${yy}" r="6" fill="${css("--real")}"/>`;
+    s += `<text x="${W}" y="${yy + 5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="${i === 0 ? css("--real") : css("--ink-2")}">${lift}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+let current = null;
+function boot() {
+  const h = (location.hash || "").slice(1);
+  render(current || (CASES.some(c => c.id === h) ? h : CASES[0].id));
+  dumbbell();
+}
+boot();
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (CASES.some(c => c.id === h)) render(h); });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", boot); } catch (_) {}
+new MutationObserver(boot).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+
+</body>
+</html>
