@@ -3,362 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foretender · see the tender before it drops</title>
-<meta name="description" content="Explicit rules over 5.97M public EU procurement notices, each tested against a placebo, that say which public contract is coming back and when.">
-<link rel="stylesheet" href="story.css">
+<title>Foretender · meet your next buyer before the tender drops</title>
+<meta name="description" content="Foretender tests public procurement signals against a placebo, then turns the ones that work into traceable alerts with the evidence behind them.">
+<link rel="stylesheet" href="home.css">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 </head>
 <body>
-<header class="bar">
-  <a class="brand" href="#title"><img src="img/logo.svg" alt="" style="width:24px;height:24px">Foretender</a>
-  <span class="sp"></span><span class="lnk" style="opacity:.85">scroll, or → / space to step</span>
-  <a class="lnk" href="https://github.com/FrankPonce/foretender">GitHub</a>
-  <a class="cta" href="https://github.com/FrankPonce/foretender/blob/main/WRITEUP.md">Full write-up</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="">Foretender</a>
+  <nav><a href="#replay">Replay</a><a href="#results">Results</a><a href="#future">Future alerts</a><a href="#method">Method</a></nav>
+  <span class="hint">scroll or use ← →</span>
 </header>
-<div id="scroller"></div>
-<div class="viewport"><div class="hrow" id="hrow">
 
-<!-- ===================== TITLE ===================== -->
-<section class="scene dark" id="title" data-label="Start" data-steps="2">
- <div class="sticky"><div class="stage">
-  <div class="tag">PromptHack 05 · Viran challenge · “Win before the tender drops”</div>
-  <div style="position:absolute;left:90px;top:250px;width:1300px">
-    <div class="wordmark" style="font-size:150px;font-weight:800;letter-spacing:-.05em;color:#fff">Fore<span style="color:var(--brand-soft)">tender</span></div>
-    <div class="h2" style="margin-top:26px;color:#fff">See which public contract is coming back, and when.</div>
-    <div class="lbl r" data-s="1" style="font-size:28px;margin-top:22px;max-width:1150px">Explicit rules over every EU tender notice since 2018. Each rule had to beat a placebo before we kept it. <span style="color:var(--brand-soft);font-weight:700">Most didn't.</span></div>
+<div class="vp"><div class="track" id="track">
+<!-- 1 · HERO -->
+<section class="panel" id="top" data-label="Start"><div class="inner hero">
+  <div class="hero-txt">
+    <p class="eyebrow">PromptHack 05 · Viran challenge</p>
+    <h1>Meet your next buyer <span class="hl">before the tender drops.</span></h1>
+    <p class="lede">Foretender tests public procurement signals against a placebo, then turns the ones that work into alerts.
+      Every alert names the buyer, the purchase, the expected window, and the notice that says so.</p>
+    <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a></div>
   </div>
-  <div class="r" data-s="1" style="position:absolute;left:90px;top:760px;font-size:19px;color:#CBD5E1">Frank Ponce · data: 5.97M TED notices, 2018 to 27 Nov 2026 · compute: CSC Roihu</div>
- </div></div>
-</section>
-
-<!-- ===================== TODAY ===================== -->
-<section class="scene" id="problem" data-label="Today" data-steps="2">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>01</b>Today</div>
-  <div style="position:absolute;left:90px;top:200px;width:700px">
-    <div class="h">A tender drops.<br><span class="bad">You have 30 days.</span></div>
-    <div class="lbl r" data-s="1" style="margin-top:34px;font-size:26px">The buyer wrote the specification months ago, with whoever talked to them first. <b>Unless you saw it coming.</b></div>
-  </div>
-  <img class="illus r" data-s="0" src="img/r/inbox.webp" alt="A laptop showing a newly flagged call for tenders, next to a calendar reading 30" style="left:880px;top:170px;width:640px">
- </div></div>
-</section>
-
-<!-- ===================== CLUE 2018 ===================== -->
-<section class="scene" id="clue2018" data-label="Oct 2018" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>02</b>October 2018 · Denmark</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:720px">A grid company hires crews for eight years of power-line work.</div>
-  <img class="illus r" data-s="0" src="img/r/grid.webp" alt="Power pylons, a substation, a wind turbine and a crew van" style="left:90px;top:300px;width:640px">
-  <div class="form r" data-s="1" style="left:860px;top:180px;width:660px">
-    <div class="fhead">Konstant Net · contract notice · <a href="https://ted.europa.eu/en/notice/-/detail/449212-2018">449212-2018</a></div>
-    <div class="frow"><span>II.1.1</span>Anlæg, drift og vedligehold af elforsyningsnet</div>
-    <div class="frow"><span>VI.1</span>Er der tale om tilbagevendende indkøb: Ja</div>
-    <div class="frow hot"><span>VI.1</span>Forventet tidspunkt for yderligere bekendtgørelser: <mark class="mk" data-s="1">1.2.2026</mark></div>
-  </div>
-  <div class="r" data-s="2" style="position:absolute;left:860px;top:480px;width:660px">
-    <div class="h2">In a form field nobody reads, the buyer wrote down <span class="brand">when it would buy again</span>.</div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== CLUES 2021 ===================== -->
-<section class="scene" id="clue2021" data-label="2021" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>03</b>2021 · Spain and Slovenia</div>
-  <div class="h2" style="position:absolute;left:90px;top:140px;width:1420px">Two more buyers, two more clues.</div>
-  <img class="illus r" data-s="0" src="img/r/town_es.webp" alt="A Basque town under the mountains, a red bus at its stop" style="left:90px;top:230px;width:440px">
-  <div class="form r" data-s="0" style="left:560px;top:250px;width:440px;font-size:16px">
-    <div class="fhead">Arrasate-Mondragón · buses · <a href="https://ted.europa.eu/en/notice/-/detail/069359-2021">069359-2021</a></div>
-    <div class="frow hot"><span>VI.1</span>Próximos anuncios: <mark class="mk" data-s="0">Año 2026</mark></div>
-  </div>
-  <img class="illus r" data-s="1" src="img/r/depot.webp" alt="A municipal utility depot, its vehicles and an insurance policy stamped with one bid" style="left:1080px;top:230px;width:440px">
-  <div class="form r" data-s="1" style="left:560px;top:420px;width:500px;font-size:16px">
-    <div class="fhead">Komunala Sevnica · insurance · <a href="https://ted.europa.eu/en/notice/-/detail/647235-2021">647235-2021</a></div>
-    <div class="frow hot"><span>II.1.1</span>Zavarovanje … <mark class="mk" data-s="1">od 1.1.2022 do 31.12.2026</mark></div>
-    <div class="frow"><span>V.2.2</span>Število prejetih ponudb: <mark class="mk red" data-s="1">1</mark></div>
-  </div>
-  <div class="r" data-s="2" style="position:absolute;left:90px;top:640px;width:1420px">
-    <div class="h2">A bus contract that says when it ends. An insurance cover that <span class="brand">only one company bid for</span>.</div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== THE MODEL: DATA TO STORY ===================== -->
-<section class="scene dark" id="how" data-label="The model" data-steps="5">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>05</b>The model · how a pile of notices becomes a story</div>
-  <div class="h2" style="position:absolute;left:90px;top:140px;width:1420px;color:#fff">From raw notices to <span style="color:var(--brand-soft)">“call this buyer now”</span>.</div>
-  <div class="pipe">
-    <div class="pst r" data-s="0">
-      <div class="dots" id="dots"></div>
-      <div class="pt">Every public notice</div><div class="pd">Calls, awards, plans, changes. Europe, since 2018.</div>
+  <aside class="case-card">
+    <img src="img/r/depot.webp" alt="A municipal utility depot, its vehicles and an insurance policy stamped with one bid" class="cut float">
+    <div class="cc-body">
+      <p class="tagline"><b>Komunala Sevnica · Insurance</b><span>Historical replay · 30 September 2025</span></p>
+      <p>Property, vehicle and liability cover ends <b>31 December 2026</b>. The previous award received <b>one bid</b>.</p>
+      <p class="act"><b>Action:</b> validate the timetable and start preparing underwriting information.</p>
+      <a class="lnk" href="https://ted.europa.eu/en/notice/-/detail/647235-2021" target="_blank" rel="noopener">View the original evidence →</a>
     </div>
-    <div class="parr r" data-s="1"></div>
-    <div class="pst r" data-s="1">
-      <svg viewBox="0 0 200 150" class="pic"><rect x="20" y="16" width="150" height="118" rx="10" fill="#fff"/><rect x="34" y="34" width="90" height="9" rx="4" fill="#CBD5E1"/><rect x="34" y="56" width="120" height="9" rx="4" fill="#CBD5E1"/><rect x="34" y="78" width="60" height="12" rx="4" fill="#F2B84B"/><rect x="34" y="102" width="100" height="9" rx="4" fill="#CBD5E1"/><circle cx="128" cy="92" r="30" fill="none" stroke="#F2B84B" stroke-width="8"/><path d="M150 114 L178 142" stroke="#F2B84B" stroke-width="12" stroke-linecap="round"/></svg>
-      <div class="pt">Read the fields</div><div class="pd">End dates, “next notice” dates, number of bids, failed lots.</div>
+  </aside>
+</div></section>
+
+<!-- 2 · REPLAY -->
+<section class="panel band" id="replay" data-label="Replay"><div class="inner">
+  <p class="eyebrow">What could you have known?</p>
+  <h2>Pick a case. See only what was public then. Then open the outcome.</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-case="0" aria-selected="true">Insurance</button>
+    <button role="tab" data-case="1">Urban buses</button>
+    <button role="tab" data-case="2">Grid works</button>
+    <button class="auto" id="auto" aria-pressed="true"><span class="ai">❚❚</span> Autoplay on<i class="abar" id="abar"></i></button>
+  </div>
+  <div class="replay">
+    <div class="col">
+      <h3>Evidence available then</h3>
+      <img class="cut" id="rp-img" src="img/r/depot.webp" alt="">
+      <p class="meta" id="rp-src"></p>
+      <blockquote id="rp-quote"></blockquote>
+      <p class="small" id="rp-ctx"></p>
     </div>
-    <div class="parr r" data-s="2"></div>
-    <div class="pst r" data-s="2">
-      <div class="qs"><span>📅 When does it end?</span><span>🗣️ Did they say when?</span><span>✖ Did it fail?</span><span>👤 Only one bidder?</span></div>
-      <div class="pt">Ask plain questions</div><div class="pd">Each rule is one question a sales rep would ask.</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="col">
+      <h3>Foretender's inference</h3>
+      <dl class="kv">
+        <dt>Simulated alert</dt><dd id="rp-alert"></dd>
+        <dt>Purchase</dt><dd id="rp-buy"></dd>
+        <dt>Predicted window</dt><dd id="rp-win"></dd>
+        <dt>Signal</dt><dd id="rp-sig"></dd>
+      </dl>
     </div>
-    <div class="parr r" data-s="3"></div>
-    <div class="pst r" data-s="3">
-      <svg viewBox="0 0 200 150" class="pic"><g fill="#5A6B8C"><circle cx="40" cy="20" r="7"/><circle cx="70" cy="14" r="7"/><circle cx="100" cy="22" r="7"/><circle cx="130" cy="12" r="7"/><circle cx="160" cy="20" r="7"/><circle cx="55" cy="40" r="7"/><circle cx="145" cy="42" r="7"/></g><path d="M20 60 L180 60 L120 110 L80 110 Z" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linejoin="round"/><g stroke="#F2B84B" stroke-width="3"><path d="M50 60 L90 110 M80 60 L100 110 M120 60 L110 110 M150 60 L115 110"/></g><circle cx="100" cy="132" r="9" fill="#4ADE80"/></svg>
-      <div class="pt">Test against a placebo</div><div class="pd">Same buyer, same object, random dates. Most ideas fail here.</div>
-    </div>
-    <div class="parr r" data-s="4"></div>
-    <div class="pst r" data-s="4">
-      <div class="mini"><img src="img/r/grid.webp" alt=""><img src="img/r/town_es.webp" alt=""><img src="img/r/depot.webp" alt=""></div>
-      <div class="pt">A story with a date</div><div class="pd">Who will buy what, roughly when, and the notice that says so.</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="col outcome" id="rp-out">
+      <h3>Outcome</h3>
+      <div class="veil" id="rp-veil"><button class="btn" id="rp-reveal">Reveal the tender</button><p class="small">Hidden until you ask.</p></div>
+      <div class="shown">
+        <p class="big" id="rp-pub"></p>
+        <p class="lead-days"><b id="rp-days"></b> days after the simulated alert</p>
+        <p class="meta" id="rp-tsrc"></p>
+        <blockquote id="rp-ttitle"></blockquote>
+      </div>
     </div>
   </div>
- </div></div>
-</section>
+  <div class="tl" id="tl" aria-label="Timeline of the selected case"></div>
+  <p class="caveat">Retrospective replay: the rules run on data up to the alert date, scored later against what TED published. These are selected examples; the aggregate results and the misses come next.</p>
 
-<!-- ===================== 03 · THE MIRAGE ===================== -->
-<section class="scene dark" id="mirage" data-label="Catch" data-steps="4">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>03</b>The catch · most clues lie</div>
-  <div class="h2" style="position:absolute;left:90px;top:160px;width:1400px;color:#fff">“The contract ends, so they'll re-tender.” Is that foresight?</div>
-  <div style="position:absolute;left:90px;top:300px;width:1100px">
-    <div class="brow r" data-s="0"><span>Contract-end alerts</span><div class="btrack"><div class="bfill" data-s="0" style="--w:56.6%"></div></div><span class="bval">28.3%</span></div>
-    <div class="brow r" data-s="1"><span>Placebo</span><div class="btrack"><div class="bfill ghost" data-s="1" style="--w:56.2%"></div></div><span class="bval">28.1%</span></div>
-  </div>
-  <div class="r" data-s="1" style="position:absolute;left:1240px;top:300px;width:300px">
-    <div class="lbl" style="font-size:19px">Placebo: same buyer, same object, same window length, but the dates borrowed from another alert.</div>
-  </div>
-  <div class="r" data-s="2" style="position:absolute;left:90px;top:540px;width:1350px">
-    <div class="h2" style="color:#fff">Same hit rate. <span class="bad">The end date adds no timing.</span></div>
-    <div class="lbl" style="margin-top:18px">Big buyers buy the same things all the time, so “something will come” is no foresight.</div>
-  </div>
-  <div class="r" data-s="3" style="position:absolute;left:90px;top:720px;width:1350px">
-    <div class="lbl" style="color:var(--brand-soft);font-weight:700">So every rule has to beat that placebo for the exact purchase.</div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== THE ALERTS ===================== -->
-<section class="scene" id="cases" data-label="Mid-2025" data-steps="4">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>05</b>July to September 2025 · Foretender raises three alerts</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:1420px">Mid-2025: three tenders are <span class="brand">already on the calendar</span>.</div>
-  <div style="position:absolute;left:300px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2018</div><div style="position:absolute;left:300px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:428px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2019</div><div style="position:absolute;left:428px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:556px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2020</div><div style="position:absolute;left:556px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:683px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2021</div><div style="position:absolute;left:683px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:811px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2022</div><div style="position:absolute;left:811px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:939px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2023</div><div style="position:absolute;left:939px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:1067px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2024</div><div style="position:absolute;left:1067px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:1194px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2025</div><div style="position:absolute;left:1194px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:1322px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2026</div><div style="position:absolute;left:1322px;top:276px;width:1px;height:470px;background:var(--rule)"></div><div style="position:absolute;left:1450px;top:250px;transform:translateX(-50%);font-size:15px;font-weight:700;color:var(--mute)">2027</div><div style="position:absolute;left:1450px;top:276px;width:1px;height:470px;background:var(--rule)"></div>
-  
-  <div class="r" data-s="0" style="position:absolute;left:90px;top:340px;width:200px;font-size:19px;font-weight:700">Konstant Net (DK)<br><span style="font-weight:500;font-size:15px">grid works</span></div>
-  <div class="r" data-s="0" style="position:absolute;left:400px;top:336px;transform:translateX(-50%)"><div class="dotp2" style="background:#94A3B8"></div></div>
-  
-  <div class="r" data-s="0" style="position:absolute;left:416px;top:362px;font-size:15px;color:var(--ink2);width:330px">“1.2.2026” written in 2018; contract ends 1 Nov 2026</div>
-  <div class="growbar r" data-s="0" style="position:absolute;left:1258px;top:344px;width:65px;height:12px;border-radius:6px;background:var(--brand-soft)"></div>
-  <div class="r" data-s="0" style="position:absolute;left:1258px;top:336px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--brand)"></div></div>
-  <div class="r" data-s="0" style="position:absolute;left:1323px;top:336px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--bad)"></div></div>
-  <div class="r" data-s="0" style="position:absolute;left:1341px;top:332px;font-size:15px;width:150px;line-height:1.25">tendered<br><b>6 Jan 2026</b><br><a href="https://ted.europa.eu/en/notice/-/detail/4503-2026">4503-2026</a></div>
-  
-  <div class="r" data-s="1" style="position:absolute;left:90px;top:490px;width:200px;font-size:19px;font-weight:700">Arrasate (ES)<br><span style="font-weight:500;font-size:15px">urban buses</span></div>
-  <div class="r" data-s="1" style="position:absolute;left:697px;top:486px;transform:translateX(-50%)"><div class="dotp2" style="background:#94A3B8"></div></div>
-  
-  <div class="r" data-s="1" style="position:absolute;left:713px;top:512px;font-size:15px;color:var(--ink2);width:330px">“Año 2026” written in 2021</div>
-  <div class="growbar r" data-s="1" style="position:absolute;left:1258px;top:494px;width:166px;height:12px;border-radius:6px;background:var(--brand-soft)"></div>
-  <div class="r" data-s="1" style="position:absolute;left:1258px;top:486px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--brand)"></div></div>
-  <div class="r" data-s="1" style="position:absolute;left:1424px;top:486px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--bad)"></div></div>
-  <div class="r" data-s="1" style="position:absolute;left:1442px;top:482px;font-size:15px;width:150px;line-height:1.25">tendered<br><b>19 Oct 2026</b><br><a href="https://ted.europa.eu/en/notice/-/detail/721932-2026">721932-2026</a></div>
-  
-  <div class="r" data-s="2" style="position:absolute;left:90px;top:640px;width:200px;font-size:19px;font-weight:700">Sevnica (SI)<br><span style="font-weight:500;font-size:15px">insurance</span></div>
-  <div class="r" data-s="2" style="position:absolute;left:806px;top:636px;transform:translateX(-50%)"><div class="dotp2" style="background:#94A3B8"></div></div>
-  
-  <div class="r" data-s="2" style="position:absolute;left:822px;top:662px;font-size:15px;color:var(--ink2);width:330px">cover to 31.12.2026, single bid</div>
-  <div class="growbar r" data-s="2" style="position:absolute;left:1290px;top:644px;width:132px;height:12px;border-radius:6px;background:var(--brand-soft)"></div>
-  <div class="r" data-s="2" style="position:absolute;left:1290px;top:636px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--brand)"></div></div>
-  <div class="r" data-s="2" style="position:absolute;left:1422px;top:636px;transform:translateX(-50%)"><div class="dotp2" style="background:var(--bad)"></div></div>
-  <div class="r" data-s="2" style="position:absolute;left:1440px;top:632px;font-size:15px;width:150px;line-height:1.25">tendered<br><b>12 Oct 2026</b><br><a href="https://ted.europa.eu/en/notice/-/detail/700497-2026">700497-2026</a></div>
-  <div class="r" data-s="3" style="position:absolute;left:90px;top:770px;width:1420px;display:flex;gap:34px;font-size:17px;font-weight:600;color:var(--ink2)">
-    <span><i class="dotp2 inl" style="background:#94A3B8"></i>clue published</span><span><i class="dotp2 inl" style="background:var(--brand)"></i>alert raised</span><span><i class="dotp2 inl" style="background:var(--bad)"></i>tender published</span>
-    <span>None of the three buyers published a PIN or market consultation first.</span></div>
- </div></div>
-</section>
-
-<!-- ===================== 09 · PLAYBOOK ===================== -->
-<section class="scene" id="playbook" data-label="Sep 2025" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>09</b>September 2025 · what the challenger does</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:1400px">Fifteen months instead of thirty days.</div>
-  <div class="tl" style="left:130px;top:330px;width:1340px"></div>
-  <div class="gap r" data-s="0" style="left:130px;top:290px;width:1160px;background:var(--brand-soft)">Sevnica alert, 2025-09-30 → time to prepare</div>
-  <div class="gap r" data-s="0" style="left:1300px;top:290px;width:170px;background:#F87171;color:#fff">35 days</div>
-  <div style="position:absolute;left:90px;top:420px;width:820px">
-    <div class="pstep2 r" data-s="1"><i>1</i><span><b>Validate the timetable.</b> Read the 2021 award and documents; ask the buyer whether a market consultation is planned.</span></div>
-    <div class="pstep2 r" data-s="1"><i>2</i><span><b>Prepare what takes longest.</b> Fleet and property schedule, loss history, reinsurance capacity, references.</span></div>
-    <div class="pstep2 r" data-s="1"><i>3</i><span><b>Line up partners</b>, and <b>shape the specification</b>: propose lots a challenger can win.</span></div>
-  </div>
-  <div class="fcard r" data-s="2" style="left:980px;top:420px;width:520px">
-    <div class="k">Who gets which alert</div>
-    <div class="lbl" style="margin-top:12px;font-size:20px"><b>Declared dates</b> → business development, a year out.<br><b>Contract end + single bid</b> → challengers.<br><b>Failed procedure</b> → bid team now: the call follows within weeks.<br><b>No renewals left</b> → chase first (30.5% vs 13.5%).</div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== THE DROP ===================== -->
-<section class="scene dark" id="drop" data-label="Oct 2026" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>07</b>12 October 2026 · Sevnica's tender drops</div>
-  <div style="position:absolute;left:90px;top:160px;width:760px">
-    <div class="h2" style="color:#fff">Everyone else learns about it today.</div>
-    <div class="lbl" style="margin-top:14px;font-size:19px"><a href="https://ted.europa.eu/en/notice/-/detail/700497-2026">700497-2026</a> · cover 1.1.2027 – 31.12.2031</div>
-    <div style="margin-top:44px">
-      <div class="cap">Time to prepare a bid</div>
-      <div class="tbar r" data-s="0"><div class="tfill" style="--w:100%;background:var(--brand-soft)"></div><span>With the alert: <b>15 months</b></span></div>
-      <div class="tbar r" data-s="0"><div class="tfill" style="--w:7.7%;background:#F87171"></div><span>Everyone else: <b>~5 weeks</b></span></div>
+</div></section>
+<section class="panel band" id="act" data-label="Act"><div class="inner">
+  <div class="action">
+    <div>
+      <p class="eyebrow">What would a supplier do differently?</p>
+      <h3 id="ac-h"></h3>
+      <ol id="ac-list"></ol>
     </div>
+    <p class="note">The alert identifies an opportunity to investigate. It does not show that the incumbent is weak: a market that keeps drawing one bid may have real barriers to entry. Find out why before committing bid resources.</p>
   </div>
-  <div class="r" data-s="1" style="position:absolute;left:940px;top:170px;width:580px">
-    <img class="illus" src="img/r/depot.webp" alt="" style="position:relative;width:560px">
-    <div class="lbl" style="margin-top:16px">Last time, one company bid. Re-tenders after a one-bid award usually draw one bid again.</div>
-  </div></div>
+ </div>
 </section>
 
-
-
-<!-- ===================== INTERLUDE ===================== -->
-<section class="scene dark" id="luck" data-label="Luck?" data-steps="1">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>08</b>Hindsight is easy</div>
-  <div style="position:absolute;left:90px;top:300px;width:1420px">
-    <div class="h" style="color:#fff">Three good stories.<br><span style="color:var(--brand-soft)">How do we know it isn't luck?</span></div>
-    <div class="lbl" style="margin-top:28px">We froze the rules in mid-2025 and let the next 18 months of tenders judge them.</div>
+<!-- 4 · RESULTS -->
+<section class="panel" id="results" data-label="Results"><div class="inner">
+  <p class="eyebrow">Three examples aren't enough</p>
+  <h2>Here are all the results, including the misses.</h2>
+  <p class="lede">Every setting is scored the same way on alerts whose windows open after 31 May 2025, against what TED published up to 27 November 2026. Choose what matters to you.</p>
+  <div class="row modes">
+    <button class="mode" data-k="1" aria-pressed="true">Find more opportunities</button>
+    <button class="mode" data-k="5" aria-pressed="false">Prioritise reliable alerts</button>
+    <label class="adv">Advanced: <select id="dsel"></select></label>
   </div>
- </div></div>
-</section>
+  <div class="stats">
+    <div><b id="s-prec"></b><span>alert precision</span></div>
+    <div><b id="s-caught"></b><span>distinct tenders caught</span></div>
+    <div><b id="s-warn"></b><span>median warning</span></div>
+    <div><b id="s-share"></b><span>of eligible re-tenders caught</span></div>
+  </div>
+  <p class="under" id="s-under"></p>
+  <p class="knob" id="s-knob"></p>
+  <details>
+    <summary>How we measure this</summary>
+    <ul>
+      <li><b>A hit</b> is a call for tenders by the same buyer, in the same 5-digit CPV class, with a similar title (word overlap ≥ 0.25), from a different procedure, published inside the alert's window.</li>
+      <li><b>Placebo:</b> the same buyer, object and window length, with the timing borrowed from another alert of the same rule. A signal only counts if its real dates beat the placebo.</li>
+      <li><b>Split:</b> thresholds were set on windows ending by 31 May 2025; every number here is from later windows. This is a retrospective replay, not a forecast made in 2025.</li>
+      <li><b>Settings are policies</b>, not points on one smooth scale. The two reliable lists keep only buyers whose earlier alerts, with windows already closed, came true on time.</li>
+      <li><b>Caveat:</b> the reliable lists are routine purchases by punctual buyers, with about a month's warning, and many alerts point at the same buyers. Read them as a shortlist to staff against, not as early discovery.</li>
+    </ul>
+  </details>
+</div></section>
 
-<!-- ===================== 04 · THE BUYER TELLS YOU ===================== -->
-<section class="scene" id="declared" data-label="Proof 1" data-steps="4">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>04</b>Proof 1 · the buyer tells you</div>
-  <div style="position:absolute;left:90px;top:160px;width:760px">
-    <div class="h2">A form field that <span class="brand">95% of buyers leave blank</span>: “estimated timing of further notices”.</div>
-    <div class="r" data-s="1" style="margin-top:40px">
-      <div class="big num" style="font-size:120px"><span data-count="5.2" data-dec="1" data-s="1">0</span>%</div>
-      <div class="waffle" data-waffle="100,5,20" data-s="1" style="margin-top:16px"></div><div class="lbl" style="font-size:18px;margin-top:12px">of 2.8M calls fill it in · parsed in any language: “Año 2026”, “Mai 2029”, “2.Q/2031”</div>
+<!-- 5 · SIGNALS -->
+<section class="panel" id="signals" data-label="Signals"><div class="inner">
+  <p class="eyebrow">Which signals actually help?</p>
+  <h2>Four signals survive. Each is good for something different.</h2>
+  <table class="sig">
+    <thead><tr><th>Signal</th><th>What the evidence supports</th></tr></thead>
+    <tbody>
+      <tr><td><b>Buyer-declared next-notice date</b><span>“1.2.2026”, “Año 2026”, “juin 2027”</span></td><td>Timing information beyond the matched placebo: <b>1.36×</b> on new data, 1.47× on old. Only 5.2% of calls fill in the field.</td></tr>
+      <tr><td><b>Buyer's track record</b><span>earlier alerts came true on time</span></td><td>A narrow, reliable shortlist of routine purchases: <b>93.7%</b> of 1,300 alerts, about a month's warning.</td></tr>
+      <tr><td><b>Failed procedure</b><span>no award, cancelled lot</span></td><td>Short warning of a likely relaunch: 1.40× a random-timing null, median 29 days.</td></tr>
+      <tr><td><b>Contract expiry alone</b><span>the classic signal</span></td><td>Broad candidate coverage, but little timing information: <b>28.3%</b> right versus 28.1% for the placebo.</td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>See the ideas that failed →</summary>
+    <ul>
+      <li><b>Demand cascades</b> (“after buying A, buyers tender B”): across 27 threshold settings the lift over the timing null stayed between 0.95 and 1.00. The miner re-discovers that big buyers buy everything.</li>
+      <li><b>Software end of life</b> (Windows 10, ESXi 7.0, Exchange 2016…): 13.2% of 333 buyer × version alerts came true, versus 12.6% with another product's date. Visible at market level, not yet at buyer level.</li>
+      <li><b>An LLM reading tender documents</b>: Qwen2.5-72B on CSC GPUs read 11,448 documents and returned 9,415 verbatim forward-looking quotes. Most were contract boilerplate, and most windows close after our data ends.</li>
+    </ul>
+  </details>
+</div></section>
+
+<!-- 6 · FUTURE -->
+<section class="panel band" id="future" data-label="Next"><div class="inner">
+  <p class="eyebrow">What does Foretender flag next? · data as of 27 November 2026</p>
+  <h2>Unvalidated future alerts</h2>
+  <div class="cards" id="fut"></div>
+
+</div></section>
+<section class="panel" id="comp" data-label="Competitors"><div class="inner">
+  <div class="comp">
+    <div>
+      <p class="eyebrow">Your competitor's contracts are about to reopen</p>
+      <h3>Name a competitor. See which of their public customers to start researching.</h3>
+      <p class="small">Exact supplier-name matching on past award notices, crossed with open alerts. Companies only; 2,500 suppliers with two or more open alerts.</p>
+      <div class="search"><input id="cq" list="clist" placeholder="Try Siemens Mobility GmbH, SWECO Sverige AB, STRABAG AG…" autocomplete="off"><datalist id="clist"></datalist></div>
     </div>
+    <div id="cres" class="cres"><p class="small muted">Results appear here.</p></div>
   </div>
-  <div class="r" data-s="2" style="position:absolute;left:940px;top:170px;width:560px">
-    <div class="cap">Beats the placebo</div>
-    <div class="big num" style="font-size:150px;color:var(--good-ink)"><span data-count="1.36" data-dec="2" data-s="2">0</span>×</div>
-    <div class="lbl">the only date in a notice that beats the placebo.</div>
-  </div>
-  <div class="fcard r" data-s="3" style="left:90px;top:610px;width:1410px">
-    <div class="k">Case · Ayuntamiento de Arrasate-Mondragón (ES), urban buses</div>
-    <div class="lbl" style="margin-top:10px">The 2021 bus tender says the next notice is expected <b>“Año 2026”</b> (<a href="https://ted.europa.eu/en/notice/-/detail/069359-2021">069359-2021</a>). Alert raised 2025-07-01. The same service was tendered on 2026-10-19 (<a href="https://ted.europa.eu/en/notice/-/detail/721932-2026">721932-2026</a>), with no PIN in between.</div>
-  </div>
- </div></div>
+ </div>
 </section>
 
-<!-- ===================== 05 · CLOCKWORK BUYERS ===================== -->
-<section class="scene dark" id="clockwork" data-label="Proof 2" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>05</b>Proof 2 · some buyers are clockwork</div>
-  <div style="position:absolute;left:90px;top:160px;width:760px">
-    <div class="h2" style="color:#fff">Only <span style="color:var(--brand-soft)">75 of 26,126</span> buyers re-tender the same thing on time 90% of the time.</div>
-    <div class="lbl r" data-s="0" style="margin-top:26px">Their past notices tell you who they are.</div>
+<!-- 7 · METHOD -->
+<section class="panel" id="method" data-label="Method"><div class="inner">
+  <p class="eyebrow">Why Viran should care</p>
+  <h2>A way to test the next signal, not just this one.</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Define a rule</h3><p>Plain logic over notice fields: what fires, which buyer and object, which window.</p></div>
+    <div><b>2</b><h3>Compare it with a baseline</h3><p>The same strict match, a random-timing null and a placebo with the same buyer and object.</p></div>
+    <div><b>3</b><h3>Inspect opportunities and failures</h3><p>Every alert keeps its source notice and quote, so hits and misses can be read.</p></div>
   </div>
-  <div class="r" data-s="1" style="position:absolute;left:940px;top:160px;width:580px">
-    <div class="cap">12 short rules built on that record, right on new data</div>
-    <div class="big num" style="font-size:150px;color:var(--good-soft)"><span data-count="93.7" data-dec="1" data-s="1">0</span>%</div>
-    <div class="waffle small" data-waffle="1300,1218,52" data-s="1" style="margin-top:16px"></div><div class="lbl" style="font-size:18px;margin-top:12px">each dot one test alert · <span style="color:#F87171">82 misses</span> · rules frozen on 2018–2025 data</div>
-  </div>
-  <div class="r" data-s="2" style="position:absolute;left:90px;top:470px;width:780px">
-    <div class="lbl" style="color:#CBD5E1;font-size:20px">Routine purchases and short warning, but a list a sales team can trust.</div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== 07 · THE DIAL ===================== -->
-<section class="scene dark" id="dial" data-label="Dial" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>07</b>Your trade-off · the tuning dial</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:1400px;color:#fff">Fewer false alerts, or fewer missed tenders? <span style="color:var(--brand-soft)">Turn the dial.</span></div>
-  <div class="dialwrap">
-    <div class="lbl" id="d-name" style="color:#fff;font-weight:700;margin-bottom:12px"></div>
-    <input id="dialr" type="range" min="0" max="5" step="1" value="0" aria-label="Alert setting">
-    <div class="dticks" id="dticks"><span>Every rule</span><span>No PINs</span><span>Contract ends</span><span>…no renewals</span><span>90% list</span><span>95% list</span></div>
-    <div class="dstats">
-      <div class="dstat"><div class="k">Alerts</div><div class="v" id="d-alerts"></div><div class="s">on the test period</div></div>
-      <div class="dstat"><div class="k">Right</div><div class="v" id="d-prec" style="color:var(--brand-soft)"></div><div class="s"><span id="d-false"></span> false alerts</div></div>
-      <div class="dstat"><div class="k">Re-tenders caught</div><div class="v" id="d-caught"></div><div class="s" id="d-share"></div></div>
-      <div class="dstat"><div class="k">Median warning</div><div class="v" id="d-warn"></div><div class="s">before publication</div></div>
-    </div>
-    <div class="dknob" id="d-knob"></div>
-  </div>
-  <div class="note">Test period: calls 2025-06-01 to 2026-11-27. “Re-tender” = a call for an object the same buyer tendered in the previous 8 years (294,195 of 670,727 calls). Same strict match everywhere.</div>
- </div></div>
-</section>
-
-<!-- ===================== 08 · TEST BENCH ===================== -->
-<section class="scene" id="bench" data-label="Bench" data-steps="3">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>08</b>The real product · a test bench for signal ideas</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:1400px">Ten ideas went in. <span class="good">Four held.</span> The bench is what you keep.</div>
-  <div style="position:absolute;left:90px;top:270px;width:700px">
-    <div class="idea r" data-s="0"><b class="ok">held</b>Buyer-declared next-notice date (1.36× the placebo)</div>
-    <div class="idea r" data-s="0"><b class="ok">held</b>Failed procedure, relaunch within weeks (1.40× a random window)</div>
-    <div class="idea r" data-s="0"><b class="ok">held</b>The buyer's on-time track record (93.7% tier)</div>
-    <div class="idea r" data-s="0"><b class="ok">held</b>Single bid begets single bid (73% vs 21%)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>Contract end date as a timer (1.01×)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>Mined “after A, they buy B” cascades (0.95–1.00× over 27 settings)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>Software end of life (13.2% vs 12.6% placebo)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>An LLM reading 11,448 tender documents (12.9% vs 13.1%)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>Size of the next contract (direction only, 52%)</div>
-    <div class="idea r" data-s="1"><b class="no">failed</b>Category-level matching (1.0–1.4×)</div>
-  </div>
-  <div class="fcard r" data-s="2" style="left:880px;top:270px;width:620px">
-    <div class="k">Test a customer's idea in three steps</div>
-    <div class="pstep2"><i>1</i><span>Write it as a rule that emits (buyer, CPV, signal date, window, evidence). 20–50 lines.</span></div>
-    <div class="pstep2"><i>2</i><span>Run the strict evaluation: same-object match, random-timing null, placebo, warning days, PIN check.</span></div>
-    <div class="pstep2"><i>3</i><span>Keep it only if it beats the placebo on both periods. Otherwise it knows <em>what</em>, not <em>when</em>.</span></div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== LIVE ALERTS ===================== -->
-<section class="scene dark" id="live" data-label="2027" data-steps="2">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>12</b>The prototype · what the frozen rules say about 2027</div>
-  <div class="h2" style="position:absolute;left:90px;top:140px;width:1420px;color:#fff"><span style="color:var(--brand-soft)"><span data-count="71328" data-s="0">0</span></span> open alerts, as of 27 November 2026. Check us on TED next year.</div>
-  <div class="lgrid r" data-s="1">
-    <div class="lcard"><div class="lb b2">Declared date</div><div class="lbuy">NAV, Norwegian Labour and Welfare Administration</div><div class="lobj">Lifting platforms and stair aids</div>
-      <div class="lq">“In approx. 4 years, provided that the Norwegian Parliament grants the necessary resources.”</div><div class="lw">Expected <b>Jun 2027 – Feb 2028</b> · <a href="https://ted.europa.eu/en/notice/-/detail/637290-2023">637290-2023</a></div></div>
-    <div class="lcard"><div class="lb b2">Declared date</div><div class="lbuy">Budapest Főváros Vagyonkezelő Központ (HU)</div><div class="lobj">Security guarding, contract 2024–2027</div>
-      <div class="lq">“…megindításának előrelátható időpontja <mark class="mk in">2027 szeptember</mark>”</div><div class="lw">Expected <b>H2 2027</b> · <a href="https://ted.europa.eu/en/notice/-/detail/507284-2024">507284-2024</a></div></div>
-    <div class="lcard"><div class="lb b1">Contract end · single bid</div><div class="lbuy">Rijkswaterstaat (NL)</div><div class="lobj">Water Framework Directive works, East Netherlands</div>
-      <div class="lq">Ends 31.12.2027 · awarded Dec 2025 to Ploegam &amp; Boskalis, <b>1 bid</b></div><div class="lw">Expected <b>Oct 2026 – Mar 2028</b> · <a href="https://ted.europa.eu/en/notice/-/detail/840280-2025">840280-2025</a></div></div>
-    <div class="lcard"><div class="lb b1">Contract end · single bid</div><div class="lbuy">České dráhy (CZ)</div><div class="lobj">Servicing of sleeping cars</div>
-      <div class="lq">Ends 11.12.2027 · awarded Dec 2023, <b>1 bid</b></div><div class="lw">Expected <b>Sep 2026 – Feb 2028</b> · <a href="https://ted.europa.eu/en/notice/-/detail/759210-2023">759210-2023</a></div></div>
-    <div class="lcard"><div class="lb b2">Declared date</div><div class="lbuy">CNAM, French health insurance</div><div class="lobj">Mon Espace Santé shared medical record</div>
-      <div class="lq">“à l’issue du présent accord-cadre, soit en <mark class="mk in">2027</mark>, soit en 2028…”</div><div class="lw">Expected <b>2027</b> · <a href="https://ted.europa.eu/en/notice/-/detail/404999-2023">404999-2023</a></div></div>
-    <div class="lcard"><div class="lb b1">Contract end</div><div class="lbuy">City of Gothenburg (SE)</div><div class="lobj">Vehicle fuel from pump and charging station</div>
-      <div class="lq">Framework ends 31.12.2027</div><div class="lw">Expected <b>Oct 2026 – Mar 2028</b> · <a href="https://ted.europa.eu/en/notice/-/detail/92940-2024">92940-2024</a></div></div>
-  </div>
- </div></div>
-</section>
-
-<!-- ===================== 10 · METHOD ===================== -->
-<section class="scene dark" id="method" data-label="Method" data-steps="2">
- <div class="sticky"><div class="stage">
-  <div class="tag"><b>10</b>How we know</div>
-  <div class="h2" style="position:absolute;left:90px;top:150px;width:1400px;color:#fff">No black box. Every alert links to the notice that triggered it.</div>
-  <div style="position:absolute;left:90px;top:280px;width:1400px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
-    <div class="dstat r" data-s="0"><div class="k">Data</div><div class="v" style="font-size:52px">5.97M</div><div class="s">TED notices 2018 → 27 Nov 2026, eForms and R2.0.9 XML, buyers resolved by national ID</div></div>
-    <div class="dstat r" data-s="0"><div class="k">Honest split</div><div class="v" style="font-size:52px">mid-2025</div><div class="s">Windows tuned on data before 31 May 2025, judged once on windows after it</div></div>
-    <div class="dstat r" data-s="0"><div class="k">Compute</div><div class="v" style="font-size:52px">CSC Roihu</div><div class="s">1.7M scored alerts, rule searches, Qwen2.5-72B reader on GH200 GPUs</div></div>
-  </div>
-  <div class="r" data-s="1" style="position:absolute;left:90px;top:600px;width:1400px">
-    <div class="lbl">An earlier version of our placebo was too generous. Fixing it made the contract-expiry timing effect disappear, and we report the fixed numbers. Code, every number and the full write-up: <a href="https://github.com/FrankPonce/foretender" style="color:var(--brand-soft)">github.com/FrankPonce/foretender</a>.</div>
-  </div>
- </div></div>
-</section>
-
+  <p class="lede">Foretender combines traceable alerts with a repeatable evaluation method, so new signal ideas can be tested before they reach suppliers.</p>
+  <div class="row"><a class="btn" href="https://github.com/FrankPonce/foretender/blob/main/WRITEUP.md">Read the full evaluation</a><a class="btn ghost" href="https://github.com/FrankPonce/foretender">Inspect the code</a></div>
+  <p class="foot">5.97M TED notices, 2018 to 27 November 2026; parser checked against the TED API on 54,254 notices. UK Find a Tender used only as an out-of-sample check. Heavy runs on CSC Roihu.</p>
+</div></section>
 </div></div>
-<nav class="ribbon" id="ribbon"><div class="rline"><div class="rfill" id="rfill"></div></div></nav>
-<script type="module" src="story.js"></script>
+<div class="ribbon" id="ribbon"><div class="rl"><div class="rf" id="rf"></div></div></div>
+<div id="spacer"></div>
+<script src="home.js"></script>
 </body>
 </html>
