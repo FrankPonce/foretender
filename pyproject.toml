@@ -1,0 +1,28 @@
+[project]
+name = "tender-foresight"
+version = "0.1.0"
+description = "Predict public tenders before they are published, with explicit rules over TED data"
+authors = [
+    { name = "FrankPonce", email = "108038901+FrankPonce@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "huggingface-hub>=2.5.0",
+    "lxml>=6.2.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pycountry>=26.2.16",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+viran = "viran:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
