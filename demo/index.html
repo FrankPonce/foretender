@@ -78,26 +78,73 @@ section { padding-block: 56px; border-top: 1px solid var(--rule); }
 .tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
 .tab .dot.miss { background: var(--bad); }
 .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-.card-head { padding: 22px 24px 6px; display: grid; gap: 6px; }
-.card-head .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--ink-2); font-size: 0.92rem; }
-.chip { font-family: var(--mono); font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
-.chip.rule { border-color: var(--gold); color: var(--gold-ink); }
-.chip.hit { border-color: var(--good); color: var(--good); }
-.chip.miss { border-color: var(--bad); color: var(--bad); }
-.timeline { overflow-x: auto; padding: 4px 12px 0; }
-.timeline svg { display: block; width: 100%; min-width: 680px; height: auto; }
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--rule); }
-.panel { padding: 18px 22px 22px; display: grid; gap: 8px; align-content: start; min-width: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
-.panel h3 { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
-.panel.stated h3 { color: var(--real); }
-.panel.inferred h3 { color: var(--gold-ink); }
-.panel.unknown h3 { color: var(--muted); }
-.panel.change h3 { color: var(--placebo); }
-.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink); font-size: 0.95rem; }
+.card-head { padding: 28px 32px 0; display: grid; gap: 12px; }
+.card-head h3 { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); font-weight: 800; letter-spacing: -0.015em; }
+.card-head .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, var(--card)); color: var(--ink-2); white-space: nowrap; }
+.chip.rule { background: color-mix(in srgb, var(--gold) 18%, var(--card)); color: var(--gold-ink); }
+.chip.hit { background: color-mix(in srgb, var(--good) 14%, var(--card)); color: var(--good); }
+.chip.miss { background: color-mix(in srgb, var(--bad) 14%, var(--card)); color: var(--bad); }
+
+/* evidence -> alert -> tender */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 0; padding: 28px 32px 8px; }
+.step { display: grid; gap: 6px; min-width: 0; }
+.step .k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.step .k i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.step.evidence .k i { border: 2px solid var(--real); }
+.step.alert .k i { background: var(--gold); }
+.step.tender .k i { background: var(--good); border-radius: 2px; }
+.step.none .k i { background: var(--bad); border-radius: 2px; }
+.step .d { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.step .t { font-size: 0.95rem; color: var(--ink-2); line-height: 1.4; }
+.step .t a { white-space: nowrap; }
+.step + .step { margin-top: 10px; }
+.stack { display: grid; gap: 14px; min-width: 0; }
+.gap { display: grid; justify-items: center; align-content: start; padding: 22px 14px 0; min-width: 84px; }
+.gap::before { content: ""; width: 100%; min-width: 56px; height: 2px; background: var(--rule); }
+.gap span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+@media (max-width: 720px) {
+  .flow { grid-template-columns: minmax(0, 1fr); padding: 22px 20px 4px; }
+  .gap { justify-items: start; padding: 6px 0 6px 4px; min-width: 0; }
+  .gap::before { width: 2px; min-width: 0; height: 18px; }
+  .card-head { padding: 22px 20px 0; }
+}
+
+/* the window, to scale */
+.win { padding: 18px 32px 26px; }
+.win-bar { position: relative; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 24%, var(--card)); margin: 26px 0 8px; }
+.win-bar .m { position: absolute; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); border-radius: 3px; background: var(--good); box-shadow: 0 0 0 3px var(--card); }
+.win-bar .m.none { background: transparent; }
+.win-bar .m label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 0.72rem; color: var(--good); white-space: nowrap; }
+.win-bar .end { position: absolute; top: -6px; bottom: -6px; border-left: 2px dashed var(--muted); }
+.win-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); gap: 12px; }
+@media (max-width: 720px) { .win { padding: 10px 20px 22px; } }
+
+/* what the card claims */
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.panel { padding: 22px 32px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel + .panel { border-left: 1px solid var(--rule); }
+.panel h4 { margin: 0; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.panel.stated h4 { color: var(--real); }
+.panel.inferred h4 { color: var(--gold-ink); }
+.panel p { font-size: 0.98rem; line-height: 1.5; }
 .panel q { font-style: italic; }
-.outcome { padding: 18px 24px; display: grid; gap: 6px; background: color-mix(in srgb, var(--gold) 10%, var(--card)); border-top: 1px solid var(--rule); }
+.caveats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 3%, var(--card)); }
+.caveats div { padding: 16px 32px; display: grid; gap: 4px; min-width: 0; font-size: 0.9rem; color: var(--ink-2); }
+.caveats div + div { border-left: 1px solid var(--rule); }
+.caveats b { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+@media (max-width: 720px) {
+  .panels, .caveats { grid-template-columns: minmax(0, 1fr); }
+  .panel, .caveats div { padding-left: 20px; padding-right: 20px; }
+  .panel + .panel, .caveats div + div { border-left: 0; border-top: 1px solid var(--rule); }
+}
+.outcome { padding: 20px 32px; display: grid; gap: 6px; border-top: 1px solid var(--rule); background: color-mix(in srgb, var(--good) 8%, var(--card)); }
 .outcome.miss { background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
-.outcome p { max-width: none; }
+.outcome p { max-width: 80ch; }
+.outcome .eyebrow { color: var(--good); }
+.outcome.miss .eyebrow { color: var(--bad); }
+@media (max-width: 720px) { .outcome { padding: 18px 20px; } }
+
 
 /* scoreboard */
 .grid-2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -270,129 +317,117 @@ footer .wrap { display: grid; gap: 10px; }
 </footer>
 
 <script>
+let current = null;
 const TED = n => `https://ted.europa.eu/en/notice/-/detail/${n}`;
 const L = n => `<a class="mono" href="${TED(n)}" target="_blank" rel="noopener">${n}</a>`;
 const DATA_END = "2026-11-27";
 const CASES = [
   { id: "arrasate", tab: "Arrasate buses", hit: true,
-    title: "Arrasate-Mondragón urban bus service", country: "ES", rule: "R2 · buyer-declared next notice",
-    cpv: "CPV 60112000",
-    events: [
-      { d: "2021-02-10", kind: "evidence", label: "Buyer writes “Año 2026”", n: "069359-2021" },
-      { d: "2025-07-01", kind: "alert", label: "Alert fires" },
-      { d: "2026-10-19", kind: "tender", label: "Same service tendered", n: "721932-2026" } ],
-    windows: [{ s: "2025-07-01", e: "2026-12-31", label: "R2 window" }],
-    stated: [`2021 call ${L("069359-2021")}, <q>Servicio público de transporte urbano de viajeros en autobús</q>`, `Its “estimated timing for further notices” field: <q>Año 2026</q>`],
-    inferred: ["A year-only date opens a window from July of the year before to December of that year", "Urban bus service, 2025-07-01 to 2026-12-31"],
-    unknown: ["The month inside 2026", "Whether the current contract is extended first", "Whether the scope or lots change"],
-    change: ["A modification extending the contract moves the window", "A PIN or consultation raises confidence", "Bringing the service in-house withdraws the alert"],
-    outcome: `Tendered ${L("721932-2026")} on 2026-10-19, 475 days after the alert and 5.7 years after the evidence. Estimated value rose from €3.4M to €10.5M. No PIN or consultation from this buyer in this class in the two years before.` },
+    title: "Arrasate-Mondragón urban bus service", country: "Spain", rule: "R2 · buyer-declared date", cpv: "CPV 60112000",
+    evidence: [{ d: "2021-02-10", n: "069359-2021", t: "Bus call says next notice in <q>Año 2026</q>" }],
+    alert: { d: "2025-07-01", t: "Window opens for a 2026 date" },
+    tender: { d: "2026-10-19", n: "721932-2026", t: "Same bus service tendered" },
+    window: ["2025-07-01", "2026-12-31"],
+    stated: `The 2021 call's “estimated timing for further notices” field reads <q>Año 2026</q>.`,
+    inferred: "A year-only date means a window from July 2025 to December 2026 for the same service.",
+    unknown: "Which month, and whether the current contract is extended first.",
+    change: "An extension moves the window. A PIN or consultation raises confidence.",
+    outcome: "The call came 475 days after the alert, with the estimated value up from €3.4M to €10.5M. No PIN from this buyer in this class in the two years before." },
   { id: "sevnica", tab: "Sevnica insurance", hit: true,
-    title: "Komunala Sevnica property, vehicle and liability insurance", country: "SI", rule: "R1 · contract end date",
-    cpv: "CPV 66510000",
-    events: [
-      { d: "2021-12-17", kind: "evidence", label: "Award: cover to 31.12.2026, one bid", n: "647235-2021" },
-      { d: "2025-09-30", kind: "alert", label: "Alert fires" },
-      { d: "2026-10-12", kind: "tender", label: "2027–2031 cover tendered", n: "700497-2026" } ],
-    windows: [{ s: "2025-09-30", e: "2027-03-02", label: "R1 window" }],
-    stated: [`Award ${L("647235-2021")}: <q>v obdobju od 1.1.2022 do 31.12.2026</q>`, "Contract end 2026-12-31 (BT-537)", "One bid received"],
-    inferred: ["The same cover will be tendered between 2025-09-30 and 2027-03-02 (15 months before the end to 2 months after)"],
-    unknown: ["Whether a renewal is allowed (none is stated)", "Whether the scope changes", "Whether the buyer splits lots"],
-    change: ["A modification extending the contract moves the window", "A move to a group-wide programme withdraws it", "A PIN or consultation in CPV 665 raises confidence"],
-    outcome: `Tendered ${L("700497-2026")} on 2026-10-12, the same cover <q>v obdobju od 1.1.2027 do 31.12.2031</q>, 377 days after the alert. No PIN before the call.` },
+    title: "Komunala Sevnica property, vehicle and liability insurance", country: "Slovenia", rule: "R1 · contract end date", cpv: "CPV 66510000",
+    evidence: [{ d: "2021-12-17", n: "647235-2021", t: "Award: cover <q>1.1.2022 do 31.12.2026</q>, one bid" }],
+    alert: { d: "2025-09-30", t: "15 months before the contract ends" },
+    tender: { d: "2026-10-12", n: "700497-2026", t: "2027–2031 cover tendered" },
+    window: ["2025-09-30", "2027-03-02"],
+    stated: "Contract end 2026-12-31 (BT-537). One bid received. No renewal stated.",
+    inferred: "The same cover will be tendered between 15 months before the end and 2 months after.",
+    unknown: "Whether scope changes or the buyer splits lots.",
+    change: "An extension moves the window. A group-wide insurance programme withdraws it.",
+    outcome: "The call came 377 days after the alert, for the same cover <q>od 1.1.2027 do 31.12.2031</q>. No PIN before it." },
   { id: "konstant", tab: "Konstant grid works", hit: true,
-    title: "KONSTANT Net electricity grid construction and maintenance", country: "DK", rule: "R1 + R2 · same procurement",
-    cpv: "CPV 45232000",
-    events: [
-      { d: "2018-10-13", kind: "evidence", label: "Call: next notice “1.2.2026”", n: "449212-2018" },
-      { d: "2019-05-15", kind: "evidence", label: "Award: 90 months, ends 2026-11-01", n: "225703-2019", row: 1 },
-      { d: "2025-07-01", kind: "alert", label: "First alert (R2)" },
-      { d: "2026-01-06", kind: "tender", label: "Same scope tendered", n: "4503-2026" } ],
-    windows: [{ s: "2025-08-01", e: "2027-01-01", label: "R1 window" }],
-    stated: [`Call ${L("449212-2018")}: <q>Anlæg, drift og vedligehold af elforsyningsnet</q>, further notices expected <q>1.2.2026</q>`, `Award ${L("225703-2019")} with the call's 90-month duration: the contract ends 2026-11-01`],
-    inferred: ["A re-tender of the same scope from 2025-07-01 (R2) and 2025-08-01 (R1)"],
-    unknown: ["The two dates come from the same procurement, so they corroborate each other but are not independent evidence", "Whether lots or scope change"],
-    change: ["An extension notice moves the R1 window", "A split into several procurements changes what to watch"],
-    outcome: `Tendered ${L("4503-2026")} on 2026-01-06 in near-identical wording, 189 days after the first alert. Estimated value 1.63 billion, against 450 million in 2018. No PIN before the call.` },
+    title: "KONSTANT Net electricity grid works", country: "Denmark", rule: "R1 + R2 · same procurement", cpv: "CPV 45232000",
+    evidence: [{ d: "2018-10-13", n: "449212-2018", t: "Call: next notice <q>1.2.2026</q>" },
+               { d: "2019-05-15", n: "225703-2019", t: "Award: 90 months, ends 2026-11-01" }],
+    alert: { d: "2025-07-01", t: "R2 fires; R1 follows on 2025-08-01" },
+    tender: { d: "2026-01-06", n: "4503-2026", t: "Same scope, near-identical wording" },
+    window: ["2025-07-01", "2027-01-01"],
+    stated: "The 2018 call names the next notice date, and the award's 90-month term ends on 2026-11-01.",
+    inferred: "A re-tender of the same grid construction and maintenance scope from mid-2025.",
+    unknown: "Both dates come from one procurement, so they agree but are not independent.",
+    change: "An extension moves the R1 window. A split into several procurements changes what to watch.",
+    outcome: "The call came 189 days after the first alert, estimated at 1.63 billion against 450 million in 2018. No PIN before it." },
   { id: "rennes", tab: "Rennes road salt", hit: false,
-    title: "Rennes Métropole road salt framework", country: "FR", rule: "R1 · contract end date",
-    cpv: "Road salt",
-    events: [
-      { d: "2025-07-18", kind: "evidence", label: "Award: end 2026-09-01, up to 3 renewals", n: "469765-2025" },
-      { d: "2026-09-01", kind: "end", label: "First period ends" } ],
-    windows: [{ s: "2025-07-18", e: "2026-11-01", label: "R1 window" }],
-    stated: [`Award ${L("469765-2025")}: end date 2026-09-01`, "The title says <q>programme 2025 - 2029</q>", "Up to 3 renewals allowed"],
-    inferred: ["The naive contract clock expects a new call by 2026-11-01"],
-    unknown: ["Whether each renewal is exercised", "The stated end date is only the first period"],
-    change: ["The rule should move the window by the stated renewal periods", "Or flag the alert as low-value until the last renewal"],
-    outcome: `No call came by ${DATA_END}, the end of our data. This is the pattern behind the renewal table below: when renewals are available, expiry alerts are right 13.5% of the time against 30.5% for a final term.` },
+    title: "Rennes Métropole road salt framework", country: "France", rule: "R1 · contract end date", cpv: "Road salt",
+    evidence: [{ d: "2025-07-18", n: "469765-2025", t: "Award: ends 2026-09-01, up to 3 renewals" }],
+    alert: { d: "2025-07-18", t: "Naive contract clock fires" },
+    tender: null,
+    window: ["2025-07-18", "2026-11-01"],
+    stated: "End date 2026-09-01, but the title says <q>programme 2025 - 2029</q> and three renewals are allowed.",
+    inferred: "The naive clock expected a new call by 2026-11-01.",
+    unknown: "Whether each renewal is exercised. The end date covers only the first period.",
+    change: "Shift the window by the stated renewal periods, or rank the alert low until the last renewal.",
+    outcome: "No call by 2026-11-27, the end of our data. When renewals are available, expiry alerts are right 13.5% of the time, against 30.5% for a final term." },
 ];
 
-const NS = "http://www.w3.org/2000/svg";
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const t = d => new Date(d + "T00:00:00Z").getTime();
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const days = (a, b) => Math.round((t(b) - t(a)) / 864e5);
+function span(a, b) {
+  const n = days(a, b);
+  if (n < 365) return `${n} days`;
+  const m = Math.round(n / 30.44), y = Math.floor(m / 12), r = m % 12;
+  return r ? `${y} yr ${r} mo` : `${y} yr`;
+}
+const step = (kind, label, d, body) => `<div class="step ${kind}"><div class="k"><i></i>${label}</div><div class="d">${d}</div><div class="t">${body}</div></div>`;
 
-function timeline(c) {
-  const W = 1000, H = 210, x0 = 40, x1 = W - 40, y = 112;
-  const dates = c.events.map(e => t(e.d)).concat(c.windows.flatMap(w => [t(w.s), t(w.e)]), [t(DATA_END)]);
-  const lo = new Date(Math.min(...dates)); lo.setUTCMonth(0, 1);
-  const hi = new Date(Math.max(...dates)); hi.setUTCFullYear(hi.getUTCFullYear() + 1, 0, 1);
-  const X = d => x0 + (t(d) - lo.getTime()) / (hi.getTime() - lo.getTime()) * (x1 - x0);
-  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
-  for (let yr = lo.getUTCFullYear(); yr <= hi.getUTCFullYear(); yr++) {
-    const x = X(`${yr}-01-01`);
-    s += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="${css("--rule")}" stroke-width="1"/>`;
-    s += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${css("--muted")}">${yr}</text>`;
-  }
-  s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${css("--rule")}" stroke-width="2"/>`;
-  for (const w of c.windows) {
-    const a = X(w.s), b = X(w.e);
-    s += `<rect x="${a}" y="${y - 9}" width="${b - a}" height="18" rx="9" fill="${css("--gold")}" opacity="0.28"/>`;
-    s += `<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${css("--gold")}" stroke-width="4" stroke-linecap="round"/>`;
-    s += `<text x="${(a + b) / 2}" y="${y + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${css("--gold-ink")}">${esc(w.label)} ${w.s} → ${w.e}</text>`;
-  }
-  const de = X(DATA_END);
-  s += `<line x1="${de}" y1="${y - 30}" x2="${de}" y2="${y + 14}" stroke="${css("--muted")}" stroke-dasharray="3 3"/>`;
-  s += `<text x="${de + 4}" y="${y - 34}" font-family="JetBrains Mono, monospace" font-size="11" fill="${css("--muted")}" text-anchor="${de > W - 160 ? "end" : "start"}">data ends ${DATA_END}</text>`;
-  const colors = { evidence: css("--real"), alert: css("--gold"), tender: css("--good"), end: css("--bad") };
-  c.events.forEach((e, i) => {
-    const x = X(e.d), col = colors[e.kind];
-    const up = e.kind !== "alert";
-    const row = e.row || 0;
-    const ty = up ? y - 46 - row * 30 : y + 58;
-    const anchor = x < 180 ? "start" : x > W - 180 ? "end" : "middle";
-    s += `<line x1="${x}" y1="${up ? ty + 8 : y}" x2="${x}" y2="${up ? y : ty - 16}" stroke="${col}" stroke-width="1.5"/>`;
-    if (e.kind === "tender") s += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${col}"/>`;
-    else if (e.kind === "end") s += `<path d="M${x - 7} ${y - 7}L${x + 7} ${y + 7}M${x + 7} ${y - 7}L${x - 7} ${y + 7}" stroke="${col}" stroke-width="3"/>`;
-    else s += `<circle cx="${x}" cy="${y}" r="${e.kind === "alert" ? 8 : 7}" fill="${e.kind === "alert" ? col : css("--card")}" stroke="${col}" stroke-width="3"/>`;
-    s += `<text x="${x}" y="${ty}" text-anchor="${anchor}" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="${css("--ink")}">${esc(e.label)}</text>`;
-    s += `<text x="${x}" y="${ty - 18}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="12" fill="${col}">${e.d}${e.n ? " · " + e.n : ""}</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: ${esc(c.title)}">${s}</svg>`;
+function flow(c) {
+  const ev = c.evidence.map(e => step("evidence", "Evidence public", e.d, `${L(e.n)} · ${e.t}`)).join("");
+  const lastEv = c.evidence[c.evidence.length - 1].d;
+  const tender = c.tender
+    ? step("tender", "Tender published", c.tender.d, `${L(c.tender.n)} · ${c.tender.t}`)
+    : step("none", "No tender", "none by " + DATA_END, "The first period ended on 2026-09-01");
+  return `<div class="flow">
+    <div class="stack">${ev}</div>
+    <div class="gap"><span>${c.alert.d === lastEv ? "same day" : span(c.evidence[0].d, c.alert.d)}</span></div>
+    ${step("alert", "Alert fires", c.alert.d, c.alert.t)}
+    <div class="gap"><span>${c.tender ? span(c.alert.d, c.tender.d) : "silence"}</span></div>
+    ${tender}
+  </div>`;
 }
 
-const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+function windowBar(c) {
+  const [s, e] = c.window, W = t(e) - t(s);
+  const pos = d => Math.max(0, Math.min(100, (t(d) - t(s)) / W * 100));
+  const mark = c.tender ? `<div class="m" style="left:${pos(c.tender.d)}%"><label>tender ${c.tender.d}</label></div>` : "";
+  const end = t(DATA_END) < t(e) ? `<div class="end" style="left:${pos(DATA_END)}%" title="Our data ends ${DATA_END}"></div>` : "";
+  return `<div class="win"><div class="eyebrow">Alert window, to scale</div>
+    <div class="win-bar">${mark}${end}</div>
+    <div class="win-scale"><span>${s}</span>${end ? `<span>dashed: data ends ${DATA_END}</span>` : ""}<span>${e}</span></div></div>`;
+}
+
 function render(id) {
   const c = CASES.find(x => x.id === id) || CASES[0];
   current = c.id;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === c.id)));
-  const card = document.getElementById("card");
-  card.innerHTML = `
+  document.getElementById("card").innerHTML = `
     <div class="card-head">
-      <h3 style="font-size:1.3rem">${c.title}</h3>
+      <h3>${c.title}</h3>
       <div class="meta"><span class="chip rule">${c.rule}</span><span class="chip">${c.country}</span><span class="chip">${c.cpv}</span>
-        <span class="chip ${c.hit ? "hit" : "miss"}">${c.hit ? "tender came inside the window" : "no tender: a failure we learn from"}</span></div>
+        <span class="chip ${c.hit ? "hit" : "miss"}">${c.hit ? "tender inside the window" : "missed"}</span></div>
     </div>
-    <div class="timeline">${timeline(c)}</div>
+    ${flow(c)}
+    ${windowBar(c)}
     <div class="panels">
-      <div class="panel stated"><h3>Stated by the buyer</h3>${li(c.stated)}</div>
-      <div class="panel inferred"><h3>Inferred by the rule</h3>${li(c.inferred)}</div>
-      <div class="panel unknown"><h3>Not known from the notices</h3>${li(c.unknown)}</div>
-      <div class="panel change"><h3>Would change the call</h3>${li(c.change)}</div>
+      <div class="panel stated"><h4>Stated by the buyer</h4><p>${c.stated}</p></div>
+      <div class="panel inferred"><h4>Inferred by the rule</h4><p>${c.inferred}</p></div>
+    </div>
+    <div class="caveats">
+      <div><b>Not known</b>${c.unknown}</div>
+      <div><b>Would change the call</b>${c.change}</div>
     </div>
     <div class="outcome ${c.hit ? "" : "miss"}"><div class="eyebrow">What happened</div><p>${c.outcome}</p></div>`;
 }
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 const tabs = document.getElementById("tabs");
 tabs.innerHTML = CASES.map(c => `<button class="tab" role="tab" data-id="${c.id}" id="tab-${c.id}"><span class="dot ${c.hit ? "" : "miss"}"></span>${c.tab}</button>`).join("");
@@ -425,7 +460,6 @@ function dumbbell() {
   svg.innerHTML = s;
 }
 
-let current = null;
 function boot() {
   const h = (location.hash || "").slice(1);
   render(current || (CASES.some(c => c.id === h) ? h : CASES[0].id));
@@ -433,8 +467,7 @@ function boot() {
 }
 boot();
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (CASES.some(c => c.id === h)) render(h); });
-try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", boot); } catch (_) {}
-new MutationObserver(boot).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dumbbell); } catch (_) {}
 </script>
 
 </body>
