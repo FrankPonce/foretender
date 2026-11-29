@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T09:09:33.261Z",
+        "reason": "matches the author's existing Yovahti/Yovuoro house style, which the user asked to follow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-29T09:09:33.376Z",
+        "reason": "FAF8F3 paper is Foretender's existing brand colour (README badges), chosen before this page"
+      }
+    ]
+  }
+}

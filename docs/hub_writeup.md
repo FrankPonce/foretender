@@ -43,5 +43,6 @@ SCREENSHOT CAPTIONS
 3. assets/banner.png: Foretender: explicit rules, every alert with its evidence.
 
 LINKS
+Story site: https://foretender-phi.vercel.app
 Repo: https://github.com/FrankPonce/foretender
 Write-up: https://github.com/FrankPonce/foretender/blob/main/WRITEUP.md

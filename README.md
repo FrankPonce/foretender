@@ -10,7 +10,7 @@
 ![CSC](https://img.shields.io/badge/compute-CSC%20Roihu%20·%20GH200-c2410c?style=for-the-badge&labelColor=0f1b2d)
 ![Interpretable](https://img.shields.io/badge/model-explicit%20rules%20·%20no%20black%20box-faf8f3?style=for-the-badge&labelColor=0f1b2d)
 
-[**📄 Write-up**](WRITEUP.md) · [**Cases**](#-three-verified-cases) · [**Results**](#-results) · [**Rules**](#-the-rules) · [**What failed**](#-what-did-not-work) · [**Quickstart**](#-quickstart) · [**Repo map**](#%EF%B8%8F-repository-map)
+[**▶ Story site**](https://foretender-phi.vercel.app) · [**📄 Write-up**](WRITEUP.md) · [**Cases**](#-three-verified-cases) · [**Results**](#-results) · [**Rules**](#-the-rules) · [**What failed**](#-what-did-not-work) · [**Quickstart**](#-quickstart) · [**Repo map**](#%EF%B8%8F-repository-map)
 
 </div>
 
