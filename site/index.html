@@ -12,7 +12,7 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="img/logo.svg" alt="">Foretender</a>
   <nav><a href="#replay">Replay</a><a href="#results">Results</a><a href="#future">Future alerts</a><a href="#method">Method</a></nav>
-  <span class="hint">scroll or use ← →</span>
+  <button class="btn sm filmbtn" data-film>▶ Watch the film</button>
 </header>
 
 <div class="vp"><div class="track" id="track">
@@ -22,7 +22,7 @@
     <p class="eyebrow">PromptHack 05 · Viran challenge</p>
     <h1>Meet your next buyer <span class="hl">before the tender drops.</span></h1>
     <p class="lede">Find upcoming public purchases, see the evidence, and start preparing before publication.</p>
-    <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a></div>
+    <div class="row"><a class="btn" href="#replay">Replay a real opportunity</a><a class="lnk" href="#results">Explore the results →</a><button class="btn ghost" data-film>▶ Watch the 1-minute film</button></div>
   </div>
   <aside class="case-card">
     <img src="img/r/town_es.webp" alt="A Basque town under the mountains, a red bus at its stop" class="cut float">
@@ -184,6 +184,12 @@
 </div></div>
 <div class="ribbon" id="ribbon"><div class="rl"><div class="rf" id="rf"></div></div></div>
 <div id="spacer"></div>
+<div class="film" id="film" hidden>
+  <div class="film-box">
+    <button class="film-x" id="film-x" aria-label="Close the film">✕</button>
+    <video id="film-v" src="media/foretender-film.mp4" poster="media/film-poster.jpg" controls playsinline preload="none"></video>
+  </div>
+</div>
 <script src="home.js"></script>
 </body>
 </html>

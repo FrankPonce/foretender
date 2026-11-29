@@ -240,7 +240,7 @@ function frame() {
 addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true });
 addEventListener("resize", () => { fit(); frame(); });
 addEventListener("keydown", (e) => {
-  if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (["INPUT", "SELECT", "VIDEO"].includes(e.target.tagName) || !document.getElementById("film").hidden) return;
   const fwd = ["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key), bwd = ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key);
   if (!fwd && !bwd) return; e.preventDefault(); go(active + (fwd ? 1 : -1));
 });
@@ -282,3 +282,12 @@ if (at) xCur = targetX();
 requestAnimationFrame(loop);
 
 document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", async () => { cq.value = b.dataset.q; await onQ(); }));
+
+/* ---------- film overlay ---------- */
+const FILM = $("#film"), FV = $("#film-v");
+function openFilm() { FILM.hidden = false; requestAnimationFrame(() => FILM.classList.add("on")); FV.currentTime = 0; FV.play().catch(() => {}); setAuto(false); }
+function closeFilm() { FV.pause(); FILM.classList.remove("on"); setTimeout(() => (FILM.hidden = true), 350); }
+document.querySelectorAll("[data-film]").forEach((b) => b.addEventListener("click", openFilm));
+$("#film-x").addEventListener("click", closeFilm);
+FILM.addEventListener("click", (e) => { if (e.target === FILM) closeFilm(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !FILM.hidden) closeFilm(); }, true);
