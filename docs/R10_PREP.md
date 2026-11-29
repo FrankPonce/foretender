@@ -55,6 +55,12 @@ abstain because German titles are made of common compound words), and the sign t
 | Biologische Station Zwillbrock, [387582-2024](https://ted.europa.eu/en/notice/-/detail/387582-2024), 2024-07-01: execution planning to rewet the Hündfelder Moor | [525856-2025](https://ted.europa.eu/en/notice/-/detail/525856-2025), 2025-08-11: drainage works, sealing the border ditch in the Hündfelder Moor | 406 d |
 | DEGES, [215075-2024](https://ted.europa.eu/en/notice/-/detail/215075-2024), 2024-04-11: safety coordination for the A3/A661 Offenbacher Kreuz bridge replacement | [771760-2024](https://ted.europa.eu/en/notice/-/detail/771760-2024), 2024-12-17: bridge works, A3/A661 Hauptkreuzungsbauwerk | 250 d |
 
+Herdringen in detail (also on the demo site, https://foretender.vercel.app/#herdringen): the works tender had no PIN
+before it, and the new building's trade lots followed from 2026-10-21
+([727762-2026](https://ted.europa.eu/en/notice/-/detail/727762-2026)). The project was already public earlier: the
+first planning call was [731487-2023](https://ted.europa.eu/en/notice/-/detail/731487-2023) on 2023-12-01. The rule
+counts the call whose text says the planner prepares the works tender.
+
 **False matches** found by hand among the 17: a Wilhelmshaven school named "Marion-Dönhoff" matched furniture for
 Pulheim's school centres; a Munich tram depot planner matched a different depot of the same operator; a Danish
 waste-advice framework matched plastic refuse sacks; a shore-power planner matched a green-electricity supply; a
