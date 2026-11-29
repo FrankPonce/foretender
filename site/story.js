@@ -162,7 +162,7 @@ update();
     const [id, k] = at.split(":"), sc = document.getElementById(id);
     if (sc) {
       const i = scenes.indexOf(sc), step = Math.min(+k, +sc.dataset.steps - 1);
-      window.__frozen = true;
+      window.__frozen = true; document.body.classList.add("frozen");
       $("#hrow").style.transition = "none";
       $("#hrow").style.transform = `translateX(${-i * 100}vw)`;
       document.querySelectorAll(".r, .bfill").forEach((e) => (e.style.transition = "none"));
