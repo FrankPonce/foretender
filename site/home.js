@@ -72,13 +72,29 @@ const DIAL = [
 const n = (v) => v.toLocaleString("en-US");
 const sel = $("#dsel");
 DIAL.forEach((d, i) => sel.insertAdjacentHTML("beforeend", `<option value="${i}">${d.name}</option>`));
+const SV = { prec: 0, caught: 0, warn: 0, share: 0 };
+let statRaf = 0;
+function tweenStats(d) {
+  const from = { ...SV }, to = { prec: d.prec, caught: d.caught, warn: d.warn, share: d.share }, t0 = performance.now(), D = 900;
+  const fmt = { prec: (v) => v.toFixed(1) + "%", caught: (v) => Math.round(v).toLocaleString("en-US"), warn: (v) => Math.round(v) + " days", share: (v) => (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%" };
+  const bar = { prec: (v) => v, caught: (v) => v / 26241 * 100, warn: (v) => v / 91 * 100, share: (v) => v / 8.9 * 100 };
+  cancelAnimationFrame(statRaf);
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 4);
+    for (const k in to) {
+      SV[k] = from[k] + (to[k] - from[k]) * e;
+      $("#s-" + k).textContent = fmt[k](SV[k]);
+      $("#b-" + k).style.width = Math.max(1.5, bar[k](SV[k])) + "%";
+    }
+    if (p < 1) statRaf = requestAnimationFrame(step);
+  };
+  statRaf = requestAnimationFrame(step);
+  document.querySelectorAll(".stats .st").forEach((el, i) => { el.classList.remove("pulse"); void el.offsetWidth; el.style.animationDelay = i * 70 + "ms"; el.classList.add("pulse"); });
+}
 function setDial(k) {
   const d = DIAL[k]; sel.value = k;
   document.querySelectorAll(".mode").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.k === k));
-  $("#s-prec").textContent = d.prec + "%";
-  $("#s-caught").textContent = n(d.caught);
-  $("#s-warn").textContent = d.warn + " days";
-  $("#s-share").textContent = d.share + "%";
+  tweenStats(d);
   const miss = Math.round(d.alerts * (1 - d.prec / 100));
   $("#s-under").textContent = `${n(d.alerts)} alerts; ${n(miss)} did not match a tender inside their window.`;
   $("#s-knob").textContent = d.knob;
