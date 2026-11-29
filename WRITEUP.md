@@ -6,7 +6,8 @@ placed at random after the signal caught one 57.2% of the time. Big buyers tende
 
 So we asked a narrower question: which signals predict the **specific** purchase (same buyer, same object), early
 enough for a supplier to act? Dates the buyer writes down itself beat a placebo that already knows the buyer and the
-object by 1.34×, and contract end dates by 1.09-1.14×. Failed procedures beat a random-timing null by 1.40× but give
+object by 1.37×. Contract end dates catch thousands of calls nobody else flags, but on the test period their timing is no
+sharper than the placebo (1.01×). Failed procedures beat a random-timing null by 1.40× but give
 weeks, not months. Mined purchase cascades and software end-of-life dates looked promising and failed the same test.
 
 Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
@@ -14,8 +15,10 @@ scored out of sample. Code and every number: <https://github.com/FrankPonce/fore
 
 ## Three verified cases
 
-Each case was checked by reading both notices in full. "Alert" is the date our frozen rule would have raised the
-alert (simulated: the rule was fixed before the test period, and all its inputs were public by that date).
+Each case was checked by reading both notices in full. "Alert" is the date the rule would have fired, computed
+retrospectively: rule windows were set using calibration data (before mid-2025) only, and every input was public by the
+alert date. This is a retrospective test, not a forecast that was published at the time. "No PIN" means we found no prior
+information notice or market consultation from the same buyer in the same CPV class in the two years before the call.
 
 ### 1. The buyer wrote the date down: Arrasate-Mondragón urban buses (rule R2)
 
@@ -26,7 +29,7 @@ alert (simulated: the rule was fixed before the test period, and all its inputs 
 | Prediction | Ayuntamiento de Arrasate-Mondragón, urban bus service (CPV 60112000), 2025-07-01 to 2026-12-31 |
 | Alert | 2025-07-01 |
 | Actual | [721932-2026](https://ted.europa.eu/en/notice/-/detail/721932-2026), 2026-10-19, "Servicio público de transporte urbano de viajeros en autobús de Arrasate". Estimated value rose from €3.4M to €10.5M |
-| Warning | 475 days after the alert, 5.7 years after the evidence. No PIN or market consultation was published before the call |
+| Warning | 475 days after the alert, 5.7 years after the evidence. No PIN |
 
 ### 2. The contract said when it ends: Komunala Sevnica insurance (rule R1)
 
@@ -39,9 +42,20 @@ alert (simulated: the rule was fixed before the test period, and all its inputs 
 | Actual | [700497-2026](https://ted.europa.eu/en/notice/-/detail/700497-2026), 2026-10-12, the same cover "v obdobju od 1.1.2027 do 31.12.2031" |
 | Warning | 377 days after the alert. No PIN before the call |
 
+**Evidence card: what a judge can challenge.**
+
+| | |
+|---|---|
+| Stated by the buyer | Cover period "1.1.2022 do 31.12.2026"; contract end 2026-12-31 (BT-537); one bid received |
+| Inferred by the rule | The same cover will be tendered between 2025-09-30 and 2027-03-02 |
+| Not known from the notices | Whether the award allows a renewal (none is stated), whether the scope will change, whether the buyer will split lots |
+| Would move the window | A modification notice extending the contract: the window moves by the extension |
+| Would withdraw the alert | A notice that the cover moves to a framework or a group-wide insurance programme |
+| Would raise confidence | A market consultation or PIN from Komunala Sevnica in CPV 665 |
+
 The same pattern holds for La Biennale di Venezia's café "All'ombra del leone" (award [667677-2021](https://ted.europa.eu/en/notice/-/detail/667677-2021) for 2022-2026, one bid; the 2027-2031 call [718499-2026](https://ted.europa.eu/en/notice/-/detail/718499-2026) came on 2026-10-16).
 
-### 3. Two independent signals agree: Konstant Net electricity grid works (R1 + R2)
+### 3. Two signals from the same procurement agree: Konstant Net electricity grid works (R1 + R2)
 
 | | |
 |---|---|
@@ -49,7 +63,7 @@ The same pattern holds for La Biennale di Venezia's café "All'ombra del leone" 
 | Evidence B | Award [225703-2019](https://ted.europa.eu/en/notice/-/detail/225703-2019), 2019-05-15, with the 90-month duration stated in the call: the contract ends 2026-11-01 |
 | Prediction | KONSTANT Net A/S, grid construction and maintenance (CPV 45232000), from 2025-07-01 (R2) and 2025-08-01 (R1) |
 | Actual | [4503-2026](https://ted.europa.eu/en/notice/-/detail/4503-2026), 2026-01-06, the same scope in near-identical wording, estimated value 1.63 billion (2018: 450 million) |
-| Warning | 189 days after the first alert. No PIN before the call |
+| Warning | 189 days after the first alert. No PIN before the call. The recurrence date and the contract duration come from the same procurement, so they corroborate each other but are not independent evidence |
 
 ### What went wrong, and what the rule should do next time
 
@@ -67,24 +81,26 @@ informative for rules whose windows depend on dates in the evidence (R0, R1, R2)
 
 | Signal | Alerts | Strict precision | Placebo | Placebo lift | Timing null | Calls caught | Median warning (days) | Hits with no prior PIN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| R0 PIN (what alert services already see) | 16,388 | 52.6% | 49.6% | 1.06× | 30.3% | 7,544 | 37 | n/a |
-| R2 buyer-declared recurrence | 5,797 | 12.4% | 8.8% | **1.34×** | 7.5% | 630 | 97 | 91% |
-| R1 contract clock (expiry reminder) | 26,788 | 28.3% | 26.0% | 1.09× | 27.4% | 6,363 | 90 | 82% |
-| R1 with a single bid at the last award | 8,570 | 23.1% | 20.5% | 1.14× | 22.3% | 1,683 | 102 | 87% |
+| R0 PIN (what alert services already see) | 16,388 | 52.6% | 52.6% | 1.00× | 30.3% | 7,544 | 37 | n/a |
+| R2 buyer-declared recurrence | 5,797 | 12.4% | 8.7% | **1.37×** | 7.5% | 630 | 97 | 91% |
+| R1 contract clock (expiry reminder) | 26,788 | 28.3% | 28.1% | 1.01× | 27.4% | 6,363 | 90 | 82% |
+| R1 with a single bid at the last award | 8,570 | 23.1% | 22.8% | 1.02× | 22.3% | 1,683 | 102 | 87% |
 | R3 all lots failed, relaunch | 24,012 | 45.9% | n/a | n/a | 32.7% | 9,421 | 29 | 84% |
 | R4a contract extension | 2,555 | 20.0% | n/a | n/a | 22.1% | 273 | 165 | 82% |
 | R4b other modification | 20,166 | 19.0% | n/a | n/a | 18.9% | 1,757 | 97 | 70% |
 
-Placebo precision is measured on the alerts whose borrowed window also closes inside the data (over 97% of them for every rule), and the lift compares real and placebo precision on that same subset. Calibration-period placebo lifts are higher: R2 1.43×, R1 1.16-1.18×.
+Placebo precision is measured on the alerts whose borrowed window also closes inside the data (over 90% of them for every rule), and the lift compares real and placebo precision on that same subset. Calibration-period placebo lifts: R2 1.47×, R1 1.15-1.17×, PIN 1.00×. A reviewer caught that our first placebo also borrowed the other alert's window length; with each alert keeping its own length, the contract clock's test-period lift fell from 1.09× to 1.01×, and R2 held (1.34× to 1.37×).
 
 How to read it:
 
-* **PINs are the most precise signal, but their stated dates are no sharper than a shuffled date** (1.06×). A PIN tells
+* **PINs are the most precise signal, but their stated dates are no sharper than a shuffled date** (1.00×). A PIN tells
   you that a purchase is coming, not when.
-* **Buyer-declared dates (R2) carry the most timing information** (1.34× over placebo), and 91% of the calls they caught
-  never had a PIN. This is demand the usual early-warning channel did not show.
-* **The contract clock adds modest timing information** (1.09-1.14×) but catches 6,363 distinct calls, 82% of them
-  without a PIN, with a median 90 days of warning after the window opens (and the end date was public years earlier).
+* **Buyer-declared dates (R2) are the only signal whose timing beats the placebo on both periods** (1.37× on test, 1.47×
+  on calibration), and 91% of the calls they caught
+  had no PIN from that buyer in that class in the two years before. This is demand the usual early-warning channel did not show.
+* **The contract clock's value is coverage, not timing.** On test its windows are no better placed than borrowed ones
+  (1.01×; 1.17× on calibration), but it catches 6,363 distinct calls, 82% of them without a PIN, with a median 90 days of
+  warning after the window opens. Which alerts to chase depends on renewal status (next section).
 * **Failed procedures are relaunched quickly.** The median warning is 29 days and many relaunches appear the next day,
   so this alert mostly helps bid teams who already prepared for the first round.
 * **Precision is far from 100% even for the cleanest expiry alerts.** Of 456 test alerts with an explicit end date and
@@ -96,7 +112,7 @@ How to read it:
 A tender alert service that watches PINs and market consultations would have caught 7,713 distinct same-object calls on
 the test period. The other rules caught 23,030, of which only 673 overlap with the PIN alerts.
 
-| Rules | Distinct calls caught | Not caught by the PIN rule | With no PIN at all | Median warning |
+| Rules | Distinct calls caught | Not caught by the PIN rule | No PIN found (2-year lookback) | Median warning |
 |---|---:|---:|---:|---:|
 | R0 PIN baseline | 7,713 | n/a | n/a | 37 days |
 | R1 contract clock | 7,960 | 7,681 | 6,631 | 91 days |
@@ -106,6 +122,42 @@ the test period. The other rules caught 23,030, of which only 673 overlap with t
 | R1-R4 together | 23,030 | 22,357 | 19,469 | 56 days |
 
 These come at a price in precision (the table above), so a user picks rules by what a false alert costs them.
+
+### Is the buyer running out of options?
+
+A stated end date matters more when the buyer cannot simply extend. We split contract-clock alerts by what the award or
+call says about renewals, and extension notices by whether their text says they bridge to a replacement procurement
+("hasta la adjudicación del nuevo contrato", "proroga tecnica", "bis zur Neuvergabe", ...).
+
+| Group (test period) | Alerts | Same-object call in window | Placebo lift |
+|---|---:|---:|---:|
+| Contract end, award states 0 renewals (final term) | 5,600 | **30.5%** | 1.01× |
+| Contract end, renewals not stated | 25,632 | 28.7% | 1.01× |
+| Contract end, renewals available | 4,932 | 13.5% | 1.03× |
+| Extension that says it bridges to a new procurement | 21 | 9.5% | n/a |
+| Other extensions | 2,534 | 20.0% | n/a |
+
+When the award allows renewals, an expiry alert is right less than half as often, so a supplier should look at final-term
+alerts first and wait for the last renewal on the others. The timing inside the window is no sharper in any group. Bridging
+extensions are rare in TED and did not lead to faster or more reliable calls in our data.
+
+### What will change in the re-tender: direction first, then size
+
+For the 11,621 test pairs where both the old notice and the new call state a value, we first predict the direction of the
+change (up by more than 10%, flat, down by more than 10%) and only then its size. The rules are cells of years between the
+two notices × CPV division × whether the old value was an awarded value or an estimate, fitted on calibration pairs; a cell
+abstains unless one direction holds in at least 60% of at least 30 calibration pairs.
+
+* **Direction:** the rules give a direction for half the test pairs and are right 65.5% of the time, against 42.4% for
+  "always up" on the same pairs. Most of that skill is one fact: an estimate compared with an estimate is usually flat
+  (buyers re-use their estimate), while an awarded value compared with the next estimate is usually up, partly because
+  the estimate covers the full term and options and the award records what was paid.
+* **Size:** the cell's median ratio barely beats "same value as last time" (median error 32% vs 34%; 44.9% vs 44.4% of
+  pairs within ±25%).
+* **Duration:** 32% of re-tenders keep the same duration, 10% get shorter and 9% longer (the rest do not state both).
+
+So Foretender can tell a supplier whether to expect the same budget, but not yet how much larger a growing contract will
+be. Scope changes would need a dated external trigger (a new facility, a fleet purchase) that we did not have time to build.
 
 ### The confidence tier
 

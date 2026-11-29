@@ -30,7 +30,7 @@ Every alert links to the notice that triggered it, and every rule is scored on w
 |---|---|
 | **Problem** | Suppliers hear about a public tender when it is published, with 30 to 35 days to bid. Prior information notices exist but cover a fraction of purchases, and generic "contract expiring" alerts mostly fire on buyers who tender all the time anyway. |
 | **Goal** | Dated, checkable alerts for specific purchases, built only from explicit rules over public notices, with honest out-of-sample numbers. |
-| **The twist** | A placebo test for every date-driven rule: same buyer, same object, same window length, timing borrowed from another alert. Dates the buyer writes down itself beat the placebo by 1.34×; contract end dates by 1.09-1.14×; the dates in prior information notices only by 1.06×. |
+| **The twist** | A placebo test for every date-driven rule: same buyer, same object, same window length, timing borrowed from another alert. Only dates the buyer writes down itself beat it on both periods (1.37× on test). Contract end dates and the dates in prior information notices do not (1.01× and 1.00×): their value is coverage, not timing. |
 | **Write-up** | [WRITEUP.md](WRITEUP.md), the hackathon entry |
 | **Built for** | The Viran challenge at [PromptHack 05](https://prompthack.aaltoes.com/hackathon-05) by Aaltoes, "Win before the tender drops" |
 | **Built by** | [Frank Ponce](https://github.com/FrankPonce) · [frankponce.dev](https://frankponce.dev) |
@@ -53,8 +53,9 @@ Every alert links to the notice that triggered it, and every rule is scored on w
 | **JP Komunala Sevnica** (SI), insurance | [647235-2021](https://ted.europa.eu/en/notice/-/detail/647235-2021), 2021-12-17: cover "1.1.2022 do 31.12.2026", one bid | R1 | 2025-09-30 | [700497-2026](https://ted.europa.eu/en/notice/-/detail/700497-2026), 2026-10-12, cover "1.1.2027 do 31.12.2031" |
 | **KONSTANT Net A/S** (DK), grid works | [449212-2018](https://ted.europa.eu/en/notice/-/detail/449212-2018): next notice "1.2.2026"; award [225703-2019](https://ted.europa.eu/en/notice/-/detail/225703-2019): ends 2026-11-01 | R1 + R2 | 2025-07-01 | [4503-2026](https://ted.europa.eu/en/notice/-/detail/4503-2026), 2026-01-06, same scope, estimated value 1.63 billion |
 
-None of the three calls had a prior information notice or market consultation. "Alert" is the date the frozen rule
-would have fired; every input was public by then.
+For none of the three calls did we find a prior information notice or market consultation from that buyer in that CPV
+class in the two years before. "Alert" is the date the rule would have fired, computed retrospectively with windows set on
+pre-mid-2025 data only; every input was public by then.
 
 ## 📊 Results
 
@@ -65,10 +66,10 @@ Test period: windows opening after 2025-05-31, judged on TED up to 2026-11-27. A
 
 | Signal | Test alerts | Hit rate | Placebo lift | Calls caught | Median warning | No prior PIN |
 |---|---:|---:|---:|---:|---:|---:|
-| **R0** prior information notice (baseline) | 16,388 | 52.6% | 1.06× | 7,544 | 37 days | n/a |
-| **R2** buyer-declared next notice | 5,797 | 12.4% | **1.34×** | 630 | 97 days | 91% |
-| **R1** contract end date | 26,788 | 28.3% | 1.09× | 6,363 | 90 days | 82% |
-| **R1b** contract end, single bid last time | 8,570 | 23.1% | 1.14× | 1,683 | 102 days | 87% |
+| **R0** prior information notice (baseline) | 16,388 | 52.6% | 1.00× | 7,544 | 37 days | n/a |
+| **R2** buyer-declared next notice | 5,797 | 12.4% | **1.37×** | 630 | 97 days | 91% |
+| **R1** contract end date | 26,788 | 28.3% | 1.01× | 6,363 | 90 days | 82% |
+| **R1b** contract end, single bid last time | 8,570 | 23.1% | 1.02× | 1,683 | 102 days | 87% |
 | **R3** all lots failed, relaunch | 24,012 | 45.9% | n/a ¹ | 9,421 | 29 days | 84% |
 
 ¹ R3 windows have a fixed shape, so a placebo cannot differ; against a random-timing null R3 reaches 1.40×.

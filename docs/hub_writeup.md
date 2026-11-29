@@ -15,16 +15,16 @@ How it works:
 - Every date-driven rule is tested against a placebo: same buyer, same object, same window length, timing borrowed from another alert. Tuned on 2018 to mid-2025, judged on what TED published after.
 - Heavy jobs (1.7M scored alerts, a 27-setting cascade sweep, an LLM reading tender documents on GH200 GPUs) ran on CSC's Roihu supercomputer.
 
-Proof, three hand-verified cases (no PIN or consultation before any of them):
+Proof, three hand-verified cases (no PIN or consultation from the buyer in that class in the 2 years before any of them; alert dates are computed retrospectively):
 - Arrasate-Mondragón (ES) wrote "next notice: Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; the same bus service was tendered 2026-10-19 (721932-2026).
 - Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30; the 2027-2031 cover was tendered 2026-10-12 (700497-2026).
-- Konstant Net (DK): the 2018 grid works call said "1.2.2026" and the award ran to 2026-11-01. The same scope, estimated at 1.63 billion, was tendered 2026-01-06 (4503-2026).
+- Konstant Net (DK), two signals from the same procurement: the 2018 grid works call said "1.2.2026" and the award ran to 2026-11-01. The same scope, estimated at 1.63 billion, was tendered 2026-01-06 (4503-2026).
 
 Results on the test period:
-- The buyer's own declared dates beat the placebo by 1.34x; 91% of the calls they caught never had a PIN.
-- Contract end dates beat it by 1.09 to 1.14x and caught 6,363 distinct calls with a median 90 days of warning after the alert.
-- PIN dates beat it by only 1.06x: a PIN says a purchase is coming, not when.
-- Beyond PIN alerts, the rules caught 22,357 same-object calls the PIN baseline never flagged; 19,469 had no PIN at all.
+- The buyer's own declared dates beat the placebo by 1.37x (1.47x on calibration); 91% of the calls they caught had no PIN in the 2 years before.
+- Contract end dates do not beat it on test (1.01x): their value is coverage. They caught 6,363 distinct calls with a median 90 days of warning, and are right 30.5% of the time when the award allows no renewal vs 13.5% when it does.
+- PIN dates do not beat it (1.00x): a PIN says a purchase is coming, not when.
+- Beyond PIN alerts, the rules caught 22,357 same-object calls the PIN baseline never flagged; for 19,469 we found no PIN in the 2 years before.
 - We searched for a 99% tier using calibration data only. It held at 96.2% on 290 test alerts, so we claim 96%. For the exact purchase nothing reached 95%.
 
 What failed, honestly:

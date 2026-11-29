@@ -17,30 +17,30 @@
 <line x1="780.0" y1="86" x2="780.0" y2="352" stroke="#e4e0d6" stroke-width="1"/>
 <text x="780.0" y="372" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8a94a6" text-anchor="middle">60%</text>
 <text x="28" y="113" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#0f1b2d">Buyer-declared next notice (R2)</text>
-<line x1="395.8" y1="108" x2="418.1" y2="108" stroke="#8a94a6" stroke-width="2"/>
-<circle cx="395.8" cy="108" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 8.8%</title></circle>
-<circle cx="418.1" cy="108" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 11.8%</title></circle>
-<text x="872" y="113" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.34×</text>
+<line x1="395.6" y1="108" x2="419.5" y2="108" stroke="#8a94a6" stroke-width="2"/>
+<circle cx="395.6" cy="108" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 8.7%</title></circle>
+<circle cx="419.5" cy="108" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 11.9%</title></circle>
+<text x="872" y="113" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.36×</text>
 <text x="28" y="167" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#0f1b2d">Contract end, single bid (R1b)</text>
-<line x1="483.6" y1="162" x2="504.5" y2="162" stroke="#8a94a6" stroke-width="2"/>
-<circle cx="483.6" cy="162" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 20.5%</title></circle>
-<circle cx="504.5" cy="162" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 23.3%</title></circle>
-<text x="872" y="167" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.14×</text>
+<line x1="500.8" y1="162" x2="503.4" y2="162" stroke="#8a94a6" stroke-width="2"/>
+<circle cx="500.8" cy="162" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 22.8%</title></circle>
+<circle cx="503.4" cy="162" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 23.1%</title></circle>
+<text x="872" y="167" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.02×</text>
 <text x="28" y="221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#0f1b2d">Contract end, no competition (R1c)</text>
-<line x1="471.5" y1="216" x2="484.3" y2="216" stroke="#8a94a6" stroke-width="2"/>
-<circle cx="471.5" cy="216" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 18.9%</title></circle>
-<circle cx="484.3" cy="216" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 20.6%</title></circle>
-<text x="872" y="221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.09×</text>
+<line x1="481.2" y1="216" x2="484.5" y2="216" stroke="#8a94a6" stroke-width="2"/>
+<circle cx="481.2" cy="216" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 20.2%</title></circle>
+<circle cx="484.5" cy="216" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 20.6%</title></circle>
+<text x="872" y="221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.02×</text>
 <text x="28" y="275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#0f1b2d">Contract end (R1a)</text>
-<line x1="525.2" y1="270" x2="543.6" y2="270" stroke="#8a94a6" stroke-width="2"/>
-<circle cx="525.2" cy="270" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 26.0%</title></circle>
-<circle cx="543.6" cy="270" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 28.5%</title></circle>
-<text x="872" y="275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.09×</text>
+<line x1="541.0" y1="270" x2="542.4" y2="270" stroke="#8a94a6" stroke-width="2"/>
+<circle cx="541.0" cy="270" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 28.1%</title></circle>
+<circle cx="542.4" cy="270" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 28.3%</title></circle>
+<text x="872" y="275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.01×</text>
 <text x="28" y="329" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#0f1b2d">Prior information notice (R0, baseline)</text>
-<line x1="701.9" y1="324" x2="724.2" y2="324" stroke="#8a94a6" stroke-width="2"/>
-<circle cx="701.9" cy="324" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 49.6%</title></circle>
+<line x1="724.2" y1="324" x2="724.2" y2="324" stroke="#8a94a6" stroke-width="2"/>
+<circle cx="724.2" cy="324" r="7" fill="#c2410c" stroke="#faf8f3" stroke-width="2"><title>placebo 52.6%</title></circle>
 <circle cx="724.2" cy="324" r="7" fill="#1d4ed8" stroke="#faf8f3" stroke-width="2"><title>real 52.6%</title></circle>
-<text x="872" y="329" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.06×</text>
+<text x="872" y="329" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d" text-anchor="end">1.00×</text>
 <circle cx="34" cy="401" r="6" fill="#1d4ed8"/><text x="46" y="406" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475467">real dates</text>
 <circle cx="140" cy="401" r="6" fill="#c2410c"/><text x="152" y="406" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475467">placebo dates (same buyer, same object)</text>
 <text x="872" y="406" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475467" text-anchor="end">lift = real / placebo</text>

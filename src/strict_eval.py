@@ -109,7 +109,8 @@ def main():
     for (_, _), idx in P.groupby(["rule", "split"]).indices.items():
         for _ in range(PLACEBO_K):
             perm = rng.permutation(idx)
-            ws, we = sig[idx] + o_s[perm], sig[idx] + o_e[perm]
+            ws = sig[idx] + o_s[perm]
+            we = ws + (o_e[idx] - o_s[idx])  # keep this alert's own window length; borrow only the timing
             ok = we <= end_d
             for j, i in enumerate(idx):
                 if not ok[j]:
