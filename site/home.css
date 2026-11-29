@@ -228,3 +228,14 @@ blockquote, .act { border-left: 0; border: 1px solid #F0D9A8; border-radius: 10p
 .film.on .film-box { transform: none; }
 .film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .film-x { position: absolute; top: -46px; right: 0; background: transparent; border: 0; color: #fff; font-size: 24px; cursor: pointer; padding: 6px 10px; }
+
+/* stats: no fill bars (they read as a score) */
+.stats .sb { display: none; }
+
+/* method steps: the number is a big corner graphic, cropped by the card */
+.steps div { position: relative; overflow: hidden; padding: 26px 26px 26px 132px; min-height: 150px; }
+.steps b { position: absolute; left: -38px; top: -38px; width: 150px; height: 150px; margin: 0; border-radius: 50%;
+  background: var(--amber); color: #fff; font-size: 64px; font-weight: 800; letter-spacing: -.04em;
+  display: grid; place-items: end center; padding: 0 0 26px 30px; line-height: 1; }
+.steps h3 { font-size: 24px; margin: 0 0 8px; letter-spacing: -.015em; }
+.steps p { font-size: 17.5px; line-height: 1.45; }
