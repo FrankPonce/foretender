@@ -30,11 +30,14 @@ Results on the test period:
 What failed, honestly:
 - Mined "after A, buyers tender B" cascades: lift 0.95 to 1.00 over 27 settings.
 - Software end of life (buyers naming Windows 10, ESXi 7 and so on): 13.2% vs 12.6% placebo.
+- An LLM (Qwen2.5-72B on GH200s) read 11,448 tender documents and kept 9,415 verbatim forward-looking quotes; most are contract boilerplate, and on the 294 alerts whose windows have closed it matched the null (12.9% vs 13.1%).
 - Renewal options: expiry alerts whose award allows renewals hit 13% vs 25 to 32% without. Rennes Métropole's salt contract "2025 - 2029" had a 2026 end date and 3 renewals; no call came.
 
 How a supplier uses it: an insurer gets the Sevnica alert 15 months before the contract ends, reads the 2021 documents, asks the buyer about a market consultation, prepares the fleet and property schedule and reinsurance capacity, and lines up a broker. Waiting for publication leaves 30 to 35 days for all of that.
 
-What's next: move the contract clock past stated renewal periods, add the UK (Find a Tender) and national portals as out-of-sample countries, and turn the LLM document reader's verbatim quotes into alerts for 2027.
+What changes in the re-tender, direction first: rules fitted on old pairs call the direction (up, flat, down) for half of 11,621 test pairs and are right 65.5% of the time vs 42.4% for "always up". The size barely beats "same value as last time".
+
+What's next: move the contract clock past stated renewal periods, rank alerts for one supplier profile and test them with a real sales team, and add the UK (Find a Tender) as an out-of-sample country.
 
 SCREENSHOT CAPTIONS
 1. docs/fig_cases.png: Three verified cases: evidence public, alert raised, tender published.
