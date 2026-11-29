@@ -63,7 +63,7 @@ def first(v):
 
 
 def norm_name(s):
-    if not s:
+    if not isinstance(s, str) or not s:
         return None
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()

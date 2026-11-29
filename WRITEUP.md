@@ -138,13 +138,15 @@ units history alone does as well.
   is swapped for another product's. TED notices rarely name versions, and the replacement timing is no sharper than the
   placebo. Aggregate counts do move: calls mentioning Windows 10/11 rose from about 5 to 31 per quarter before the October 2025
   end of support, so the signal exists at market level but not yet at buyer level.
+* **An LLM reading tender documents (R6).** Qwen2.5-72B on CSC GH200 GPUs read 11,448 documents from the Viran set and
+  returned 9,415 forward-looking quotes, each checked to be an exact substring of its document. They became 8,607 dated
+  alerts. Most quotes are contract boilerplate ("the agreement can be valid until 31.5.2028", option clauses), and 97% of
+  the windows close in 2027-2028, after our data ends. On the 294 alerts whose windows have closed, 12.9% were followed by
+  a call in the same class against a 13.1% timing null. The reader is accurate about what the text says; the text mostly
+  does not announce a new purchase.
 * **Class-level matching.** At "any call in the same 4-digit CPV class", most rules sit at 1.0-1.4× the timing null.
 
 ## Out-of-sample country: the United Kingdom
-
-TBD
-
-## Tender documents read by an LLM (R6)
 
 TBD
 

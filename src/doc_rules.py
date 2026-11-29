@@ -74,9 +74,11 @@ def build(path=os.path.join(ROOT, "data", "out", "doc_signals.jsonl")) -> pd.Dat
         if isinstance(src, pd.DataFrame):
             src = src.iloc[0]
         s = src.pub_date
+        if pd.isna(s):  # no publication date, so no dated alert
+            continue
         ws, we = window(r.type, getattr(r, "expected", None), s)
         cpv = str(getattr(r, "cpv", "") or "")
-        cpvs = [cpv] if re.match(r"^\d{8}", cpv) else list(src.cpv_codes or [])
+        cpvs = [cpv] if re.match(r"^\d{8}", cpv) else ([] if src.cpv_codes is None else [str(c) for c in src.cpv_codes])
         rows.append({"rule": f"R6_doc_{r.type}", "buyer_key": src.buyer_key, "cpvs": cpvs, "signal_date": s,
                      "window_start": ws, "window_end": we, "source_pub_no": str(src.name if isinstance(src.name, str) else r.notice_ref),
                      "source_procedure_id": None, "buyer_name": src.buyer_name, "buyer_country": iso3(src.country),
