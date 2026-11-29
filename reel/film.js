@@ -246,8 +246,8 @@ function sHook(ctx, t, u) {
     ctx.save(); ctx.globalAlpha = k * (1 - ko);
     ctx.fillStyle = C.red; rrect(ctx, 1450, 170 + (1 - k) * 30, 330, 190, 26); ctx.fill();
     const days = Math.max(0, 30 - Math.floor(T(t, 5.2, 9.6) * 9));
-    label(ctx, String(days), 1615, 300 + (1 - k) * 30, 120, '#fff', 1, 'center', 700, -0.02);
-    label(ctx, 'DAYS LEFT', 1615, 345 + (1 - k) * 30, 24, '#fff', 0.9, 'center', 700, 0.2);
+    label(ctx, String(days), 1615, 300 + (1 - k) * 30, 120, '#fff', k * (1 - ko), 'center', 700, -0.02);
+    label(ctx, 'DAYS LEFT', 1615, 345 + (1 - k) * 30, 24, '#fff', 0.9 * k * (1 - ko), 'center', 700, 0.2);
     ctx.restore();
   }
   say(ctx, phrase('The buyer wrote the specification months ago,', 5.1), 140, 880, 54, t, { color: C.slate, out: 9.6, hi: ['months', 'ago,'] });
@@ -338,11 +338,11 @@ function sEnd(ctx, t, u) {
 
 // cuts are slides: the outgoing scene leaves left as the incoming one arrives (both on screen)
 const SCENES = [['hook', sHook], ['sea', sSea], ['clue', sClue], ['line', sLine], ['plac', sPlac], ['comp', sComp], ['end', sEnd]];
-const WIPE = 0.55;
+const WIPE = 0.7;
 let buf = null, bctx = null;
 M.film({
   fonts: [font(24, 400, UI), font(24, 700, UI)],
-  samples: () => Number(new URLSearchParams(location.search).get('s') || 6),
+  samples: (t) => { const n = Number(new URLSearchParams(location.search).get('s') || 6); return Object.values(S).some(([a]) => a > 0 && t >= a - 0.05 && t < a + WIPE + 0.05) ? 1 : n; },
   async init() {
     const vo = await fetch('assets/vo_words.json').then((r) => r.json());
     WORDS = vo.words;
