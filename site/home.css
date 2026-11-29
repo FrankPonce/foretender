@@ -210,7 +210,7 @@ blockquote, .act { border-left: 0; border: 1px solid #F0D9A8; border-radius: 10p
 .chips button:hover { background: var(--amber); color: var(--navy); }
 
 /* result stats: bigger, colour-coded, with a fill bar; they count up on every change */
-.stats .st { position: relative; padding: 22px 22px 20px; overflow: hidden; border-top: 4px solid var(--c); }
+.stats .st { position: relative; padding: 22px 22px 20px; overflow: hidden; }
 .stats .st b { font-size: clamp(44px, 4.4vw, 60px); font-weight: 800; letter-spacing: -.04em; color: var(--c); font-variant-numeric: tabular-nums; }
 .stats .st span { display: block; margin-top: 4px; font-size: 15px; color: var(--slate); }
 .stats .sb { display: block; height: 6px; border-radius: 3px; background: #EFEADF; margin-top: 14px; overflow: hidden; }
