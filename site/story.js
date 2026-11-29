@@ -16,6 +16,9 @@ function countUp(span, on) {
 }
 
 
+// ------------------------------------------------------------------ dot field in the model diagram
+{ const d = $("#dots"); if (d) for (let i = 0; i < 192; i++) { const e = document.createElement("i"); if ([37, 90, 141].includes(i)) e.className = "h"; d.appendChild(e); } }
+
 // ------------------------------------------------------------------ waffles: n cells, k highlighted, c columns
 $$("[data-waffle]").forEach((w) => {
   const [n, k, c] = w.dataset.waffle.split(",").map(Number);

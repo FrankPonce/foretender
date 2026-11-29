@@ -535,3 +535,19 @@ body.dark .bar a.lnk, body.dark .bar .lnk { opacity: 1 !important; color: #E2E8F
 
 .gap { padding: 0 16px; }
 .tbar span { left: 20px; }
+
+.illus { position: absolute; border-radius: 28px; box-shadow: 0 24px 60px rgba(15,27,45,.12); }
+.pipe { position: absolute; left: 90px; top: 270px; width: 1430px; display: grid; grid-template-columns: 1fr 40px 1fr 40px 1.1fr 40px 1fr 40px 1.15fr; align-items: stretch; }
+.pst { background: #16233B; border: 1.5px solid #2A3A58; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; }
+.pst .pt { font-size: 21px; font-weight: 800; color: #fff; margin-top: auto; padding-top: 16px; }
+.pst .pd { font-size: 16px; color: #B8C2D3; margin-top: 6px; line-height: 1.35; min-height: 66px; }
+.pst .pic { width: 100%; height: 190px; }
+.parr { align-self: center; height: 4px; background: var(--brand-soft); position: relative; margin: 0 4px; }
+.parr::after { content: ""; position: absolute; right: -2px; top: -8px; border: 10px solid transparent; border-left: 12px solid var(--brand-soft); }
+.dots { display: grid; grid-template-columns: repeat(16, 1fr); gap: 5px; height: 190px; align-content: center; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: #5A6B8C; }
+.dots i.h { background: var(--brand-soft); }
+.qs { display: flex; flex-direction: column; gap: 9px; height: 190px; justify-content: center; }
+.qs span { background: #0F1B2D; border: 1.5px solid #34456A; border-radius: 999px; padding: 9px 14px; font-size: 16px; color: #E2E8F0; }
+.mini { display: grid; grid-template-columns: 1fr; gap: 8px; height: 190px; overflow: hidden; }
+.mini img { width: 100%; height: 58px; object-fit: cover; border-radius: 10px; }

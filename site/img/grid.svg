@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF3DF"/><stop offset="1" stop-color="#FAF8F3"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8B6"/><stop offset="1" stop-color="#A9BF93"/></linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="28" fill="url(#sky)"/>
+  <circle cx="520" cy="86" r="34" fill="#F2B84B" opacity=".9"/>
+  <path d="M0 300 C120 250 220 270 330 240 C440 210 540 250 640 225 L640 420 L0 420 Z" fill="url(#hill)"/>
+  <path d="M0 340 C150 310 300 330 640 290 L640 420 L0 420 Z" fill="#94AE7C"/>
+  <!-- pylons -->
+  <g stroke="#0F1B2D" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M120 300 L150 110 L180 300 M132 230 L168 230 M140 170 L160 170 M108 140 L192 140 M116 175 L184 175"/>
+    <path d="M330 255 L355 95 L380 255 M340 195 L370 195 M346 140 L364 140 M318 120 L392 120 M324 150 L386 150"/>
+    <path d="M530 238 L550 120 L570 238 M538 190 L562 190 M524 140 L576 140 M528 162 L572 162"/>
+  </g>
+  <g stroke="#4A5468" stroke-width="2.5" fill="none" opacity=".8">
+    <path d="M108 140 Q220 175 318 120 Q445 160 524 140"/>
+    <path d="M192 140 Q275 185 392 120 Q490 168 576 140"/>
+    <path d="M116 175 Q230 205 324 150 Q440 190 528 162"/>
+  </g>
+  <!-- service van -->
+  <g transform="translate(210 300)">
+    <rect x="0" y="10" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="3"/>
+    <path d="M120 22 L148 22 L160 40 L160 54 L120 54 Z" fill="#F2B84B" stroke="#0F1B2D" stroke-width="3"/>
+    <rect x="14" y="22" width="60" height="14" rx="3" fill="#F2B84B"/>
+    <circle cx="30" cy="58" r="11" fill="#0F1B2D"/><circle cx="130" cy="58" r="11" fill="#0F1B2D"/>
+    <rect x="40" y="-8" width="56" height="10" rx="3" fill="#B7791F"/>
+  </g>
+  <!-- worker -->
+  <g transform="translate(405 268)">
+    <circle cx="14" cy="8" r="9" fill="#E8B98A"/><path d="M4 6 Q14 -6 24 6 Z" fill="#F2B84B"/>
+    <rect x="4" y="18" width="20" height="30" rx="6" fill="#F2B84B"/>
+    <rect x="5" y="48" width="7" height="24" rx="3" fill="#0F1B2D"/><rect x="16" y="48" width="7" height="24" rx="3" fill="#0F1B2D"/>
+  </g>
+</svg>
