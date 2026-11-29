@@ -13,6 +13,19 @@ weeks, not months. Mined purchase cascades and software end-of-life dates looked
 Everything below comes from explicit rules over public TED notices (5.97M notices, 2018 to 2026-11-27),
 scored out of sample. Code and every number: <https://github.com/FrankPonce/foretender>.
 
+## The story in four findings
+
+1. The obvious signal is a mirage. Contract-expiry alerts look right, but a placebo (same buyer, same object, same window length, dates borrowed from another alert) does just as well: 28.3% vs 28.1%. Big buyers re-tender constantly, so "something will come" is not foresight.
+
+2. The buyer tells you, in a field 95% leave blank. Only 5.2% of 2.8M calls fill in "next notice expected". It is the only date that beats the placebo (1.36x), and 91% of the tenders it caught had no prior notice.
+- Arrasate-Mondragón (ES) wrote "Año 2026" in its 2021 bus tender (069359-2021). Alert 2025-07-01; same service tendered 2026-10-19 (721932-2026).
+- Konstant Net (DK) wrote "1.2.2026" in its 2018 grid works call; the award ran to 2026-11-01. Same scope, estimated at 1.63 billion, tendered 2026-01-06 (4503-2026).
+
+3. Some buyers are clockwork. Across 2018-2026, only 75 of 26,126 buyers with 10+ expiring contracts re-tendered the same thing on time at least 90% of the time (Bundesagentur für Arbeit NRW: 3,502 alerts, 92.5%; Amgros DK: 96%). Twelve short rules built on that record, chosen at 95% on 2018-2025 data, were right 93.7% of the time on new data (1,218 of 1,300 alerts) for the exact purchase. That is a pipeline a sales team can staff against. Honest limit: these are routine purchases, the median warning is about a month, and the value is reliability, not timing.
+
+4. Single bid begets single bid. Across 2018-2026, after a one-bid award, 73% of re-tenders again drew one bid and the previous winner won 56% of the time (vs 21% and 32% after competitive awards). A challenger who prepares usually faces only the incumbent.
+- Komunala Sevnica (SI) insured property and vehicles "1.1.2022 do 31.12.2026" with a single bid (647235-2021). Alert 2025-09-30, 15 months before the end; the 2027-2031 cover was tendered 2026-10-12 (700497-2026).
+
 ## Three verified cases
 
 Each case was checked by reading both notices in full. "Alert" is the date the rule would have fired, computed
@@ -170,7 +183,13 @@ country, another rule agreeing) was scored on calibration alerts only. A conjunc
   the buyer published 8 or more calls in the class in the previous 3 years, in the Netherlands*: 99.5% on 767 calibration
   alerts. **On test it held at 96.2% (279 of 290 alerts; 95% interval from 93.3%).** We report 96%, not 99%. With the
   signal facts removed (buyer history, CPV and country only), no conjunction reached 99% even on calibration.
-* **The specific purchase.** No conjunction reached 95% on calibration. The best, *the buyer tendered this same object 3 or
+* **The specific purchase, with the buyer's track record.** Adding one fact, how often this buyer's earlier alerts were
+  followed by the same tender on time (counting only alerts whose windows had closed before the new alert), changes this. A
+  greedy rule list chosen to hold 95% on calibration kept 12 short rules (95.1% on 7,900 calibration alerts) and was right
+  **93.7% of the time on test (1,218 of 1,300 alerts; 95% interval from 92.2%)**. Chosen at 90% instead, it held 91.2% on
+  2,129 test alerts. These are routine purchases by punctual buyers: a placebo window does as well, and the median warning
+  is about a month. We did not raise the target further after seeing the test result.
+* **The specific purchase, without the track record.** No conjunction reached 95% on calibration. The best, *the buyer tendered this same object 3 or
   more times before, medical equipment (CPV 33), Czechia*, reached 94.3% on 2,279 calibration alerts. Same-object
   re-tenders are often extended, retitled or moved off TED, so near-certainty is not available at this level.
 
