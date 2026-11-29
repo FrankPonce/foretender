@@ -26,6 +26,36 @@
         ],
         "createdAt": "2026-11-29T13:55:00.000Z",
         "reason": "scroll reveal: the cut-outs start at opacity 0 (.r) and fade to full opacity (.r.in) when their scene or step is reached; verified visible in screenshots"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "reel/cover/cover.html",
+          "reel/cover/cover_portrait.html"
+        ],
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "reason": "the amber glow marks the few \"clue\" notices in the field: the cover\u2019s one deliberate highlight"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "reel/cover/cover.html",
+          "reel/cover/cover_portrait.html"
+        ],
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "reason": "wide tracking is only on the short uppercase kicker and the monospace case tag, matching the Rehearse cover the user asked to follow"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "reel/cover/cover.html",
+          "reel/cover/cover_portrait.html"
+        ],
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "reason": "a cover poster: the headline is the whole point, sized like the Rehearse cover the user supplied as reference"
       }
     ]
   }
