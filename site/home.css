@@ -203,3 +203,5 @@ body.frozen .panel .inner > *, body.frozen .track { transition: none !important;
 .tl .yr { top: 100px; } .tl .yr::before { top: -34px; height: 30px; background: #EDE6D6; }
 .tl .lb.c3 { top: 72px; }
 .tl .lb.c2 { top: 8px; }
+/* full tint instead of a one-sided accent bar */
+blockquote, .act { border-left: 0; border: 1px solid #F0D9A8; border-radius: 10px; padding: 10px 14px; }
