@@ -21,7 +21,7 @@ Proof, three hand-verified cases (no PIN or consultation from the buyer in that 
 - Konstant Net (DK), two signals from the same procurement: the 2018 grid works call said "1.2.2026" and the award ran to 2026-11-01. The same scope, estimated at 1.63 billion, was tendered 2026-01-06 (4503-2026).
 
 Results on the test period:
-- The buyer's own declared dates beat the placebo by 1.37x (1.47x on calibration); 91% of the calls they caught had no PIN in the 2 years before.
+- The buyer's own declared dates beat the placebo by 1.36x (1.47x on calibration); 91% of the calls they caught had no PIN in the 2 years before.
 - Contract end dates do not beat it on test (1.01x): their value is coverage. They caught 6,363 distinct calls with a median 90 days of warning, and are right 30.5% of the time when the award allows no renewal vs 13.5% when it does.
 - PIN dates do not beat it (1.00x): a PIN says a purchase is coming, not when.
 - Beyond PIN alerts, the rules caught 22,357 same-object calls the PIN baseline never flagged; for 19,469 we found no PIN in the 2 years before.

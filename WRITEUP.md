@@ -6,7 +6,7 @@ placed at random after the signal caught one 57.2% of the time. Big buyers tende
 
 So we asked a narrower question: which signals predict the **specific** purchase (same buyer, same object), early
 enough for a supplier to act? Dates the buyer writes down itself beat a placebo that already knows the buyer and the
-object by 1.37×. Contract end dates catch thousands of calls nobody else flags, but on the test period their timing is no
+object by 1.36×. Contract end dates catch thousands of calls nobody else flags, but on the test period their timing is no
 sharper than the placebo (1.01×). Failed procedures beat a random-timing null by 1.40× but give
 weeks, not months. Mined purchase cascades and software end-of-life dates looked promising and failed the same test.
 
@@ -82,20 +82,20 @@ informative for rules whose windows depend on dates in the evidence (R0, R1, R2)
 | Signal | Alerts | Strict precision | Placebo | Placebo lift | Timing null | Calls caught | Median warning (days) | Hits with no prior PIN |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | R0 PIN (what alert services already see) | 16,388 | 52.6% | 52.6% | 1.00× | 30.3% | 7,544 | 37 | n/a |
-| R2 buyer-declared recurrence | 5,797 | 12.4% | 8.7% | **1.37×** | 7.5% | 630 | 97 | 91% |
+| R2 buyer-declared recurrence | 5,797 | 12.4% | 8.7% | **1.36×** | 7.5% | 630 | 97 | 91% |
 | R1 contract clock (expiry reminder) | 26,788 | 28.3% | 28.1% | 1.01× | 27.4% | 6,363 | 90 | 82% |
 | R1 with a single bid at the last award | 8,570 | 23.1% | 22.8% | 1.02× | 22.3% | 1,683 | 102 | 87% |
 | R3 all lots failed, relaunch | 24,012 | 45.9% | n/a | n/a | 32.7% | 9,421 | 29 | 84% |
 | R4a contract extension | 2,555 | 20.0% | n/a | n/a | 22.1% | 273 | 165 | 82% |
 | R4b other modification | 20,166 | 19.0% | n/a | n/a | 18.9% | 1,757 | 97 | 70% |
 
-Placebo precision is measured on the alerts whose borrowed window also closes inside the data (over 90% of them for every rule), and the lift compares real and placebo precision on that same subset. Calibration-period placebo lifts: R2 1.47×, R1 1.15-1.17×, PIN 1.00×. A reviewer caught that our first placebo also borrowed the other alert's window length; with each alert keeping its own length, the contract clock's test-period lift fell from 1.09× to 1.01×, and R2 held (1.34× to 1.37×).
+Placebo precision is measured on the alerts whose borrowed window also closes inside the data (over 90% of them for every rule), and the lift compares real and placebo precision on that same subset. Calibration-period placebo lifts: R2 1.47×, R1 1.15-1.17×, PIN 1.00×. A reviewer caught that our first placebo also borrowed the other alert's window length; with each alert keeping its own length, the contract clock's test-period lift fell from 1.09× to 1.01×, and R2 held (1.34× to 1.36×).
 
 How to read it:
 
 * **PINs are the most precise signal, but their stated dates are no sharper than a shuffled date** (1.00×). A PIN tells
   you that a purchase is coming, not when.
-* **Buyer-declared dates (R2) are the only signal whose timing beats the placebo on both periods** (1.37× on test, 1.47×
+* **Buyer-declared dates (R2) are the only signal whose timing beats the placebo on both periods** (1.36× on test, 1.47×
   on calibration), and 91% of the calls they caught
   had no PIN from that buyer in that class in the two years before. This is demand the usual early-warning channel did not show.
 * **The contract clock's value is coverage, not timing.** On test its windows are no better placed than borrowed ones

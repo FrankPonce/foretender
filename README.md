@@ -30,7 +30,7 @@ Every alert links to the notice that triggered it, and every rule is scored on w
 |---|---|
 | **Problem** | Suppliers hear about a public tender when it is published, with 30 to 35 days to bid. Prior information notices exist but cover a fraction of purchases, and generic "contract expiring" alerts mostly fire on buyers who tender all the time anyway. |
 | **Goal** | Dated, checkable alerts for specific purchases, built only from explicit rules over public notices, with honest out-of-sample numbers. |
-| **The twist** | A placebo test for every date-driven rule: same buyer, same object, same window length, timing borrowed from another alert. Only dates the buyer writes down itself beat it on both periods (1.37× on test). Contract end dates and the dates in prior information notices do not (1.01× and 1.00×): their value is coverage, not timing. |
+| **The twist** | A placebo test for every date-driven rule: same buyer, same object, same window length, timing borrowed from another alert. Only dates the buyer writes down itself beat it on both periods (1.36× on test). Contract end dates and the dates in prior information notices do not (1.01× and 1.00×): their value is coverage, not timing. |
 | **Write-up** | [WRITEUP.md](WRITEUP.md), the hackathon entry |
 | **Built for** | The Viran challenge at [PromptHack 05](https://prompthack.aaltoes.com/hackathon-05) by Aaltoes, "Win before the tender drops" |
 | **Built by** | [Frank Ponce](https://github.com/FrankPonce) · [frankponce.dev](https://frankponce.dev) |
@@ -67,7 +67,7 @@ Test period: windows opening after 2025-05-31, judged on TED up to 2026-11-27. A
 | Signal | Test alerts | Hit rate | Placebo lift | Calls caught | Median warning | No prior PIN |
 |---|---:|---:|---:|---:|---:|---:|
 | **R0** prior information notice (baseline) | 16,388 | 52.6% | 1.00× | 7,544 | 37 days | n/a |
-| **R2** buyer-declared next notice | 5,797 | 12.4% | **1.37×** | 630 | 97 days | 91% |
+| **R2** buyer-declared next notice | 5,797 | 12.4% | **1.36×** | 630 | 97 days | 91% |
 | **R1** contract end date | 26,788 | 28.3% | 1.01× | 6,363 | 90 days | 82% |
 | **R1b** contract end, single bid last time | 8,570 | 23.1% | 1.02× | 1,683 | 102 days | 87% |
 | **R3** all lots failed, relaunch | 24,012 | 45.9% | n/a ¹ | 9,421 | 29 days | 84% |
