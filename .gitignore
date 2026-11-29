@@ -4,3 +4,4 @@ __pycache__/
 *.tmp
 HANDOFF.md
 site/.vercel
+site/img/r/*.png
